@@ -172,6 +172,7 @@ async function getSmart() {
   const TF = await loadAI();
   const gpu = info && info.webgpu;
   smart = await TF.pipeline("text-generation", SMART.id, { revision: SMART.rev, dtype: gpu ? "q4f16" : "q8", device: gpu ? "webgpu" : "wasm", progress_callback: progress("Downloading Smart AI (only the first time)…") });
+  $("smarton").hidden = true; $("smartui").hidden = false;
   return smart;
 }
 
@@ -256,7 +257,7 @@ const PROMPTS = {
         ["Photosynthesis is the process by which plants convert sunlight into chemical energy.", "Plants use sunlight to make their own food. This is called photosynthesis."]],
   formal: ["Rewrite the text in a formal tone for school or work. Fix any grammar. Keep the meaning. Do not add a title. Reply with only the rewritten text.",
         ["hey we cant come to the meeting tmrw cuz our car broke", "Unfortunately, we will not be able to attend the meeting tomorrow because our car is not working."]],
-  friendly: ["Rewrite the text in a warm, friendly, cheerful tone, like talking to a friend. Keep the meaning. Do not add a title. Reply with only the rewritten text.",
+  friendly: ["Rewrite the text in a warm, friendly, cheerful tone, like talking to a friend. Use your own words, do not copy the text. Keep the meaning. Do not add a title. Reply with only the rewritten text.",
         ["Submit your forms by Friday.", "Just a friendly reminder to send in your forms by Friday. Thanks so much!"]],
   rewrite: ["Give 3 different better ways to write the sentence. Keep the meaning. Use clear, correct English. Reply with exactly 3 lines, one version per line, with no numbers.",
         ["The dog was being very loud and it barked at the mail man.", "The dog barked loudly at the mail carrier.\nThe noisy dog barked at the mail carrier.\nWhen the mail carrier came, the dog barked very loudly."]]
@@ -264,7 +265,9 @@ const PROMPTS = {
 const LABEL = { fix: "Smart fix", split: "Shorter sentences", simple: "Simple version (for kids)", formal: "Formal version", friendly: "Friendly version", rewrite: "3 better ways to write it" };
 async function ask(job, text) {
   const pipe = await getSmart(), P = PROMPTS[job];
-  const msgs = [{ role: "system", content: P[0] }, { role: "user", content: P[1][0] + " /no_think" }, { role: "assistant", content: P[1][1] }, { role: "user", content: text + " /no_think" }];
+  const msgs = [{ role: "system", content: P[0] }];
+  if (job === "split") msgs.push({ role: "user", content: P[1][0] + " /no_think" }, { role: "assistant", content: P[1][1] });
+  msgs.push({ role: "user", content: text + " /no_think" });
   const r = await pipe(msgs, { max_new_tokens: Math.min(700, Math.round(words(text).length * 2.2) + 60), do_sample: false, repetition_penalty: 1.1 });
   let out = r[0].generated_text.at(-1).content || "";
   return out.replace(/<think>[\s\S]*?<\/think>/g, "").replace(/^\s*(\*\*[^*]+\*\*|#+ .*)\s*\n/, "").trim();
