@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Grammar Checker: fix, rewrite and change the tone (Canadian English)</title>
+<meta name="description" content="Free AI grammar checker that runs on your own device. Fix grammar, split long sentences, change the tone (simple, formal, friendly), get 3 better ways to write a sentence, Canadian spelling, read aloud and grade level. Nothing is uploaded.">
+<link rel="canonical" href="https://tools.freenetsave.com/ai-grammar-checker/">
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<style>
+[hidden]{display:none !important}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btnrow .btn{width:auto;flex:1;min-width:130px}
+.btn.line{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.small{flex:0 0 auto;min-width:0;padding:8px 14px;font-size:15px}
+.guide{max-width:1240px;margin:26px auto 0;padding:0 4px;color:#25324a;font-size:16.5px;line-height:1.6}
+.guide h2{font-size:22px;margin:26px 0 10px;color:#172033}
+.guide ol,.guide ul{padding-left:22px;margin:0 0 10px}
+.guide li{margin:4px 0}
+.guide details{background:#fff;border:1px solid #dde5f2;border-radius:12px;padding:12px 16px;margin:8px 0}
+.guide summary{font-weight:700;cursor:pointer}
+.guide .rel{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.guide .rel a{display:inline-block;background:#eef4ff;color:#1d4ed8;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:650;font-size:15px}
+.embedded .guide{display:none}
+.ainote{background:#f0f7ff;border:1.5px solid #bfd6ff;border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#1e3a8a}
+.ainote b{color:#172033}
+.dev{border-radius:10px;padding:9px 12px;font-size:15px;margin:0 0 12px}
+.dev.ok{background:#ecfdf3;color:#166534}.dev.warn{background:#fff7e6;color:#8a5300}.dev.bad{background:#fdecec;color:#991b1b}
+#txt{width:100%;min-height:190px;font-size:18px;line-height:1.6;padding:14px 16px;border:1.5px solid #c9d5ea;border-radius:14px;resize:vertical;font-family:inherit}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.stats span{background:#f3f6fb;border:1px solid #dde5f2;border-radius:999px;padding:6px 12px;font-size:14.5px;color:#25324a}
+.stats b{color:#172033}
+.sugs{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.sug{background:#fff;border:1.5px solid #dde5f2;border-left:6px solid #2563eb;border-radius:12px;padding:12px 14px}
+.sug.long{border-left-color:#f97316}
+.sug .k{font-size:13.5px;font-weight:700;color:#5b6b85;margin-bottom:4px}
+.sug .t{font-size:17px;line-height:1.6}
+.sug del{background:#fde2e2;color:#991b1b;text-decoration:line-through;border-radius:4px;padding:0 2px}
+.sug ins{background:#dcfce7;color:#166534;text-decoration:none;border-radius:4px;padding:0 2px;font-weight:650}
+.sug .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sug .acts button{border:1.5px solid #c9d5ea;background:#fff;color:#172033;border-radius:10px;padding:7px 12px;font-weight:700;font-size:15px;cursor:pointer}
+.sug .acts button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.sug .opt{display:block;width:100%;text-align:left;margin-top:6px;border:1.5px solid #c9d5ea;background:#f8fafc;border-radius:10px;padding:9px 12px;font-size:16px;cursor:pointer}
+.sug .opt:hover{border-color:#2563eb}
+.smart{background:#faf5ff;border:1.5px solid #e2d3fb;border-radius:14px;padding:14px 16px;margin-top:16px}
+.smart h2{font-size:19px;margin:0 0 6px;color:#3b0764}
+.smart p{margin:0 0 8px;font-size:15px;color:#4c1d95}
+.tones{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tones button{border:1.5px solid #c4b5fd;background:#fff;color:#3b0764;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;cursor:pointer}
+.tones button:disabled{opacity:.5;cursor:default}
+.ok-msg{background:#ecfdf3;color:#166534;border-radius:10px;padding:10px 12px;font-weight:650}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"AI Grammar Checker","url":"https://tools.freenetsave.com/ai-grammar-checker/","applicationCategory":"EducationalApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"description":"Free AI grammar checker with tone change, sentence rewrites and Canadian spelling. Runs on your own device. Nothing is uploaded."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my writing uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The AI runs inside your browser. Your text never leaves your device and we do not save anything."}},{"@type":"Question","name":"What is the difference between Quick fix and Smart AI?","acceptedAnswer":{"@type":"Answer","text":"Quick fix uses a small grammar AI (about 95 MB) that works on most devices. Smart AI is a bigger AI (about 570 MB) that can also change the tone, split long sentences and suggest new ways to write a sentence. It works best on computers and newer phones."}},{"@type":"Question","name":"Is the AI always right?","acceptedAnswer":{"@type":"Answer","text":"No. It is a small AI that runs on your device, so it can miss mistakes or suggest changes you don't want. Read each suggestion and choose Use this or Keep mine."}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="hide-embed">
+    <h1>AI Grammar Checker</h1>
+    <p class="sub">Paste your writing. The AI fixes grammar, splits long sentences, changes the tone and suggests better ways to say things. Canadian spelling. Free, and nothing leaves your device.</p>
+  </div>
+  <div class="ainote">🔒 <b>Runs on your device. Nothing is uploaded.</b> This tool uses open-source AI inside your browser. Your writing never leaves your device and we save nothing.<br><b>First use:</b> Quick fix downloads a small AI once (about 95 MB). Smart AI is optional and bigger (about 570 MB).</div>
+  <div class="card">
+    <p class="dev" id="dev">Checking your device…</p>
+    <div class="field"><label for="txt">Your writing</label><textarea id="txt" placeholder="Paste or type your writing here…" spellcheck="false"></textarea></div>
+    <div class="stats" id="stats"></div>
+    <div class="btnrow">
+      <button class="btn" type="button" id="check">✅ Check grammar</button>
+      <button class="btn line" type="button" id="say">🔊 Read aloud</button>
+      <button class="btn line" type="button" id="copy">📋 Copy text</button>
+      <button class="btn line" type="button" id="clear">Clear</button>
+    </div>
+    <p class="status" id="st"></p>
+    <div class="bar" id="bar" hidden><i id="bi"></i></div>
+    <ul class="sugs" id="sugs"></ul>
+    <div class="btnrow" id="allrow" hidden><button class="btn" type="button" id="useall">✓ Use all fixes</button></div>
+
+    <div class="smart" id="smart">
+      <h2>✨ Smart AI (more features)</h2>
+      <p id="smartnote">Change the tone, split long sentences and get 3 better ways to write a sentence. Downloads a bigger AI once (about 570 MB). Best on a computer.</p>
+      <button class="btn" type="button" id="smarton" style="width:auto">Turn on Smart AI</button>
+      <div id="smartui" hidden>
+        <div class="tones">
+          <button type="button" data-do="fix">✅ Smart fix</button>
+          <button type="button" data-do="split">✂️ Split long sentences</button>
+          <button type="button" data-do="simple">🧒 Simple (for kids)</button>
+          <button type="button" data-do="formal">🎓 Formal (school or work)</button>
+          <button type="button" data-do="friendly">😊 Friendly</button>
+          <button type="button" data-do="rewrite">📝 Rewrite a sentence</button>
+        </div>
+        <p style="margin-top:8px;font-size:14px">For <b>Rewrite a sentence</b>, select the sentence in the box first (or it uses the first sentence).</p>
+      </div>
+    </div>
+  </div>
+  <p class="note">🔒 This tool runs on your device. Nothing you type is sent or saved.</p>
+  <div class="guide">
+    <h2>How to use it</h2>
+    <ol><li>Paste or type your writing in the box.</li><li>Tap <b>Check grammar</b>. Each sentence the AI would change shows up with the changes marked: <del style="background:#fde2e2;color:#991b1b">removed</del> and <ins style="background:#dcfce7;color:#166534;text-decoration:none">added</ins>.</li><li>Tap <b>Use this</b> or <b>Keep mine</b> for each one, or <b>Use all fixes</b>.</li><li>Want more? Turn on <b>Smart AI</b> to change the tone, split long sentences or get new ways to write a sentence.</li><li>Tap <b>Read aloud</b> to hear your writing. It's a great way to catch mistakes.</li></ol>
+    <h2>Quick fix or Smart AI?</h2>
+    <ul><li><b>Quick fix</b> (about 95 MB): fixes grammar like "she go" → "she goes". Works on most phones and computers.</li><li><b>Smart AI</b> (about 570 MB): also changes the tone, splits long sentences and rewrites. Fast on computers with a recent Chrome or Edge. Slow on older phones.</li><li>Both keep Canadian spelling: colour, favourite, centre, fibre.</li></ul>
+    <h2>Common questions</h2>
+    <details><summary>Is my writing uploaded?</summary><p>No. The AI runs inside your browser. Your writing never leaves your device and we do not save anything.</p></details>
+    <details><summary>Is the AI always right?</summary><p>No. It's a small AI that runs on your device, so it can miss mistakes or suggest changes you don't want. Read each suggestion and choose for yourself. For school work, always check that the meaning is still yours.</p></details>
+    <details><summary>What does the grade level mean?</summary><p>It's a rough guess of which school grade can read your text easily, based on sentence length and word length. Shorter sentences and simpler words give a lower grade.</p></details>
+    <details><summary>Can this harm my device?</summary><p>No. It runs inside the browser's safety box like any web page. The program files come from this website and from jsDelivr, locked to exact versions. The AI models come from Hugging Face, locked to exact versions. At worst your device gets warm or slow for a moment. Closing the tab stops everything.</p></details>
+    <details><summary>Which AI does it use?</summary><p>Quick fix: a T5 grammar model (gec-t5_small by Unbabel, Apache 2.0 licence). Smart AI: Qwen3 0.6B (Apache 2.0 licence). Both run with Transformers.js on your device.</p></details>
+    <h2>More free tools</h2>
+    <ul class="rel"><li><a href="https://tools.freenetsave.com/grammar-checker/">Grammar checker (instant, no AI)</a></li><li><a href="https://tools.freenetsave.com/ai/">All AI tools</a></li><li><a href="https://tools.freenetsave.com/voice-to-text/">Voice to text</a></li><li><a href="https://tools.freenetsave.com/word-counter/">Word counter</a></li><li><a href="https://learn.freenetsave.com/english/">English practice</a></li></ul>
+  </div>
+</div>
+<script src="../assets/embed.js?v=14"></script>
+<script type="module">
+import { deviceInfo, deviceNote, loadAI, progressTracker, mb } from "../assets/ai-common.js?v=2";
+const QUICK = { id: "Alfre9s/ourfamilybook-grammar", rev: "fe8bf126105818519c1c0d82a127202a893f17d3", dtype: "q8" };
+const SMART = { id: "onnx-community/Qwen3-0.6B-ONNX", rev: "79346d370dfae34801d26993fda9ae2372900fd0" };
+const $ = (id) => document.getElementById(id);
+let info = null, quick = null, smart = null, busy = false;
+
+/* ---------- Canadian spelling ---------- */
+const CA = {color:"colour",colors:"colours",colored:"coloured",colorful:"colourful",favorite:"favourite",favorites:"favourites",flavor:"flavour",flavors:"flavours",honor:"honour",honors:"honours",neighbor:"neighbour",neighbors:"neighbours",neighborhood:"neighbourhood",behavior:"behaviour",labor:"labour",humor:"humour",rumor:"rumour",harbor:"harbour",odor:"odour",vapor:"vapour",savior:"saviour",center:"centre",centers:"centres",theater:"theatre",theaters:"theatres",fiber:"fibre",fibers:"fibres",liter:"litre",liters:"litres",kilometer:"kilometre",kilometers:"kilometres",centimeter:"centimetre",centimeters:"centimetres",millimeter:"millimetre",gray:"grey",traveled:"travelled",traveling:"travelling",traveler:"traveller",canceled:"cancelled",canceling:"cancelling",labeled:"labelled",modeled:"modelled",jewelry:"jewellery",catalog:"catalogue",dialog:"dialogue",defense:"defence",offense:"offence",cozy:"cosy",plow:"plough",mold:"mould",cheque:"cheque"};
+function canadian(s) { return s.replace(/[A-Za-z]+/g, w => { const c = CA[w.toLowerCase()]; if (!c) return w; if (w === w.toUpperCase() && w.length > 1) return c.toUpperCase(); if (w[0] === w[0].toUpperCase()) return c[0].toUpperCase() + c.slice(1); return c; }); }
+const CONTR = {dont:"don't",cant:"can't",wont:"won't",isnt:"isn't",arent:"aren't",wasnt:"wasn't",werent:"weren't",doesnt:"doesn't",didnt:"didn't",couldnt:"couldn't",shouldnt:"shouldn't",wouldnt:"wouldn't",hasnt:"hasn't",havent:"haven't",hadnt:"hadn't",im:"I'm",ive:"I've",youre:"you're",theyre:"they're",thats:"that's",whats:"what's",lets:null,its:null};
+function rules(s) {
+  return s.replace(/\b[A-Za-z]+\b/g, w => { const c = CONTR[w.toLowerCase()]; if (!c) return w; return w[0] === w[0].toUpperCase() ? c[0].toUpperCase() + c.slice(1) : c; })
+          .replace(/(^|[.!?]\s+)i\b/g, "$1I").replace(/\bi\b(?=[\s,.'!?])/g, "I");
+}
+
+/* ---------- Sentences, diff, stats ---------- */
+function sentences(t) { return t.match(/[^.!?\n]+[.!?]+["')\]]*|[^.!?\n]+$/gm) || []; }
+function words(s) { return (s.match(/[A-Za-z0-9'’-]+/g) || []); }
+function tokens(s) { return s.match(/\s+|[A-Za-z0-9'’-]+|[^\sA-Za-z0-9'’-]/g) || []; }
+const esc = (s) => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function diff(a, b) {
+  const A = tokens(a), B = tokens(b), n = A.length, m = B.length;
+  const L = Array.from({ length: n + 1 }, () => new Int16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0, h = "", del = "", ins = "";
+  const flush = () => { if (del.trim()) h += "<del>" + esc(del) + "</del>"; else h += esc(del); if (ins.trim()) h += "<ins>" + esc(ins) + "</ins>"; else if (del.trim()) h += esc(ins); del = ins = ""; };
+  while (i < n && j < m) { if (A[i] === B[j]) { flush(); h += esc(A[i]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) del += A[i++]; else ins += B[j++]; }
+  while (i < n) del += A[i++]; while (j < m) ins += B[j++]; flush();
+  return h;
+}
+function syl(w) { w = w.toLowerCase().replace(/[^a-z]/g, ""); if (!w) return 0; if (w.length <= 3) return 1; w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "").replace(/^y/, ""); const m = w.match(/[aeiouy]{1,2}/g); return m ? m.length : 1; }
+function stats() {
+  const t = $("txt").value, W = words(t), S = sentences(t).filter(s => words(s).length);
+  if (!W.length) { $("stats").innerHTML = ""; return; }
+  const sy = W.reduce((a, w) => a + syl(w), 0);
+  let g = 0.39 * (W.length / Math.max(1, S.length)) + 11.8 * (sy / W.length) - 15.59;
+  g = Math.max(1, Math.min(12, Math.round(g)));
+  const long = S.filter(s => words(s).length > 25).length;
+  $("stats").innerHTML = "<span><b>" + W.length + "</b> words</span><span><b>" + S.length + "</b> sentences</span><span>📊 Reads like <b>Grade " + g + (g === 12 ? "+" : "") + "</b></span>" + (long ? "<span>✂️ <b>" + long + "</b> long sentence" + (long > 1 ? "s" : "") + "</span>" : "");
+}
+$("txt").addEventListener("input", stats);
+
+/* ---------- Device ---------- */
+(async () => {
+  info = await deviceInfo(); deviceNote($("dev"), info, { slowHint: "" });
+  if (!info.webgpu) $("smartnote").innerHTML = "Change the tone, split long sentences and get 3 better ways to write a sentence. Downloads a bigger AI once (about 620 MB). <b>This browser has no fast AI support (WebGPU), so Smart AI will be slow here.</b> Chrome or Edge on a computer works best.";
+})();
+
+function progress(label) {
+  $("bar").hidden = false; $("bi").style.width = "0%";
+  return progressTracker((p, total) => { $("bi").style.width = p + "%"; $("st").textContent = label + " " + p + "%" + (total ? " of " + mb(total) : ""); });
+}
+async function getQuick() {
+  if (quick) return quick;
+  const TF = await loadAI();
+  quick = await TF.pipeline("text2text-generation", QUICK.id, { revision: QUICK.rev, dtype: QUICK.dtype, device: "wasm", progress_callback: progress("Downloading the grammar AI (only the first time)…") });
+  return quick;
+}
+async function getSmart() {
+  if (smart) return smart;
+  const TF = await loadAI();
+  const gpu = info && info.webgpu;
+  smart = await TF.pipeline("text-generation", SMART.id, { revision: SMART.rev, dtype: gpu ? "q4f16" : "q8", device: gpu ? "webgpu" : "wasm", progress_callback: progress("Downloading Smart AI (only the first time)…") });
+  return smart;
+}
+
+/* ---------- Suggestions ---------- */
+const sugs = [];
+function render() {
+  const ul = $("sugs"); ul.innerHTML = "";
+  sugs.forEach((s, k) => {
+    if (s.done) return;
+    const li = document.createElement("li"); li.className = "sug" + (s.kind === "long" ? " long" : "");
+    let h = '<div class="k">' + esc(s.label) + "</div>";
+    if (s.options) {
+      h += '<div class="t">' + esc(s.from) + "</div>" + s.options.map((o, i) => '<button class="opt" type="button" data-i="' + i + '">' + esc(o) + "</button>").join("");
+      h += '<div class="acts"><button type="button" data-a="keep">Keep mine</button></div>';
+    } else if (s.to != null) {
+      h += '<div class="t">' + diff(s.from, s.to) + "</div>";
+      h += '<div class="acts"><button class="ok" type="button" data-a="use">✓ Use this</button><button type="button" data-a="keep">Keep mine</button><button type="button" data-a="say">🔊</button></div>';
+    } else {
+      h += '<div class="t">' + esc(s.from) + "</div>";
+      h += '<div class="acts">' + (s.kind === "long" ? '<button type="button" data-a="split">✂️ Split with Smart AI</button>' : "") + '<button type="button" data-a="keep">Ignore</button></div>';
+    }
+    li.innerHTML = h;
+    li.addEventListener("click", async (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.i != null) { replaceIn(s.from, s.options[+b.dataset.i]); s.done = true; }
+      else if (b.dataset.a === "use") { replaceIn(s.from, s.to); s.done = true; }
+      else if (b.dataset.a === "keep") s.done = true;
+      else if (b.dataset.a === "say") return speak(s.to);
+      else if (b.dataset.a === "split") { await smartJob("split", s.from); s.done = true; }
+      render();
+    });
+    ul.appendChild(li);
+  });
+  const left = sugs.filter(s => !s.done && s.to != null).length;
+  $("allrow").hidden = left < 2;
+  if (sugs.length && !sugs.some(s => !s.done)) ul.innerHTML = '<li class="ok-msg">👍 All done. Read it once more, or try Smart AI for tone and rewrites.</li>';
+}
+function replaceIn(from, to) {
+  const t = $("txt").value, i = t.indexOf(from.trim());
+  if (i < 0) return;
+  $("txt").value = t.slice(0, i) + to.trim() + t.slice(i + from.trim().length); stats();
+}
+$("useall").addEventListener("click", () => { sugs.forEach(s => { if (!s.done && s.to != null) { replaceIn(s.from, s.to); s.done = true; } }); render(); });
+const norm = (s) => s.replace(/\s+/g, " ").trim();
+
+/* ---------- Quick check ---------- */
+$("check").addEventListener("click", async () => {
+  if (busy) return; const t = $("txt").value;
+  if (!words(t).length) { $("st").textContent = "Type or paste some writing first."; return; }
+  busy = true; sugs.length = 0; render();
+  try {
+    const pipe = await getQuick();
+    const S = sentences(t).filter(s => words(s).length);
+    $("bar").hidden = false;
+    for (let k = 0; k < S.length; k++) {
+      $("st").textContent = "Checking sentence " + (k + 1) + " of " + S.length + "…"; $("bi").style.width = Math.round(k / S.length * 100) + "%";
+      const s = S[k].trim(); let out = s;
+      if (words(s).length <= 60) {
+        const r = await pipe("gec: " + s, { max_new_tokens: Math.min(256, words(s).length * 2 + 20) });
+        out = (r[0].generated_text || s).trim();
+        if (words(out).length < words(s).length * 0.6) out = s;   // AI dropped too much: ignore
+      }
+      out = canadian(rules(out));
+      if (norm(out) !== norm(s)) sugs.push({ label: "Grammar", from: s, to: out });
+      if (words(s).length > 25) sugs.push({ label: "Long sentence (" + words(s).length + " words). Hard to read.", from: s, kind: "long" });
+      render();
+      await new Promise(r => setTimeout(r, 0));
+    }
+    $("st").textContent = sugs.length ? sugs.length + " thing" + (sugs.length > 1 ? "s" : "") + " to check. Choose Use this or Keep mine." : "";
+    if (!sugs.length) $("sugs").innerHTML = '<li class="ok-msg">👍 No grammar problems found. Try Smart AI to change the tone or rewrite.</li>';
+  } catch (e) { console.error(e); $("st").textContent = "Sorry, this device could not run the AI. Try a computer with a recent Chrome or Edge."; }
+  $("bar").hidden = true; busy = false;
+});
+
+/* ---------- Smart AI ---------- */
+const PROMPTS = {
+  fix: ["Correct the grammar, spelling, punctuation and capital letters. Use Canadian spelling. Change as little as possible. Reply with only the corrected text.",
+        ["me and my sister goes to the library every saturday", "My sister and I go to the library every Saturday."]],
+  split: ["Split long sentences into short, clear sentences. Each sentence should have 15 words or fewer. Keep every fact. Reply with only the new sentences.",
+        ["We went to the market in the morning, we bought apples and bread, and then we walked home because the weather was nice.", "We went to the market in the morning. We bought apples and bread. Then we walked home because the weather was nice."]],
+  simple: ["Rewrite the text with short sentences and easy words that a Grade 3 child can understand. Keep the meaning. Reply with only the rewritten text.",
+        ["Photosynthesis is the process by which plants convert sunlight into chemical energy.", "Plants use sunlight to make their own food. This is called photosynthesis."]],
+  formal: ["Rewrite the text in a formal tone for school or work. Fix any grammar. Keep the meaning. Do not add a title. Reply with only the rewritten text.",
+        ["hey we cant come to the meeting tmrw cuz our car broke", "Unfortunately, we will not be able to attend the meeting tomorrow because our car is not working."]],
+  friendly: ["Rewrite the text in a warm, friendly, cheerful tone, like talking to a friend. Keep the meaning. Do not add a title. Reply with only the rewritten text.",
+        ["Submit your forms by Friday.", "Just a friendly reminder to send in your forms by Friday. Thanks so much!"]],
+  rewrite: ["Give 3 different better ways to write the sentence. Keep the meaning. Use clear, correct English. Reply with exactly 3 lines, one version per line, with no numbers.",
+        ["The dog was being very loud and it barked at the mail man.", "The dog barked loudly at the mail carrier.\nThe noisy dog barked at the mail carrier.\nWhen the mail carrier came, the dog barked very loudly."]]
+};
+const LABEL = { fix: "Smart fix", split: "Shorter sentences", simple: "Simple version (for kids)", formal: "Formal version", friendly: "Friendly version", rewrite: "3 better ways to write it" };
+async function ask(job, text) {
+  const pipe = await getSmart(), P = PROMPTS[job];
+  const msgs = [{ role: "system", content: P[0] }, { role: "user", content: P[1][0] + " /no_think" }, { role: "assistant", content: P[1][1] }, { role: "user", content: text + " /no_think" }];
+  const r = await pipe(msgs, { max_new_tokens: Math.min(700, Math.round(words(text).length * 2.2) + 60), do_sample: false, repetition_penalty: 1.1 });
+  let out = r[0].generated_text.at(-1).content || "";
+  return out.replace(/<think>[\s\S]*?<\/think>/g, "").replace(/^\s*(\*\*[^*]+\*\*|#+ .*)\s*\n/, "").trim();
+}
+async function smartJob(job, text) {
+  if (busy) return; busy = true;
+  setTones(false);
+  try {
+    if (!text) { $("st").textContent = "Type or paste some writing first."; return; }
+    $("st").textContent = "Smart AI is thinking…";
+    await getSmart(); $("bar").hidden = false; $("bi").style.width = "100%"; $("st").textContent = "Smart AI is thinking… (a few seconds)";
+    let out = await ask(job, text);
+    out = canadian(out);
+    if (job === "rewrite") {
+      const opts = out.split(/\n+/).map(x => x.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, "").trim()).filter(Boolean).slice(0, 3);
+      sugs.unshift({ label: LABEL[job], from: text, options: opts.length ? opts : [out] });
+    } else if (norm(out) === norm(text) || !out) {
+      $("st").textContent = "Smart AI had no changes for this. Try another button.";
+    } else sugs.unshift({ label: LABEL[job], from: text, to: out });
+    if (!/no changes/.test($("st").textContent)) $("st").textContent = "Here is the Smart AI suggestion. Choose Use this or Keep mine.";
+    render();
+  } catch (e) { console.error(e); $("st").textContent = "Sorry, this device could not run Smart AI. Try a computer with a recent Chrome or Edge, or use Check grammar."; }
+  finally { $("bar").hidden = true; busy = false; setTones(true); }
+}
+function setTones(on) { document.querySelectorAll(".tones button").forEach(b => b.disabled = !on); }
+$("smarton").addEventListener("click", async () => {
+  if (busy) return; busy = true; $("smarton").disabled = true;
+  try { await getSmart(); $("smarton").hidden = true; $("smartui").hidden = false; $("st").textContent = "✨ Smart AI is ready."; }
+  catch (e) { console.error(e); $("st").textContent = "Sorry, this device could not load Smart AI. Try a computer with a recent Chrome or Edge."; $("smarton").disabled = false; }
+  $("bar").hidden = true; busy = false;
+});
+$("smartui").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-do]"); if (!b) return;
+  const job = b.dataset.do, ta = $("txt"), t = ta.value;
+  if (job === "rewrite") {
+    let sel = t.slice(ta.selectionStart, ta.selectionEnd).trim();
+    if (!words(sel).length) sel = (sentences(t).find(s => words(s).length) || "").trim();
+    return smartJob(job, sel);
+  }
+  if (job === "split") {
+    const longs = sentences(t).map(s => s.trim()).filter(s => words(s).length > 20);
+    if (!longs.length) { $("st").textContent = "No long sentences found. 👍"; return; }
+    return (async () => { for (const s of longs) await smartJob("split", s); })();
+  }
+  smartJob(job, t.trim());
+});
+
+/* ---------- Read aloud, copy, clear ---------- */
+function speak(t) {
+  if (!("speechSynthesis" in window)) { $("st").textContent = "Read aloud is not available in this browser."; return; }
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-CA";
+  const v = speechSynthesis.getVoices().find(v => v.lang === "en-CA") || speechSynthesis.getVoices().find(v => /^en/.test(v.lang)); if (v) u.voice = v;
+  u.rate = 0.95; speechSynthesis.speak(u);
+}
+$("say").addEventListener("click", () => { if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; } const t = $("txt").value.trim(); if (t) speak(t); });
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("txt").value); toast("Copied"); } catch (e) { $("txt").select(); document.execCommand("copy"); } });
+$("clear").addEventListener("click", () => { $("txt").value = ""; sugs.length = 0; render(); $("sugs").innerHTML = ""; $("st").textContent = ""; stats(); });
+</script>
+</body>
+</html>
