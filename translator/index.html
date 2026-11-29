@@ -41,16 +41,17 @@
     <div class="panes"><textarea id="src" maxlength="5000" placeholder="Type or paste text here" aria-label="Text to translate"></textarea><div id="out" aria-live="polite" translate="no"></div></div>
     <p id="msg"></p>
     <div class="btnrow"><button class="btn" id="go" type="button">Translate</button><button class="btn line" id="copy" type="button">Copy translation</button><button class="btn line" id="g" type="button">Open in Google Translate</button></div>
+    <p class="note" style="margin:8px 0 0;font-size:14px">ℹ️ <b>Open in Google Translate</b> sends your text to Google so it can translate it there. The other buttons keep your text on your device.</p>
     <p class="lead" id="how" style="margin-top:14px"></p>
   </div>
-  <p class="note">🔒 This tool runs on your device. Nothing you enter is sent or saved.</p>
+  <p class="note">🔒 This tool runs on your device. Nothing you enter is saved, and nothing is sent unless you tap "Open in Google Translate".</p>
 </div>
 <script src="../assets/embed.js?v=14"></script>
 <script>
 const L=[["en","English"],["ta","Tamil"],["hi","Hindi"],["fr","French"],["es","Spanish"],["ar","Arabic"],["bn","Bengali"],["zh","Chinese"],["zh-Hant","Chinese (Traditional)"],["nl","Dutch"],["de","German"],["el","Greek"],["he","Hebrew"],["id","Indonesian"],["it","Italian"],["ja","Japanese"],["kn","Kannada"],["ko","Korean"],["mr","Marathi"],["pl","Polish"],["pt","Portuguese"],["ro","Romanian"],["ru","Russian"],["sv","Swedish"],["te","Telugu"],["th","Thai"],["tr","Turkish"],["uk","Ukrainian"],["vi","Vietnamese"]];
 const HAS="Translator" in self, cache={};
 ["from","to"].forEach((id,i)=>{$(id).innerHTML=L.map(l=>'<option value="'+l[0]+'">'+l[1]+"</option>").join("");$(id).selectedIndex=i;});
-$("how").textContent=HAS?"On this browser the translating happens on your own device. Your text is not sent anywhere. It translates as you type. The first time you use a language, your browser downloads it once, which can take a minute.":"This browser cannot translate on the device yet (that works in Chrome and Edge on a computer). Tap \"Open in Google Translate\" to translate your text there instead.";
+$("how").textContent=HAS?"On this browser the translating happens on your own device. Your text is not sent anywhere (unless you tap "Open in Google Translate"). It translates as you type. The first time you use a language, your browser downloads it once, which can take a minute.":"This browser cannot translate on the device yet (that works in Chrome and Edge on a computer). Tap \"Open in Google Translate\" to translate your text there instead.";
 if(!HAS){$("go").hidden=true;$("g").className="btn";}
 const msg=t=>$("msg").textContent=t;
 function gUrl(){return "https://translate.google.com/?sl="+$("from").value.replace("zh-Hant","zh-TW").replace(/^zh$/,"zh-CN")+"&tl="+$("to").value.replace("zh-Hant","zh-TW").replace(/^zh$/,"zh-CN")+"&text="+encodeURIComponent($("src").value)+"&op=translate";}
