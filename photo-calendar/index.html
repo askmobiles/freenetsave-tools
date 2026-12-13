@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photo Calendar Maker: add your own pictures, print or PDF (free)</title>
-<meta name="description" content="Free photo calendar maker. Add your own picture for each month, birthdays and reminders, Canadian holidays and a background, then print it or download a PDF for home or a print shop. Nothing is uploaded.">
+<title>Free Photo Calendar Maker 2027 – Printable PDF | FreeNetSave</title>
+<meta name="description" content="Create a personalized 2027 photo calendar with your own pictures, birthdays and holidays. Cover page, year on one page and business calendars. Download a printable PDF for free. No sign-up, no photo uploads.">
 <link rel="canonical" href="https://tools.freenetsave.com/photo-calendar/">
 <link rel="stylesheet" href="../assets/style.css?v=9">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Photo Calendar Maker","url":"https://tools.freenetsave.com/photo-calendar/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"description":"Make a 12-month or one-month photo calendar with your own pictures, birthdays and reminders. Print it or download a PDF."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I print the calendar at a print shop?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose PDF Print (300 dpi), download the PDF and take it to the store on a USB stick or send it to them. Ask for thick paper or card stock."}},{"@type":"Question","name":"Are my photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Your photos, birthdays and notes stay on your own phone or computer. Nothing is sent or saved by us."}},{"@type":"Question","name":"Can I use a different photo for each month?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick 12 months, tap a month and add its photo. Months without their own photo can use one photo for all months."}}]}]}</script>
@@ -18,7 +18,7 @@
 .f label{display:block;font-weight:650;font-size:14.5px;margin:0 0 4px}
 .f select,.f input[type=text],.f input[type=number],.f input[type=date]{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1.5px solid #dde5f2;border-radius:10px;background:#fff;box-sizing:border-box}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{flex:1;min-width:120px;font:inherit;font-size:15.5px;padding:10px 12px;border-radius:10px;border:1.5px solid #dde5f2;background:#fff;cursor:pointer;font-weight:650}
+.seg button{flex:1;min-width:0;font:inherit;font-size:15.5px;padding:10px 12px;border-radius:10px;border:1.5px solid #dde5f2;background:#fff;cursor:pointer;font-weight:650}
 .seg button.on{border-color:var(--brand);background:var(--soft,#eef4ff);color:var(--brand)}
 .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
 @media(min-width:600px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
@@ -40,6 +40,10 @@
 .btn.sm{font-size:15px;padding:9px 12px}
 .zoom{display:flex;align-items:center;gap:10px;margin-top:10px}
 .zoom input{flex:1}
+.sty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 12px}@media(min-width:600px){.sty{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.sty button{border:2px solid #dde5f2;border-radius:12px;padding:10px 4px 8px;cursor:pointer;font:inherit;font-weight:700;font-size:14px;color:#172033;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sty button i{display:block;width:70%;height:10px;border-radius:99px}
+.sty button.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
 .sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .sw button{height:38px;border-radius:9px;border:2px solid #dde5f2;cursor:pointer}
 .sw button.on{border-color:#172033;box-shadow:0 0 0 2px #fff inset}
@@ -67,29 +71,33 @@
 <body>
 <div class="wrap">
   <div class="hide-embed">
-    <h1>Photo Calendar Maker</h1>
+    <h1>Free Personalized Photo Calendar Maker</h1>
     <p class="sub">Add your own photo for each month, birthdays and reminders, then print it or download a PDF.</p>
   </div>
 
   <div class="card">
     <h2>1. Your calendar</h2>
-    <div class="seg" id="mode"><button type="button" data-v="12" class="on">12 months</button><button type="button" data-v="1">One month</button></div>
+    <div class="seg" id="mode"><button type="button" data-v="12" class="on">12 months</button><button type="button" data-v="1">One month</button><button type="button" data-v="0">Year on one page</button></div>
     <div class="row2 r3" style="margin-top:10px">
       <div class="f"><label for="sm" id="sml">Start month</label><select id="sm"></select></div>
       <div class="f"><label for="sy">Year</label><input id="sy" type="number" inputmode="numeric" min="1900" max="2200"></div>
       <div class="f"><label for="ttl">Title <small>(optional)</small></label><input id="ttl" type="text" maxlength="40" placeholder="e.g. Our family"></div>
     </div>
     <div class="months" id="months"></div>
+    <div id="covw"><label class="chk"><input type="checkbox" id="cov"> Add a cover page (photo, year and title)</label>
+    <div class="f" id="ctw" hidden style="max-width:420px"><label for="ct">Cover title</label><input id="ct" type="text" maxlength="60" placeholder="e.g. The Kumar family 2027"></div></div>
   </div>
 
   <div class="card">
     <h2>2. Photo for <span id="pmn">this month</span></h2>
     <div class="btnrow" style="margin-top:0">
       <button class="btn sm" type="button" id="addp">📷 Add photo</button>
+      <button class="btn line sm" type="button" id="addm">🗂️ Add 12 photos at once</button>
       <button class="btn line sm" type="button" id="allp">🖼️ One photo for all months</button>
       <button class="btn line sm" type="button" id="rmp" hidden>Remove photo</button>
     </div>
     <input type="file" id="fp" accept="image/*,.heic,.heif" hidden>
+    <input type="file" id="fm" accept="image/*,.heic,.heif" multiple hidden>
     <input type="file" id="fa" accept="image/*,.heic,.heif" hidden>
     <div class="zoom" id="zr" hidden><span>🔍 Zoom</span><input type="range" id="zm" min="1" max="3" step="0.01" value="1"></div>
     <p class="lead" id="ph" style="margin:8px 0 0">Drag the photo on the calendar to move it. Months without their own photo use the “all months” photo.</p>
@@ -97,7 +105,7 @@
   </div>
 
   <div class="pv" id="pvw"><canvas id="pv" aria-label="Calendar preview"></canvas></div>
-  <div class="pvnav"><button type="button" id="pvp" aria-label="Month before">‹</button><b id="pvt"></b><button type="button" id="pvn" aria-label="Month after">›</button></div>
+  <div class="pvnav" id="pvnav"><button type="button" id="pvp" aria-label="Month before">‹</button><b id="pvt"></b><button type="button" id="pvn" aria-label="Month after">›</button></div>
   <p class="hint">Tap a date to add a birthday or reminder. Drag the photo to move it.</p>
 
   <div class="card" id="evc" style="margin-top:16px">
@@ -114,6 +122,7 @@
 
   <div class="card">
     <h2>4. Look</h2>
+    <div class="f"><label>Ready-made styles</label><div class="sty" id="sty"></div></div>
     <div class="row2 r4">
       <div class="f"><label for="pz">Paper</label><select id="pz"><option value="L">Letter (8.5 × 11 in)</option><option value="A">A4</option></select></div>
       <div class="f"><label for="ly">Layout</label><select id="ly"><option value="w">Wall: photo on top</option><option value="d">Desk: photo on left</option></select></div>
@@ -131,6 +140,20 @@
     <label class="chk"><input type="checkbox" id="hc" checked> Canadian holidays (Ontario)</label>
     <label class="chk"><input type="checkbox" id="hs" checked> Special days (Valentine's, Mother's Day, Halloween…)</label>
     <label class="chk"><input type="checkbox" id="mi" checked> Small calendars for the month before and after</label>
+  </div>
+
+  <div class="card">
+    <h2>Business details <small style="font-weight:600;color:var(--muted)">(optional)</small></h2>
+    <p class="lead" style="margin:0 0 10px">For a business calendar to give customers: your logo, phone, website and a QR code on every page.</p>
+    <div class="row2 r3">
+      <div class="f"><label for="bn">Business name</label><input id="bn" type="text" maxlength="60" placeholder="e.g. Kumar Mobiles"></div>
+      <div class="f"><label for="bp">Phone</label><input id="bp" type="text" maxlength="40" inputmode="tel" placeholder="e.g. 905-555-0123"></div>
+      <div class="f"><label for="bw">Website</label><input id="bw" type="text" maxlength="60" inputmode="url" placeholder="e.g. kumarmobiles.ca"></div>
+    </div>
+    <div class="btnrow"><button class="btn line sm" type="button" id="lga">Add logo</button><button class="btn line sm" type="button" id="lgr" hidden>Remove logo</button></div>
+    <input type="file" id="fl" accept="image/*" hidden>
+    <label class="chk"><input type="checkbox" id="bq" checked> QR code for the website (or phone)</label>
+    <div class="busy" id="bst" hidden></div>
   </div>
 
   <div class="card">
@@ -173,6 +196,6 @@
 <div id="pp"></div>
 <script src="../assets/embed.js?v=14"></script>
 <script src="../assets/lib/pdf-lib.min.js"></script>
-<script src="../assets/photocal.js?v=1"></script>
+<script src="../assets/photocal.js?v=2"></script>
 </body>
 </html>
