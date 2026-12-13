@@ -104,7 +104,7 @@ function show(v){var p=pos(v);$("arc").setAttribute("stroke-dasharray",(p*100).t
 function fmt(v){return v>=100?String(Math.round(v)):v.toFixed(1);}
 function now(){return performance.now();}
 function med(a){var b=a.slice().sort(function(x,y){return x-y;}),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;}
-async function ping(){var t=[];for(var i=0;i<12;i++){var s=now();await fetch(S+"/__down?bytes=0&r="+Math.random(),{cache:"no-store"});t.push(now()-s);}t.shift();var j=0;for(var k=1;k<t.length;k++)j+=Math.abs(t[k]-t[k-1]);return {p:med(t),j:j/(t.length-1)};}
+async function ping(){var t=[];for(var i=0;i<16;i++){var s=now();await fetch(S+"/__down?bytes=0&r="+Math.random(),{cache:"no-store"});t.push(now()-s);}t.shift();var d=[];for(var k=1;k<t.length;k++)d.push(Math.abs(t[k]-t[k-1]));return {p:med(t),j:med(d)};}
 function xfer(up,dur){return new Promise(function(res){var bytes=0,start=now(),done=false,act=[],size=up?2e6:25e6,last=0;
   function fin(){if(done)return;done=true;act.forEach(function(x){try{x.abort();}catch(e){}});var s=(now()-start)/1000;res(bytes*8/s/1e6);}
   function one(){if(done)return;var x=new XMLHttpRequest(),seen=0;act.push(x);
