@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamil Photo Calendar 2027 Maker with Thithi and Nalla Neram (free PDF) | தமிழ் நாட்காட்டி</title>
+<meta name="description" content="Make your own Tamil photo calendar with your family photos: Tamil date, thithi, nalla neram, Rahu kalam, festivals, Amavasai and Pournami for your city in Canada, Sri Lanka, India, UK, Europe and more. Thirukanitham or Vakyam. Free PDF to print.">
+<link rel="canonical" href="https://tools.freenetsave.com/tamil-photo-calendar/">
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Tamil Photo Calendar Maker","inLanguage":["ta","en"],"url":"https://tools.freenetsave.com/tamil-photo-calendar/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"description":"Tamil photo calendar with your own photos, Tamil date, thithi, nalla neram, festivals and Rahu kalam for your city. Thirukanitham or Vakyam. Print or PDF."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are the times right for my city?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick your country and city. Nalla neram, Rahu kalam and festival days are worked out from the sunrise and sunset in that city."}},{"@type":"Question","name":"Thirukanitham or Vakyam?","acceptedAnswer":{"@type":"Answer","text":"Choose the one your family and temple follow. Thirukanitham uses modern star positions; Vakyam uses the old traditional tables. Tamil dates and festivals can differ by a day between them."}},{"@type":"Question","name":"Are my photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is made on your own phone or computer."}}]}]}</script>
+<style>
+[hidden]{display:none!important}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 12px}
+.card h2{font-size:19px;margin:0 0 10px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:759px){.row2.r3 .f:nth-child(3){grid-column:span 2}}
+@media(min-width:760px){.row2.r3{grid-template-columns:repeat(3,minmax(0,1fr))}.row2.r4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.f label{display:block;font-weight:650;font-size:14.5px;margin:0 0 4px}
+.f select,.f input[type=text],.f input[type=number],.f input[type=date]{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1.5px solid #dde5f2;border-radius:10px;background:#fff;box-sizing:border-box}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:120px;font:inherit;font-size:15.5px;padding:10px 12px;border-radius:10px;border:1.5px solid #dde5f2;background:#fff;cursor:pointer;font-weight:650}
+.seg button.on{border-color:var(--brand);background:var(--soft,#eef4ff);color:var(--brand)}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+@media(min-width:600px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.months button{position:relative;aspect-ratio:4/3;border-radius:10px;border:2px solid #dde5f2;background:#f3f6fb center/cover no-repeat;cursor:pointer;font:inherit;padding:0;overflow:hidden}
+.months button span{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.88);font-size:13px;font-weight:750;padding:3px 2px;color:#172033}
+.months button.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.months button i{position:absolute;top:4px;right:6px;font-style:normal;font-size:12px}
+.pv{position:relative;margin:12px auto 0;max-width:620px}
+.pv canvas{width:100%;display:block;border-radius:6px;box-shadow:0 2px 14px rgba(15,23,42,.18);touch-action:none;background:#fff}
+.pv.desk{max-width:860px}
+.pvnav{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 0}
+.pvnav b{min-width:160px;text-align:center}
+.pvnav button{font:inherit;font-size:20px;width:44px;height:40px;border-radius:10px;border:1.5px solid #dde5f2;background:#fff;cursor:pointer}
+.hint{font-size:14px;color:var(--muted);text-align:center;margin:6px 0 0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btnrow .btn{width:auto;flex:1;min-width:150px}
+.btn.line{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.alt{background:var(--accent)}
+.btn.sm{font-size:15px;padding:9px 12px}
+.zoom{display:flex;align-items:center;gap:10px;margin-top:10px}
+.zoom input{flex:1}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sw button{height:38px;border-radius:9px;border:2px solid #dde5f2;cursor:pointer}
+.sw button.on{border-color:#172033;box-shadow:0 0 0 2px #fff inset}
+.chk{display:flex;gap:8px;align-items:center;font-size:15.5px;margin:8px 0}
+.chk input{width:20px;height:20px;flex:none}
+@media(max-width:599px){.row2.ck{grid-template-columns:1fr}}
+.ev{list-style:none;padding:0;margin:10px 0 0}
+.ev li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e5eaf3;font-size:15.5px}
+.ev li b{min-width:74px}
+.ev li span{flex:1}
+.ev li button{border:0;background:none;color:#991b1b;font:inherit;cursor:pointer;font-size:14px}
+.busy{margin-top:10px;font-weight:650;color:var(--brand)}
+#pp{display:none}
+@media print{body *{visibility:hidden}#pp,#pp *{visibility:visible}#pp{display:block;position:absolute;left:0;top:0}#pp img{display:block;width:100%;height:auto;page-break-after:always;break-after:page}#pp img:last-child{page-break-after:auto;break-after:auto}.fh,.ff{display:none!important}}
+.guide{max-width:1240px;margin:26px auto 0;padding:0 4px;color:#25324a;font-size:16.5px;line-height:1.6}
+.guide h2{font-size:22px;margin:26px 0 10px;color:#172033}
+.guide ol,.guide ul{padding-left:22px;margin:0 0 10px}
+.guide li{margin:4px 0}
+.guide details{background:#fff;border:1px solid #dde5f2;border-radius:12px;padding:12px 16px;margin:8px 0}
+.guide summary{font-weight:700;cursor:pointer}
+.guide .rel{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.guide .rel a{display:inline-block;background:#eef4ff;color:#1d4ed8;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:650;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hide-embed">
+    <h1>Tamil Photo Calendar Maker <small style="display:block;font-size:.6em;font-weight:700">தமிழ் புகைப்பட நாட்காட்டி</small></h1>
+    <p class="sub">Your family photos with Tamil date, thithi, nalla neram and festivals for your city. Print it or download a PDF. · உங்கள் குடும்பப் படங்களுடன் திதி, நல்ல நேரம், விசேஷ நாட்கள்.</p>
+  </div>
+
+  <div class="card">
+    <h2>1. Your calendar</h2>
+    <div class="seg" id="mode"><button type="button" data-v="12" class="on">12 months</button><button type="button" data-v="1">One month</button></div>
+    <div class="row2 r3" style="margin-top:10px">
+      <div class="f"><label for="sm" id="sml">Start month</label><select id="sm"></select></div>
+      <div class="f"><label for="sy">Year</label><input id="sy" type="number" inputmode="numeric" min="1900" max="2200"></div>
+      <div class="f"><label for="ttl">Title <small>(optional)</small></label><input id="ttl" type="text" maxlength="40" placeholder="e.g. எங்கள் குடும்பம்"></div>
+    </div>
+    <div class="months" id="months"></div>
+  </div>
+
+  <div class="card">
+    <h2>Tamil details · தமிழ் விவரங்கள்</h2>
+    <div class="row2 r3">
+      <div class="f"><label for="pl">Country and city · ஊர்</label><select id="pl"></select></div>
+      <div class="f"><label for="sys">Panchangam · பஞ்சாங்கம்</label><select id="sys"><option value="t">Thirukanitham · திருக்கணிதம்</option><option value="v">Vakyam · வாக்கியம்</option></select></div>
+      <div class="f"><label for="lg">Calendar language · மொழி</label><select id="lg"><option value="ta">தமிழ்</option><option value="en">English</option></select></div>
+    </div>
+    <div class="row2 ck" style="margin-top:6px">
+      <label class="chk"><input type="checkbox" id="std"> Tamil date · தமிழ் தேதி</label>
+      <label class="chk"><input type="checkbox" id="sth"> Thithi · திதி</label>
+      <label class="chk"><input type="checkbox" id="snn"> Nalla neram · நல்ல நேரம்</label>
+      <label class="chk"><input type="checkbox" id="srk"> Rahu kalam · ராகு காலம்</label>
+      <label class="chk"><input type="checkbox" id="snk"> Natchathiram · நட்சத்திரம்</label>
+      <label class="chk"><input type="checkbox" id="sfe"> Festivals · பண்டிகைகள்</label>
+      <label class="chk"><input type="checkbox" id="smd"> Ekadasi, Pradosham, Sashti… · விரத நாட்கள்</label>
+      <label class="chk"><input type="checkbox" id="smo"> 🌕 Pournami and 🌑 Amavasai</label>
+    </div>
+    <p class="lead" style="margin:6px 0 0">Times are for the city you pick, worked out from its sunrise and sunset. Nalla neram is the good Gowri time in the day. Temples sometimes keep a festival a day before or after, so please check with your temple.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Photo for <span id="pmn">this month</span></h2>
+    <div class="btnrow" style="margin-top:0">
+      <button class="btn sm" type="button" id="addp">📷 Add photo</button>
+      <button class="btn line sm" type="button" id="allp">🖼️ One photo for all months</button>
+      <button class="btn line sm" type="button" id="rmp" hidden>Remove photo</button>
+    </div>
+    <input type="file" id="fp" accept="image/*,.heic,.heif" hidden>
+    <input type="file" id="fa" accept="image/*,.heic,.heif" hidden>
+    <div class="zoom" id="zr" hidden><span>🔍 Zoom</span><input type="range" id="zm" min="1" max="3" step="0.01" value="1"></div>
+    <p class="lead" id="ph" style="margin:8px 0 0">Drag the photo on the calendar to move it. Months without their own photo use the “all months” photo.</p>
+    <div class="busy" id="pst" hidden></div>
+  </div>
+
+  <div class="pv" id="pvw"><canvas id="pv" aria-label="Calendar preview"></canvas></div>
+  <div class="pvnav"><button type="button" id="pvp" aria-label="Month before">‹</button><b id="pvt"></b><button type="button" id="pvn" aria-label="Month after">›</button></div>
+  <p class="hint">Tap a date to add a birthday or reminder. Drag the photo to move it.</p>
+
+  <div class="card" id="evc" style="margin-top:16px">
+    <h2>3. Birthdays &amp; reminders</h2>
+    <div class="row2 r4">
+      <div class="f"><label for="ed">Date</label><input id="ed" type="date"></div>
+      <div class="f"><label for="ei">Type</label><select id="ei"><option value="🎂">🎂 Birthday</option><option value="💍">💍 Anniversary</option><option value="⭐">⭐ Reminder</option><option value="📌">📌 Bill / payment</option><option value="🎉">🎉 Party</option><option value="✈️">✈️ Trip</option><option value="🩺">🩺 Appointment</option><option value="">No icon</option></select></div>
+      <div class="f" style="grid-column:span 2"><label for="et">Note</label><input id="et" type="text" maxlength="40" placeholder="e.g. அம்மா பிறந்தநாள்"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="er" checked> Repeat every year</label>
+    <button class="btn" type="button" id="ea">Add to calendar</button>
+    <ul class="ev" id="evl"></ul>
+  </div>
+
+  <div class="card">
+    <h2>4. Look</h2>
+    <div class="row2 r4">
+      <div class="f"><label for="pz">Paper</label><select id="pz"><option value="L">Letter (8.5 × 11 in)</option><option value="A">A4</option></select></div>
+      <div class="f"><label for="ly">Layout</label><select id="ly"><option value="w">Wall: photo on top</option><option value="d">Desk: photo on left</option></select></div>
+      <div class="f"><label for="pe">Photo edge</label><select id="pe"><option value="b">White border</option><option value="e">Edge to edge</option></select></div>
+      <div class="f"><label for="wk">Week starts</label><select id="wk"><option value="0">Sunday</option><option value="1">Monday</option></select></div>
+      <div class="f"><label for="fn">Lettering</label><select id="fn"><option value="c">Clean</option><option value="s">Classic</option><option value="b">Bold</option></select></div>
+      <div class="f"><label for="pt">Pattern</label><select id="pt"><option value="">None</option><option value="dots">Dots</option><option value="stripes">Stripes</option><option value="confetti">Confetti</option><option value="stars">Stars</option><option value="hearts">Hearts</option></select></div>
+      <div class="f" style="grid-column:span 2"><label>Background picture <small>(optional)</small></label><div class="btnrow" style="margin:0"><button class="btn line sm" type="button" id="bga">Add background</button><button class="btn line sm" type="button" id="bgr" hidden>Remove</button></div><input type="file" id="fb" accept="image/*,.heic,.heif" hidden></div>
+    </div>
+    <div class="zoom" id="bgs" hidden><span>Background strength</span><input type="range" id="bgk" min="0.1" max="1" step="0.05" value="0.35"></div>
+    <div class="row2" style="margin-top:12px">
+      <div class="f"><label>Colour</label><div class="sw" id="acs"></div></div>
+      <div class="f"><label>Page colour</label><div class="sw" id="bgc"></div></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="hc" checked> Canadian holidays (Ontario) · கனடா விடுமுறை</label>
+    <label class="chk"><input type="checkbox" id="hs"> Special days (Valentine's, Mother's Day, Halloween…)</label>
+    <label class="chk"><input type="checkbox" id="mi" checked> Small calendars for the month before and after</label>
+  </div>
+
+  <div class="card">
+    <h2>5. Print or save</h2>
+    <div class="f" style="max-width:520px"><label for="q">File type</label><select id="q"><option value="p">PDF Print · 300 dpi (high quality, best for printing)</option><option value="s">PDF Standard · 170 dpi (smaller file)</option><option value="j">JPG picture · 300 dpi (this month)</option><option value="n">PNG picture · 300 dpi (this month)</option></select></div>
+    <label class="chk" id="blw"><input type="checkbox" id="bl"> Crop marks and bleed (for print shops)</label>
+    <p class="lead" id="res" style="margin:6px 0 0"></p>
+    <div class="btnrow">
+      <button class="btn alt" type="button" id="pdf">⬇️ <span id="dlt">Download PDF</span></button>
+      <button class="btn" type="button" id="prt">🖨️ Print</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn line sm" type="button" id="sv">💾 Save my calendar</button>
+      <button class="btn line sm" type="button" id="op">📂 Open a saved calendar</button>
+      <input type="file" id="fo" accept=".json,application/json" hidden>
+    </div>
+    <div class="busy" id="ost" hidden></div>
+    <p class="lead" style="margin-top:10px">“Save my calendar” gives you a small file with your photos and notes. Open it here next time to keep working.</p>
+  </div>
+  <p class="note">🔒 This tool runs on your device. Your photos, birthdays and notes are never uploaded or saved by us. · உங்கள் படங்கள் எங்கும் அனுப்பப்படுவதில்லை.</p>
+
+  <div class="guide">
+    <h2>How to make a Tamil photo calendar · எப்படி செய்வது</h2>
+    <ol>
+      <li>Pick <b>12 months</b> or <b>One month</b>, and the month to start from.</li>
+      <li>Pick your <b>country and city</b>, and <b>Thirukanitham</b> or <b>Vakyam</b>, the one your family follows.</li>
+      <li>Choose what to show in each day: Tamil date, thithi, nalla neram, Rahu kalam, natchathiram, festivals and fasting days.</li>
+      <li>Tap a month and press <b>Add photo</b>. Drag the photo to move it and use Zoom to fit it.</li>
+      <li>Tap any date to add birthdays and anniversaries. Tick <b>Repeat every year</b>.</li>
+      <li>Pick the file type and press <b>Download</b> or <b>Print</b>.</li>
+    </ol>
+    <h2>Questions · கேள்விகள்</h2>
+    <details><summary>Are the times right for my city?</summary><p>Yes. Nalla neram, Rahu kalam, thithi and festival days are worked out for the city you pick, from its own sunrise and sunset. Cities in Canada, Sri Lanka, Tamil Nadu, the UK, Europe, Australia, the USA, Malaysia, Singapore and more are in the list.</p></details>
+    <details><summary>Thirukanitham or Vakyam?</summary><p>Choose the one your family and temple follow. Thirukanitham uses modern star positions. Vakyam uses the old traditional tables. Tamil dates and some festivals can be one day apart between the two.</p></details>
+    <details><summary>Can I print it at a print shop?</summary><p>Yes. Choose <b>PDF Print · 300 dpi</b> (tick <b>Crop marks and bleed</b> if the shop asks for it), download the PDF and take it to the shop on a USB stick or send it to them.</p></details>
+    <details><summary>Are my photos uploaded?</summary><p>No. Everything happens on your own phone or computer. Nothing is sent to us.</p></details>
+    <h2>More Tamil and calendar tools</h2>
+    <ul class="rel"><li><a href="../tamil-panchangam/">Tamil Panchangam</a></li><li><a href="../tamil-panchangam-toronto/">Panchangam Toronto</a></li><li><a href="../thithi-calculator/">Thithi calculator</a></li><li><a href="../numerology/">Tamil numerology</a></li><li><a href="../photo-calendar/">Photo calendar (English)</a></li><li><a href="../printable-calendar/">Plain printable calendar</a></li></ul>
+  </div>
+</div>
+<div id="pp"></div>
+<script src="../assets/embed.js?v=14"></script>
+<script src="../assets/lib/pdf-lib.min.js"></script>
+<script src="../assets/tamilcal.js?v=1"></script>
+<script>
+(function(){
+var MT=["ஜனவரி","பிப்ரவரி","மார்ச்","ஏப்ரல்","மே","ஜூன்","ஜூலை","ஆகஸ்ட்","செப்டம்பர்","அக்டோபர்","நவம்பர்","டிசம்பர்"],MST=["ஜன","பிப்","மார்","ஏப்","மே","ஜூன்","ஜூலை","ஆக","செப்","அக்","நவ","டிச"],
+DT=["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"],DLT=["ஞா","தி","செ","பு","வி","வெ","ச"],
+ME=["January","February","March","April","May","June","July","August","September","October","November","December"],DE=["SUN","MON","TUE","WED","THU","FRI","SAT"],DLE=["S","M","T","W","T","F","S"];
+var HNT={"New Year's Day":"ஆங்கிலப் புத்தாண்டு","Family Day":"குடும்ப தினம்","Good Friday":"புனித வெள்ளி","Easter Sunday":"ஈஸ்டர்","Victoria Day":"விக்டோரியா தினம்","Canada Day":"கனடா தினம்","Civic Holiday":"சிவிக் விடுமுறை","Labour Day":"தொழிலாளர் தினம்","Truth & Reconciliation":"உண்மை மற்றும் நல்லிணக்க தினம்","Thanksgiving":"நன்றி தெரிவிக்கும் நாள்","Remembrance Day":"நினைவு தினம்","Christmas":"கிறிஸ்துமஸ்","Boxing Day":"பாக்ஸிங் டே","Valentine's Day":"காதலர் தினம்","Mother's Day":"அன்னையர் தினம்","Father's Day":"தந்தையர் தினம்","Halloween":"ஹாலோவீன்","New Year's Eve":"புத்தாண்டு முன்தினம்","Groundhog Day":"கிரவுண்ட்ஹாக் தினம்","St. Patrick's Day":"செயின்ட் பேட்ரிக் தினம்","Earth Day":"பூமி தினம்"};
+var T=window.TCAL,def=0;T.PL.forEach(function(p,i){if(/^Toronto/.test(p[0]))def=i;});
+var C=window.PCAL={MN:MT.slice(),MS:MST.slice(),DS:DT.slice(),DL:DLT.slice(),HN:HNT,noSpace:true,file:"tamil-photo-calendar",
+ S:{hs:false,pl:def,sys:"t",lg:"ta",std:true,sth:true,snn:true,srk:false,snk:false,sfe:true,smd:true,smo:true},
+ bind:[["pl","num"],["sys","sel"],["lg","sel"],["std","chk"],["sth","chk"],["snn","chk"],["srk","chk"],["snk","chk"],["sfe","chk"],["smd","chk"],["smo","chk"]],
+ addTxt:function(m){return C._ta?"📷 “Add photo” அழுத்தி "+MT[m]+" மாதப் படத்தைச் சேர்க்கவும்":"📷 Press “Add photo” for "+ME[m];},
+ sub:function(y,m,S){var a=T.month(y,m,S.pl,S.sys),f=a[1],l=a[a.length-1],ta=S.lg==="ta";
+   var mm=f.tmT===l.tmT?(ta?f.tmT:f.tmE):(ta?f.tmT+" – "+l.tmT:f.tmE+" – "+l.tmE),yr=ta?l.yT+" வருடம்":l.yE+" year";if(f.yE!==l.yE)yr=ta?f.yT+" / "+l.yT:f.yE+" / "+l.yE;
+   return mm+" · "+yr+" · "+(S.sys==="v"?(ta?"வாக்கியம்":"Vakyam"):(ta?"திருக்கணிதம்":"Thirukanitham"));},
+ cell:function(y,m,d,S){var x=T.month(y,m,S.pl,S.sys)[d],ta=S.lg==="ta",o={top:[],bot:[]};
+   if(S.std)o.tr=x.td===1?(ta?x.tmT:x.tmE)+" 1":String(x.td);
+   if(S.smo&&x.moon)o.mark=x.moon;
+   if(S.sfe||S.smd)x.sp.forEach(function(q){if(q[3]?S.sfe:S.smd){o.top.push([(q[2]?q[2]+" ":"")+(ta?q[1]:q[0]),q[3]?"acc":"#9a3412",q[3]?700:600]);if(q[3])o.big=1;}});
+   if(S.sth)o.bot.push([ta?x.thT:x.thE,"#374151",500,2]);
+   if(S.snk)o.bot.push([(ta?"":"")+(ta?x.nkT:x.nkE),"#374151",500,1]);
+   if(S.snn&&x.nn.length)o.bot.push([(ta?"ந.நே ":"Good ")+x.nn.slice(0,2).join(", "),"#166534",600,2]);
+   if(S.srk)o.bot.push([(ta?"ரா.கா ":"Rahu ")+x.rk,"#991b1b",500,1]);
+   return o;},
+ onSet:function(S){lang(S);},onUI:function(S){lang(S);}};
+function put(a,b){a.length=0;b.forEach(function(v){a.push(v);});}
+function lang(S){var ta=S.lg==="ta";C._ta=ta;C.noSpace=ta;put(C.MN,ta?MT:ME);put(C.MS,ta?MST:ME.map(function(m){return m.slice(0,3);}));put(C.DS,ta?DT:DE);put(C.DL,ta?DLT:DLE);C.HN=ta?HNT:null;}
+var sel=document.getElementById("pl"),h="",gn="";T.PL.forEach(function(p,i){var n=T.PLN[i];if(n!==gn){if(gn)h+="</optgroup>";h+='<optgroup label="'+n+'">';gn=n;}h+='<option value="'+i+'">'+p[0]+"</option>";});sel.innerHTML=h+"</optgroup>";
+lang(C.S);
+})();
+</script>
+<script src="../assets/photocal.js?v=1"></script>
+</body>
+</html>
