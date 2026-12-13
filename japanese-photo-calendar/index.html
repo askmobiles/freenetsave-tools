@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写真カレンダー 2027 無料作成 – 祝日・六曜入り、PDFで印刷 | Japanese Photo Calendar</title>
+<meta name="description" content="自分の写真で2027年のカレンダーを無料で作成。日本またはカナダの祝日、六曜、二十四節気、年中行事入り。表紙・1年カレンダー・会社カレンダーも。印刷用PDF、写真はアップロードされません。">
+<link rel="canonical" href="https://tools.freenetsave.com/japanese-photo-calendar/">
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "写真カレンダー作成", "inLanguage": "ja", "url": "https://tools.freenetsave.com/japanese-photo-calendar/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "description": "自分の写真で2027年のカレンダーを無料で作成。日本またはカナダの祝日、六曜、二十四節気、年中行事入り。表紙・1年カレンダー・会社カレンダーも。印刷用PDF、写真はアップロードされません。"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "六曜は入りますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。大安・仏滅などの六曜を毎日表示できます。"}}, {"@type": "Question", "name": "印刷所で印刷できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。300 dpiの印刷用PDFをダウンロードしてください。"}}, {"@type": "Question", "name": "写真はアップロードされますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。すべてお使いの端末の中で行われます。"}}]}]}</script>
+<style>
+[hidden]{display:none!important}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 12px}
+.card h2{font-size:19px;margin:0 0 10px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:759px){.row2.r3 .f:nth-child(3){grid-column:span 2}}
+@media(min-width:760px){.row2.r3{grid-template-columns:repeat(3,minmax(0,1fr))}.row2.r4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.f label{display:block;font-weight:650;font-size:14.5px;margin:0 0 4px}
+.f select,.f input[type=text],.f input[type=number],.f input[type=date]{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1.5px solid #dde5f2;border-radius:10px;background:#fff;box-sizing:border-box}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:0;font:inherit;font-size:15.5px;padding:10px 12px;border-radius:10px;border:1.5px solid #dde5f2;background:#fff;cursor:pointer;font-weight:650}
+.seg button.on{border-color:var(--brand);background:var(--soft,#eef4ff);color:var(--brand)}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+@media(min-width:600px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.months button{position:relative;aspect-ratio:4/3;border-radius:10px;border:2px solid #dde5f2;background:#f3f6fb center/cover no-repeat;cursor:pointer;font:inherit;padding:0;overflow:hidden}
+.months button span{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.88);font-size:13px;font-weight:750;padding:3px 2px;color:#172033}
+.months button.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.months button i{position:absolute;top:4px;right:6px;font-style:normal;font-size:12px}
+.pv{position:relative;margin:12px auto 0;max-width:620px}
+.pv canvas{width:100%;display:block;border-radius:6px;box-shadow:0 2px 14px rgba(15,23,42,.18);touch-action:none;background:#fff}
+.pv.desk{max-width:860px}
+.pvnav{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 0}
+.pvnav b{min-width:160px;text-align:center}
+.pvnav button{font:inherit;font-size:20px;width:44px;height:40px;border-radius:10px;border:1.5px solid #dde5f2;background:#fff;cursor:pointer}
+.hint{font-size:14px;color:var(--muted);text-align:center;margin:6px 0 0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btnrow .btn{width:auto;flex:1;min-width:150px}
+.btn.line{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.alt{background:var(--accent)}
+.btn.sm{font-size:15px;padding:9px 12px}
+.zoom{display:flex;align-items:center;gap:10px;margin-top:10px}
+.zoom input{flex:1}
+.sty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 12px}@media(min-width:600px){.sty{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.sty button{border:2px solid #dde5f2;border-radius:12px;padding:10px 4px 8px;cursor:pointer;font:inherit;font-weight:700;font-size:14px;color:#172033;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sty button i{display:block;width:70%;height:10px;border-radius:99px}
+.sty button.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sw button{height:38px;border-radius:9px;border:2px solid #dde5f2;cursor:pointer}
+.sw button.on{border-color:#172033;box-shadow:0 0 0 2px #fff inset}
+.chk{display:flex;gap:8px;align-items:center;font-size:15.5px;margin:8px 0}
+.chk input{width:20px;height:20px;flex:none}
+@media(max-width:599px){.row2.ck{grid-template-columns:1fr}}
+.ev{list-style:none;padding:0;margin:10px 0 0}
+.ev li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e5eaf3;font-size:15.5px}
+.ev li b{min-width:74px}
+.ev li span{flex:1}
+.ev li button{border:0;background:none;color:#991b1b;font:inherit;cursor:pointer;font-size:14px}
+.busy{margin-top:10px;font-weight:650;color:var(--brand)}
+#pp{display:none}
+@media print{body *{visibility:hidden}#pp,#pp *{visibility:visible}#pp{display:block;position:absolute;left:0;top:0}#pp img{display:block;width:100%;height:auto;page-break-after:always;break-after:page}#pp img:last-child{page-break-after:auto;break-after:auto}.fh,.ff{display:none!important}}
+.guide{max-width:1240px;margin:26px auto 0;padding:0 4px;color:#25324a;font-size:16.5px;line-height:1.6}
+.guide h2{font-size:22px;margin:26px 0 10px;color:#172033}
+.guide ol,.guide ul{padding-left:22px;margin:0 0 10px}
+.guide li{margin:4px 0}
+.guide details{background:#fff;border:1px solid #dde5f2;border-radius:12px;padding:12px 16px;margin:8px 0}
+.guide summary{font-weight:700;cursor:pointer}
+.guide .rel{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.guide .rel a{display:inline-block;background:#eef4ff;color:#1d4ed8;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:650;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hide-embed">
+    <h1>写真カレンダー作成 <small style="display:block;font-size:.55em;font-weight:700">Japanese Photo Calendar</small></h1>
+    <p class="sub">月ごとに好きな写真を入れて、祝日や誕生日を加え、印刷またはPDFでダウンロード。</p>
+    <p class="langs" style="margin:6px 0 0;font-size:15px">🌐 <a href="../photo-calendar/">English</a> · <a href="../calendrier-photo/">Français (Québec)</a> · <a href="../tamil-photo-calendar/">தமிழ்</a> · <a href="../hindi-photo-calendar/">हिंदी</a> · <a href="../punjabi-photo-calendar/">ਪੰਜਾਬੀ</a> · <a href="../arabic-photo-calendar/">العربية</a> · <a href="../persian-photo-calendar/">فارسی</a> · <a href="../urdu-photo-calendar/">اردو</a> · <a href="../gujarati-photo-calendar/">ગુજરાતી</a> · <a href="../malayalam-photo-calendar/">മലയാളം</a> · <a href="../chinese-photo-calendar/">中文</a> · <a href="../calendario-con-fotos/">Español</a> · <a href="../tagalog-photo-calendar/">Tagalog</a> · <a href="../korean-photo-calendar/">한국어</a> · <a href="../vietnamese-photo-calendar/">Tiếng Việt</a> · <a href="../bengali-photo-calendar/">বাংলা</a> · <a href="../telugu-photo-calendar/">తెలుగు</a> · <a href="../sinhala-photo-calendar/">සිංහල</a> · <a href="../japanese-photo-calendar/">日本語</a> · <a href="../calendario-com-fotos/">Português</a> · <a href="../calendario-con-foto/">Italiano</a> · <a href="../fotokalender/">Deutsch</a> · <a href="../kalendarz-ze-zdjeciami/">Polski</a> · <a href="../ukrainian-photo-calendar/">Українська</a> · <a href="../russian-photo-calendar/">Русский</a> · <a href="../greek-photo-calendar/">Ελληνικά</a> · <a href="../african-photo-calendar/">African</a></p>
+  </div>
+
+  <div class="card">
+    <h2>1. あなたのカレンダー</h2>
+    <div class="seg" id="mode"><button type="button" data-v="12" class="on">12か月</button><button type="button" data-v="1">1か月</button><button type="button" data-v="0">1ページに1年</button></div>
+    <div class="row2 r3" style="margin-top:10px">
+      <div class="f"><label for="sm" id="sml">最初の月</label><select id="sm"></select></div>
+      <div class="f"><label for="sy">年</label><input id="sy" type="number" inputmode="numeric" min="1900" max="2200"></div>
+      <div class="f"><label for="ttl">タイトル <small>（任意）</small></label><input id="ttl" type="text" maxlength="40" placeholder="例：わが家"></div>
+    </div>
+    <div class="months" id="months"></div>
+    <div id="covw"><label class="chk"><input type="checkbox" id="cov"> 表紙を追加（写真・年・タイトル）</label>
+    <div class="f" id="ctw" hidden style="max-width:420px"><label for="ct">表紙のタイトル</label><input id="ct" type="text" maxlength="60" placeholder="例：山田家 2027"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>祝日と暦</h2>
+    <div class="row2 r3">
+      <div class="f"><label for="ct2">祝日</label><select id="ct2"><option value="jp">日本</option><option value="ca">カナダ（オンタリオ州）</option><option value="none">表示しない</option></select></div>
+    </div>
+    <div class="row2 ck" style="margin-top:6px">
+      <label class="chk"><input type="checkbox" id="sro"> 六曜（大安・仏滅など）</label>
+      <label class="chk"><input type="checkbox" id="sre"> 年中行事（節分・ひな祭り・七夕・お盆…）</label>
+      <label class="chk"><input type="checkbox" id="ssk"> 二十四節気</label>
+    </div>
+    <p class="lead" style="margin:6px 0 0">振替休日・国民の休日は表示していません。六曜は旧暦から計算しています。</p>
+  </div>
+
+  <div class="card">
+    <h2>2. 写真： <span id="pmn">今月</span></h2>
+    <div class="btnrow" style="margin-top:0">
+      <button class="btn sm" type="button" id="addp">📷 写真を追加</button>
+      <button class="btn line sm" type="button" id="addm">🗂️ 12枚まとめて追加</button>
+      <button class="btn line sm" type="button" id="allp">🖼️ 全部の月に同じ写真</button>
+      <button class="btn line sm" type="button" id="rmp" hidden>写真を削除</button>
+    </div>
+    <input type="file" id="fp" accept="image/*,.heic,.heif" hidden>
+    <input type="file" id="fm" accept="image/*,.heic,.heif" multiple hidden>
+    <input type="file" id="fa" accept="image/*,.heic,.heif" hidden>
+    <div class="zoom" id="zr" hidden><span>🔍 ズーム</span><input type="range" id="zm" min="1" max="3" step="0.01" value="1"></div>
+    <p class="lead" id="ph" style="margin:8px 0 0">カレンダー上で写真をドラッグして動かせます。写真のない月は「全部の月」の写真を使います。</p>
+    <div class="busy" id="pst" hidden></div>
+  </div>
+
+  <div class="pv" id="pvw"><canvas id="pv" aria-label="カレンダーのプレビュー"></canvas></div>
+  <div class="pvnav" id="pvnav"><button type="button" id="pvp" aria-label="前の月">‹</button><b id="pvt"></b><button type="button" id="pvn" aria-label="次の月">›</button></div>
+  <p class="hint">日付をタップして誕生日や予定を追加。写真はドラッグで移動。</p>
+
+  <div class="card" id="evc" style="margin-top:16px">
+    <h2>3. 誕生日とリマインダー</h2>
+    <div class="row2 r4">
+      <div class="f"><label for="ed">日付</label><input id="ed" type="date"></div>
+      <div class="f"><label for="ei">種類</label><select id="ei"><option value="🎂">🎂 誕生日</option><option value="💍">💍 結婚記念日</option><option value="⭐">⭐ 予定</option><option value="📌">📌 支払い</option><option value="🎉">🎉 パーティー</option><option value="✈️">✈️ 旅行</option><option value="🩺">🩺 通院</option><option value="">アイコンなし</option></select></div>
+      <div class="f" style="grid-column:span 2"><label for="et">メモ</label><input id="et" type="text" maxlength="40" placeholder="例：お母さんの誕生日"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="er" checked> 毎年くり返す</label>
+    <button class="btn" type="button" id="ea">カレンダーに追加</button>
+    <ul class="ev" id="evl"></ul>
+  </div>
+
+  <div class="card">
+    <h2>4. デザイン</h2>
+    <div class="f"><label>おすすめデザイン</label><div class="sty" id="sty"></div></div>
+    <div class="row2 r4">
+      <div class="f"><label for="pz">用紙</label><select id="pz"><option value="L">レター（8.5 × 11 インチ）</option><option value="A">A4</option></select></div>
+      <div class="f"><label for="ly">レイアウト</label><select id="ly"><option value="w">壁掛け：写真を上に</option><option value="d">卓上：写真を左に</option></select></div>
+      <div class="f"><label for="pe">写真のフチ</label><select id="pe"><option value="b">白フチ</option><option value="e">フチなし</option></select></div>
+      <div class="f"><label for="wk">週の始まり</label><select id="wk"><option value="0">日曜日</option><option value="1">月曜日</option></select></div>
+      <div class="f"><label for="fn">文字</label><select id="fn"><option value="c">シンプル</option><option value="s">クラシック</option><option value="b">太字</option></select></div>
+      <div class="f"><label for="pt">模様</label><select id="pt"><option value="">なし</option><option value="dots">水玉</option><option value="stripes">ストライプ</option><option value="confetti">紙吹雪</option><option value="stars">星</option><option value="hearts">ハート</option></select></div>
+      <div class="f" style="grid-column:span 2"><label>背景写真 <small>（任意）</small></label><div class="btnrow" style="margin:0"><button class="btn line sm" type="button" id="bga">背景を追加</button><button class="btn line sm" type="button" id="bgr" hidden>削除</button></div><input type="file" id="fb" accept="image/*,.heic,.heif" hidden></div>
+    </div>
+    <div class="zoom" id="bgs" hidden><span>背景の濃さ</span><input type="range" id="bgk" min="0.1" max="1" step="0.05" value="0.35"></div>
+    <div class="row2" style="margin-top:12px">
+      <div class="f"><label>色</label><div class="sw" id="acs"></div></div>
+      <div class="f"><label>ページの色</label><div class="sw" id="bgc"></div></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="hc" checked> 祝日を表示</label>
+    <label class="chk"><input type="checkbox" id="hs" checked> 記念日（バレンタイン・母の日・ハロウィン…）</label>
+    <label class="chk"><input type="checkbox" id="mi" checked> 前月と翌月の小さなカレンダー</label>
+  </div>
+
+  <div class="card">
+    <h2>お店の情報 <small style="font-weight:600;color:var(--muted)">（任意）</small></h2>
+    <p class="lead" style="margin:0 0 10px">お客様に配る会社カレンダー：各ページにロゴ・電話番号・ウェブサイト・QRコード。</p>
+    <div class="row2 r3">
+      <div class="f"><label for="bn">店名・会社名</label><input id="bn" type="text" maxlength="60" placeholder="例：山田モバイル"></div>
+      <div class="f"><label for="bp">電話番号</label><input id="bp" type="text" maxlength="40" inputmode="tel" placeholder="例：416-555-0123"></div>
+      <div class="f"><label for="bw">ウェブサイト</label><input id="bw" type="text" maxlength="60" inputmode="url" placeholder="例：yamadamobile.ca"></div>
+    </div>
+    <div class="btnrow"><button class="btn line sm" type="button" id="lga">ロゴを追加</button><button class="btn line sm" type="button" id="lgr" hidden>ロゴを削除</button></div>
+    <input type="file" id="fl" accept="image/*" hidden>
+    <label class="chk"><input type="checkbox" id="bq" checked> ウェブサイト（または電話）のQRコード</label>
+    <div class="busy" id="bst" hidden></div>
+  </div>
+
+  <div class="card">
+    <h2>5. 印刷または保存</h2>
+    <div class="f" style="max-width:520px"><label for="q">ファイルの種類</label><select id="q"><option value="p">印刷用PDF · 300 dpi（高画質・印刷に最適）</option><option value="s">標準PDF · 170 dpi（小さいファイル）</option><option value="j">JPG画像 · 300 dpi（このページ）</option><option value="n">PNG画像 · 300 dpi（このページ）</option></select></div>
+    <label class="chk" id="blw"><input type="checkbox" id="bl"> トンボと塗り足し（印刷所向け）</label>
+    <p class="lead" id="res" style="margin:6px 0 0"></p>
+    <div class="btnrow">
+      <button class="btn alt" type="button" id="pdf">⬇️ <span id="dlt">PDFをダウンロード</span></button>
+      <button class="btn" type="button" id="prt">🖨️ 印刷</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn line sm" type="button" id="sv">💾 カレンダーを保存</button>
+      <button class="btn line sm" type="button" id="op">📂 保存したカレンダーを開く</button>
+      <input type="file" id="fo" accept=".json,application/json" hidden>
+    </div>
+    <div class="busy" id="ost" hidden></div>
+    <p class="lead" style="margin-top:10px">「カレンダーを保存」で写真とメモ入りの小さなファイルができます。次回ここで開けば続きを作れます。</p>
+  </div>
+  <p class="note">🔒 このツールはお使いの端末だけで動きます。写真・誕生日・メモがアップロードや保存されることはありません。</p>
+
+  <div class="guide">
+    <h2>写真カレンダーの作り方</h2>
+    <ol>
+      <li><b>12か月</b>・<b>1か月</b>・<b>1ページに1年</b>から選び、最初の月を選びます。</li>
+      <li>祝日（日本またはカナダ）と、六曜・年中行事・二十四節気の表示を選びます。</li>
+      <li>月をタップして<b>写真を追加</b>、または12枚まとめて追加。写真はドラッグで調整。</li>
+      <li>日付をタップして誕生日や予定を追加。</li>
+      <li>ファイルの種類を選んで<b>ダウンロード</b>または<b>印刷</b>。</li>
+    </ol>
+    <h2>よくある質問</h2>
+    <details><summary>印刷所で印刷できますか？</summary><p>はい。<b>印刷用PDF · 300 dpi</b>を選び、USBメモリで持ち込むか送ってください。</p></details>
+    <details><summary>写真はアップロードされますか？</summary><p>いいえ。すべてスマホやパソコンの中で行われます。</p></details>
+    <h2>ほかのカレンダー</h2>
+    <ul class="rel"><li><a href="../photo-calendar/">Photo calendar (English)</a></li><li><a href="../calendrier-photo/">Calendrier photo</a></li><li><a href="../calendario-con-fotos/">Calendario con fotos</a></li></ul>
+
+  </div>
+</div>
+<div id="pp"></div>
+<script src="../assets/embed.js?v=14"></script>
+<script src="../assets/lib/pdf-lib.min.js"></script>
+<script src="../assets/wcal.js?v=4"></script>
+<script>
+(function(){
+function nth(y,m,dow,n){var d=new Date(y,m,1),f=(dow-d.getDay()+7)%7;return 1+f+(n-1)*7;}
+function last(y,m,dow){var d=new Date(y,m+1,0).getDate();while(new Date(y,m,d).getDay()!==dow)d--;return d;}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;return new Date(y,mo-1,da);}
+function put(a,b){a.length=0;b.forEach(function(v){a.push(v);});}
+function caHol(y,m,A,N){var e=easter(y),g=new Date(e);g.setDate(e.getDate()-2);if(m===0)A(1,N[0]);if(m===1)A(nth(y,1,1,3),N[1]);if(g.getMonth()===m)A(g.getDate(),N[2]);if(m===4){var v=24;while(new Date(y,4,v).getDay()!==1)v--;A(v,N[3]);}if(m===6)A(1,N[4]);if(m===7)A(nth(y,7,1,1),N[5]);if(m===8){A(nth(y,8,1,1),N[6]);A(30,N[7]);}if(m===9)A(nth(y,9,1,2),N[8]);if(m===10)A(11,N[9]);if(m===11){A(25,N[10]);A(26,N[11]);}}
+function eo(y,m,o,A,t){var e=easter(y),x=new Date(e);x.setDate(e.getDate()+o);if(x.getMonth()===m)A(x.getDate(),t);}
+function oe(y){var a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,mo=Math.floor((d+e+114)/31),da=(d+e+114)%31+1;return new Date(y,mo-1,da+13);}
+function oo(y,m,o,A,t){var e=oe(y),x=new Date(e);x.setDate(e.getDate()+o);if(x.getMonth()===m)A(x.getDate(),t);}
+var W=window.WCAL;
+var RK=["大安","赤口","先勝","友引","先負","仏滅"],SK=["春分","清明","穀雨","立夏","小満","芒種","夏至","小暑","大暑","立秋","処暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至","小寒","大寒","立春","雨水","啓蟄"];
+window.PCAL={file:"japanese-photo-calendar",coverWord:"カレンダー",noSpace:true,MN:["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],MS:["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],DS:["日", "月", "火", "水", "木", "金", "土"],DL:["日", "月", "火", "水", "木", "金", "土"],T:{"cover": "表紙", "year": "1年", "month": "月", "start": "最初の月", "sty": ["家族", "子ども", "結婚", "自然", "花", "シンプル"], "addPh": "📷「写真を追加」を押して{0}の写真を入れてください", "covPh": "📷「写真を追加」を押して表紙の写真を入れてください", "yrPh": "📷「写真を追加」を押して1年ページの写真を入れてください", "opening": "画像を開いています…", "openingI": "iPhoneの写真を開いています…", "badPic": "この画像は開けませんでした。JPGかPNGの写真をお試しください。", "added": "✅ {0}枚追加しました。1枚ずつドラッグして調整してください。", "openN": "写真 {0}/{1} を開いています…", "making": "{0}/{1} ページ目を作成中…", "makingP": "画像を作成中…", "picReady": "✅ 画像ができました。", "wait": "少し待ってからもう一度お試しください。", "finishing": "PDFを仕上げています…", "pdfReady": "✅ PDFができました。家や印刷所で印刷できます。", "pdfFail": "PDFを作れませんでした。標準PDFをお試しください。", "saved": "✅ 端末に保存しました。次回ここで開いてください。", "openCal": "カレンダーを開いています…", "calOpen": "✅ カレンダーを開きました。", "badFile": "このファイルは保存したカレンダーではありません。", "every": "（毎年）", "remove": "削除", "dl": "{0}をダウンロード", "res": "解像度：{0} dpi · 1ページ {1} × {2} ピクセル", "land": "、横向き", "bleedTx": "、1/8インチの塗り足しとトンボ付き", "resS": "家庭用プリンターや共有に向いています。", "resP": "印刷所や高品質な写真プリンター向けのくっきり写真。", "resJ": "画面のページの画像、共有や印刷用。"},
+ S:{"ct2": "jp", "sro": true, "sre": true, "ssk": false, "hs": false},bind:[["ct2", "sel"], ["sro", "chk"], ["sre", "chk"], ["ssk", "chk"]],
+ hol:function(y,m,S){var r={},st=1,c=S.ct2,n=new Date(y,m+1,0).getDate();function A(d,t){(r[d]=r[d]||[]).push([t,st]);}
+if(S.hc){if(c==="ca")caHol(y,m,A,["元日","ファミリーデー","聖金曜日","ヴィクトリア・デー","カナダ・デー","シビック・ホリデー","レイバー・デー","真実と和解の日","感謝祭","リメンブランス・デー","クリスマス","ボクシング・デー"]);
+ if(c==="jp"){if(m===0){A(1,"元日");A(nth(y,0,1,2),"成人の日");}if(m===1){A(11,"建国記念の日");A(23,"天皇誕生日");}if(m===3)A(29,"昭和の日");if(m===4){A(3,"憲法記念日");A(4,"みどりの日");A(5,"こどもの日");}if(m===6)A(nth(y,6,1,3),"海の日");if(m===7)A(11,"山の日");if(m===8)A(nth(y,8,1,3),"敬老の日");if(m===9)A(nth(y,9,1,2),"スポーツの日");if(m===10){A(3,"文化の日");A(23,"勤労感謝の日");}
+  if(W&&(m===2||m===8))for(var d=1;d<=n;d++){var t=W.term(y,m+1,d,9);if(t===0)A(d,"春分の日");if(t===12)A(d,"秋分の日");}}}
+ st=0;if(S.sre){if(m===1){A(3,"節分");A(14,"バレンタインデー");}if(m===2){A(3,"ひな祭り");A(14,"ホワイトデー");}if(m===4)A(nth(y,4,0,2),"母の日");if(m===5)A(nth(y,5,0,3),"父の日");if(m===6)A(7,"七夕");if(m===7)for(var k=13;k<=16;k++)A(k,"お盆");if(m===9)A(31,"ハロウィン");if(m===10)A(15,"七五三");if(m===11){A(25,"クリスマス");A(31,"大晦日");}}
+ return r;},sub:function(y,m,S){return "令和"+(y-2018)+"年";},cell:function(y,m,d,S){if(!W)return null;var o={top:[],bot:[]};if(S.sro){var q=W.chn(y,m+1,d,9);o.tr=RK[(q.m+q.d)%6];}if(S.ssk){var t=W.term(y,m+1,d,9);if(t>=0)o.bot.push([SK[t],"#374151",500,1]);}return o;}};
+})();
+</script>
+<script src="../assets/photocal.js?v=5"></script>
+</body>
+</html>

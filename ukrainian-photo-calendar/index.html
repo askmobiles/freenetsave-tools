@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фотокалендар 2027 своїми руками – безкоштовно, PDF для друку | Ukrainian Photo Calendar</title>
+<meta name="description" content="Створіть безкоштовно власний календар 2027 зі своїми фото, днями народження та святами України або Канади: Великдень, Трійця, Різдво за новим і юліанським календарем. PDF для друку, фото не завантажуються.">
+<link rel="canonical" href="https://tools.freenetsave.com/ukrainian-photo-calendar/">
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Фотокалендар", "inLanguage": "uk", "url": "https://tools.freenetsave.com/ukrainian-photo-calendar/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "description": "Створіть безкоштовно власний календар 2027 зі своїми фото, днями народження та святами України або Канади: Великдень, Трійця, Різдво за новим і юліанським календарем. PDF для друку, фото не завантажуються."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Які свята є в календарі?", "acceptedAnswer": {"@type": "Answer", "text": "Державні свята України або Канади, Великдень і Трійця за православною пасхалією, і за бажання — Різдво 7 січня."}}, {"@type": "Question", "name": "Чи можна надрукувати в друкарні?", "acceptedAnswer": {"@type": "Answer", "text": "Так. Завантажте PDF для друку 300 dpi."}}, {"@type": "Question", "name": "Чи завантажуються мої фото?", "acceptedAnswer": {"@type": "Answer", "text": "Ні. Усе відбувається на вашому пристрої."}}]}]}</script>
+<style>
+[hidden]{display:none!important}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 12px}
+.card h2{font-size:19px;margin:0 0 10px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:759px){.row2.r3 .f:nth-child(3){grid-column:span 2}}
+@media(min-width:760px){.row2.r3{grid-template-columns:repeat(3,minmax(0,1fr))}.row2.r4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.f label{display:block;font-weight:650;font-size:14.5px;margin:0 0 4px}
+.f select,.f input[type=text],.f input[type=number],.f input[type=date]{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1.5px solid #dde5f2;border-radius:10px;background:#fff;box-sizing:border-box}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:0;font:inherit;font-size:15.5px;padding:10px 12px;border-radius:10px;border:1.5px solid #dde5f2;background:#fff;cursor:pointer;font-weight:650}
+.seg button.on{border-color:var(--brand);background:var(--soft,#eef4ff);color:var(--brand)}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+@media(min-width:600px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.months button{position:relative;aspect-ratio:4/3;border-radius:10px;border:2px solid #dde5f2;background:#f3f6fb center/cover no-repeat;cursor:pointer;font:inherit;padding:0;overflow:hidden}
+.months button span{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.88);font-size:13px;font-weight:750;padding:3px 2px;color:#172033}
+.months button.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.months button i{position:absolute;top:4px;right:6px;font-style:normal;font-size:12px}
+.pv{position:relative;margin:12px auto 0;max-width:620px}
+.pv canvas{width:100%;display:block;border-radius:6px;box-shadow:0 2px 14px rgba(15,23,42,.18);touch-action:none;background:#fff}
+.pv.desk{max-width:860px}
+.pvnav{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 0}
+.pvnav b{min-width:160px;text-align:center}
+.pvnav button{font:inherit;font-size:20px;width:44px;height:40px;border-radius:10px;border:1.5px solid #dde5f2;background:#fff;cursor:pointer}
+.hint{font-size:14px;color:var(--muted);text-align:center;margin:6px 0 0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btnrow .btn{width:auto;flex:1;min-width:150px}
+.btn.line{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.alt{background:var(--accent)}
+.btn.sm{font-size:15px;padding:9px 12px}
+.zoom{display:flex;align-items:center;gap:10px;margin-top:10px}
+.zoom input{flex:1}
+.sty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 12px}@media(min-width:600px){.sty{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.sty button{border:2px solid #dde5f2;border-radius:12px;padding:10px 4px 8px;cursor:pointer;font:inherit;font-weight:700;font-size:14px;color:#172033;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sty button i{display:block;width:70%;height:10px;border-radius:99px}
+.sty button.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sw button{height:38px;border-radius:9px;border:2px solid #dde5f2;cursor:pointer}
+.sw button.on{border-color:#172033;box-shadow:0 0 0 2px #fff inset}
+.chk{display:flex;gap:8px;align-items:center;font-size:15.5px;margin:8px 0}
+.chk input{width:20px;height:20px;flex:none}
+@media(max-width:599px){.row2.ck{grid-template-columns:1fr}}
+.ev{list-style:none;padding:0;margin:10px 0 0}
+.ev li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e5eaf3;font-size:15.5px}
+.ev li b{min-width:74px}
+.ev li span{flex:1}
+.ev li button{border:0;background:none;color:#991b1b;font:inherit;cursor:pointer;font-size:14px}
+.busy{margin-top:10px;font-weight:650;color:var(--brand)}
+#pp{display:none}
+@media print{body *{visibility:hidden}#pp,#pp *{visibility:visible}#pp{display:block;position:absolute;left:0;top:0}#pp img{display:block;width:100%;height:auto;page-break-after:always;break-after:page}#pp img:last-child{page-break-after:auto;break-after:auto}.fh,.ff{display:none!important}}
+.guide{max-width:1240px;margin:26px auto 0;padding:0 4px;color:#25324a;font-size:16.5px;line-height:1.6}
+.guide h2{font-size:22px;margin:26px 0 10px;color:#172033}
+.guide ol,.guide ul{padding-left:22px;margin:0 0 10px}
+.guide li{margin:4px 0}
+.guide details{background:#fff;border:1px solid #dde5f2;border-radius:12px;padding:12px 16px;margin:8px 0}
+.guide summary{font-weight:700;cursor:pointer}
+.guide .rel{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.guide .rel a{display:inline-block;background:#eef4ff;color:#1d4ed8;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:650;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hide-embed">
+    <h1>Фотокалендар своїми руками <small style="display:block;font-size:.55em;font-weight:700">Ukrainian Photo Calendar</small></h1>
+    <p class="sub">Додайте фото на кожен місяць, дні народження й нагадування, а потім надрукуйте або завантажте PDF.</p>
+    <p class="langs" style="margin:6px 0 0;font-size:15px">🌐 <a href="../photo-calendar/">English</a> · <a href="../calendrier-photo/">Français (Québec)</a> · <a href="../tamil-photo-calendar/">தமிழ்</a> · <a href="../hindi-photo-calendar/">हिंदी</a> · <a href="../punjabi-photo-calendar/">ਪੰਜਾਬੀ</a> · <a href="../arabic-photo-calendar/">العربية</a> · <a href="../persian-photo-calendar/">فارسی</a> · <a href="../urdu-photo-calendar/">اردو</a> · <a href="../gujarati-photo-calendar/">ગુજરાતી</a> · <a href="../malayalam-photo-calendar/">മലയാളം</a> · <a href="../chinese-photo-calendar/">中文</a> · <a href="../calendario-con-fotos/">Español</a> · <a href="../tagalog-photo-calendar/">Tagalog</a> · <a href="../korean-photo-calendar/">한국어</a> · <a href="../vietnamese-photo-calendar/">Tiếng Việt</a> · <a href="../bengali-photo-calendar/">বাংলা</a> · <a href="../telugu-photo-calendar/">తెలుగు</a> · <a href="../sinhala-photo-calendar/">සිංහල</a> · <a href="../japanese-photo-calendar/">日本語</a> · <a href="../calendario-com-fotos/">Português</a> · <a href="../calendario-con-foto/">Italiano</a> · <a href="../fotokalender/">Deutsch</a> · <a href="../kalendarz-ze-zdjeciami/">Polski</a> · <a href="../ukrainian-photo-calendar/">Українська</a> · <a href="../russian-photo-calendar/">Русский</a> · <a href="../greek-photo-calendar/">Ελληνικά</a> · <a href="../african-photo-calendar/">African</a></p>
+  </div>
+
+  <div class="card">
+    <h2>1. Ваш календар</h2>
+    <div class="seg" id="mode"><button type="button" data-v="12" class="on">12 місяців</button><button type="button" data-v="1">Один місяць</button><button type="button" data-v="0">Увесь рік на одній сторінці</button></div>
+    <div class="row2 r3" style="margin-top:10px">
+      <div class="f"><label for="sm" id="sml">Перший місяць</label><select id="sm"></select></div>
+      <div class="f"><label for="sy">Рік</label><input id="sy" type="number" inputmode="numeric" min="1900" max="2200"></div>
+      <div class="f"><label for="ttl">Назва <small>(необов’язково)</small></label><input id="ttl" type="text" maxlength="40" placeholder="напр. Наша родина"></div>
+    </div>
+    <div class="months" id="months"></div>
+    <div id="covw"><label class="chk"><input type="checkbox" id="cov"> Додати обкладинку (фото, рік і назва)</label>
+    <div class="f" id="ctw" hidden style="max-width:420px"><label for="ct">Назва обкладинки</label><input id="ct" type="text" maxlength="60" placeholder="напр. Родина Коваленків 2027"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Свята</h2>
+    <div class="row2 r3">
+      <div class="f"><label for="ct2">Свята</label><select id="ct2"><option value="ua">Україна</option><option value="ca">Канада (Онтаріо)</option></select></div>
+    </div>
+    <div class="row2 ck" style="margin-top:6px">
+      <label class="chk"><input type="checkbox" id="sre"> Церковні свята (Великдень, Трійця, Водохреще…)</label>
+      <label class="chk"><input type="checkbox" id="sjc"> Свята за юліанським календарем (Різдво 7 січня, Святвечір 6 січня)</label>
+    </div>
+    <p class="lead" style="margin:6px 0 0">Великдень і Трійця — за православною пасхалією. Під час воєнного стану святкові дні не є вихідними.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Фото для <span id="pmn">цей місяць</span></h2>
+    <div class="btnrow" style="margin-top:0">
+      <button class="btn sm" type="button" id="addp">📷 Додати фото</button>
+      <button class="btn line sm" type="button" id="addm">🗂️ Додати 12 фото разом</button>
+      <button class="btn line sm" type="button" id="allp">🖼️ Одне фото для всіх місяців</button>
+      <button class="btn line sm" type="button" id="rmp" hidden>Видалити фото</button>
+    </div>
+    <input type="file" id="fp" accept="image/*,.heic,.heif" hidden>
+    <input type="file" id="fm" accept="image/*,.heic,.heif" multiple hidden>
+    <input type="file" id="fa" accept="image/*,.heic,.heif" hidden>
+    <div class="zoom" id="zr" hidden><span>🔍 Масштаб</span><input type="range" id="zm" min="1" max="3" step="0.01" value="1"></div>
+    <p class="lead" id="ph" style="margin:8px 0 0">Перетягніть фото на календарі, щоб пересунути. Місяці без власного фото беруть фото «для всіх місяців».</p>
+    <div class="busy" id="pst" hidden></div>
+  </div>
+
+  <div class="pv" id="pvw"><canvas id="pv" aria-label="Перегляд календаря"></canvas></div>
+  <div class="pvnav" id="pvnav"><button type="button" id="pvp" aria-label="Попередній місяць">‹</button><b id="pvt"></b><button type="button" id="pvn" aria-label="Наступний місяць">›</button></div>
+  <p class="hint">Торкніться дати, щоб додати день народження чи нагадування. Перетягніть фото, щоб пересунути.</p>
+
+  <div class="card" id="evc" style="margin-top:16px">
+    <h2>3. Дні народження й нагадування</h2>
+    <div class="row2 r4">
+      <div class="f"><label for="ed">Дата</label><input id="ed" type="date"></div>
+      <div class="f"><label for="ei">Тип</label><select id="ei"><option value="🎂">🎂 День народження</option><option value="💍">💍 Річниця весілля</option><option value="⭐">⭐ Нагадування</option><option value="📌">📌 Рахунок / оплата</option><option value="🎉">🎉 Свято</option><option value="✈️">✈️ Подорож</option><option value="🩺">🩺 Візит до лікаря</option><option value="">Без значка</option></select></div>
+      <div class="f" style="grid-column:span 2"><label for="et">Нотатка</label><input id="et" type="text" maxlength="40" placeholder="напр. День народження мами"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="er" checked> Повторювати щороку</label>
+    <button class="btn" type="button" id="ea">Додати до календаря</button>
+    <ul class="ev" id="evl"></ul>
+  </div>
+
+  <div class="card">
+    <h2>4. Вигляд</h2>
+    <div class="f"><label>Готові стилі</label><div class="sty" id="sty"></div></div>
+    <div class="row2 r4">
+      <div class="f"><label for="pz">Папір</label><select id="pz"><option value="L">Letter (8,5 × 11 дюйма)</option><option value="A">A4</option></select></div>
+      <div class="f"><label for="ly">Макет</label><select id="ly"><option value="w">Настінний: фото вгорі</option><option value="d">Настільний: фото ліворуч</option></select></div>
+      <div class="f"><label for="pe">Край фото</label><select id="pe"><option value="b">Біла рамка</option><option value="e">До краю</option></select></div>
+      <div class="f"><label for="wk">Тиждень починається з</label><select id="wk"><option value="0">Неділя</option><option value="1">Понеділок</option></select></div>
+      <div class="f"><label for="fn">Шрифт</label><select id="fn"><option value="c">Простий</option><option value="s">Класичний</option><option value="b">Жирний</option></select></div>
+      <div class="f"><label for="pt">Візерунок</label><select id="pt"><option value="">Немає</option><option value="dots">Горошок</option><option value="stripes">Смужки</option><option value="confetti">Конфеті</option><option value="stars">Зірки</option><option value="hearts">Серця</option></select></div>
+      <div class="f" style="grid-column:span 2"><label>Фонове фото <small>(необов’язково)</small></label><div class="btnrow" style="margin:0"><button class="btn line sm" type="button" id="bga">Додати тло</button><button class="btn line sm" type="button" id="bgr" hidden>Видалити</button></div><input type="file" id="fb" accept="image/*,.heic,.heif" hidden></div>
+    </div>
+    <div class="zoom" id="bgs" hidden><span>Насиченість тла</span><input type="range" id="bgk" min="0.1" max="1" step="0.05" value="0.35"></div>
+    <div class="row2" style="margin-top:12px">
+      <div class="f"><label>Колір</label><div class="sw" id="acs"></div></div>
+      <div class="f"><label>Колір сторінки</label><div class="sw" id="bgc"></div></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="hc" checked> Показати свята</label>
+    <label class="chk"><input type="checkbox" id="hs" checked> Особливі дні (День святого Валентина, День матері, Гелловін…)</label>
+    <label class="chk"><input type="checkbox" id="mi" checked> Малі календарі попереднього й наступного місяця</label>
+  </div>
+
+  <div class="card">
+    <h2>Дані компанії <small style="font-weight:600;color:var(--muted)">(необов’язково)</small></h2>
+    <p class="lead" style="margin:0 0 10px">Корпоративний календар для клієнтів: логотип, телефон, сайт і QR-код на кожній сторінці.</p>
+    <div class="row2 r3">
+      <div class="f"><label for="bn">Назва компанії</label><input id="bn" type="text" maxlength="60" placeholder="напр. Коваленко Мобайл"></div>
+      <div class="f"><label for="bp">Телефон</label><input id="bp" type="text" maxlength="40" inputmode="tel" placeholder="напр. 416-555-0123"></div>
+      <div class="f"><label for="bw">Сайт</label><input id="bw" type="text" maxlength="60" inputmode="url" placeholder="напр. kovalenkomobile.ca"></div>
+    </div>
+    <div class="btnrow"><button class="btn line sm" type="button" id="lga">Додати логотип</button><button class="btn line sm" type="button" id="lgr" hidden>Видалити логотип</button></div>
+    <input type="file" id="fl" accept="image/*" hidden>
+    <label class="chk"><input type="checkbox" id="bq" checked> QR-код сайту (або телефону)</label>
+    <div class="busy" id="bst" hidden></div>
+  </div>
+
+  <div class="card">
+    <h2>5. Друк або збереження</h2>
+    <div class="f" style="max-width:520px"><label for="q">Тип файлу</label><select id="q"><option value="p">PDF для друку · 300 dpi (висока якість, найкраще для друку)</option><option value="s">PDF стандарт · 170 dpi (менший файл)</option><option value="j">Зображення JPG · 300 dpi (ця сторінка)</option><option value="n">Зображення PNG · 300 dpi (ця сторінка)</option></select></div>
+    <label class="chk" id="blw"><input type="checkbox" id="bl"> Мітки обрізу й випуск (для друкарні)</label>
+    <p class="lead" id="res" style="margin:6px 0 0"></p>
+    <div class="btnrow">
+      <button class="btn alt" type="button" id="pdf">⬇️ <span id="dlt">Завантажити PDF</span></button>
+      <button class="btn" type="button" id="prt">🖨️ Друк</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn line sm" type="button" id="sv">💾 Зберегти мій календар</button>
+      <button class="btn line sm" type="button" id="op">📂 Відкрити збережений календар</button>
+      <input type="file" id="fo" accept=".json,application/json" hidden>
+    </div>
+    <div class="busy" id="ost" hidden></div>
+    <p class="lead" style="margin-top:10px">«Зберегти мій календар» дає невеликий файл із фото й нотатками. Відкрийте його тут наступного разу, щоб продовжити.</p>
+  </div>
+  <p class="note">🔒 Цей інструмент працює на вашому пристрої. Фото, дні народження й нотатки ніколи не завантажуються й не зберігаються.</p>
+
+  <div class="guide">
+    <h2>Як зробити фотокалендар</h2>
+    <ol>
+      <li>Виберіть <b>12 місяців</b>, <b>Один місяць</b> або <b>Увесь рік на одній сторінці</b> і перший місяць.</li>
+      <li>Виберіть свята: Україна чи Канада, і чи показувати дати за юліанським календарем.</li>
+      <li>Торкніться місяця й натисніть <b>Додати фото</b>, або додайте 12 фото разом.</li>
+      <li>Торкніться дати, щоб додати день народження чи нагадування.</li>
+      <li>Виберіть тип файлу й натисніть <b>Завантажити</b> або <b>Друк</b>.</li>
+    </ol>
+    <h2>Питання</h2>
+    <details><summary>Чи можна надрукувати в друкарні?</summary><p>Так. Виберіть <b>PDF для друку · 300 dpi</b> і принесіть файл на флешці.</p></details>
+    <details><summary>Чи завантажуються мої фото?</summary><p>Ні. Усе відбувається на вашому телефоні чи комп’ютері.</p></details>
+    <h2>Інші календарі</h2>
+    <ul class="rel"><li><a href="../photo-calendar/">Photo calendar (English)</a></li><li><a href="../calendrier-photo/">Calendrier photo</a></li><li><a href="../calendario-con-fotos/">Calendario con fotos</a></li></ul>
+
+  </div>
+</div>
+<div id="pp"></div>
+<script src="../assets/embed.js?v=14"></script>
+<script src="../assets/lib/pdf-lib.min.js"></script>
+
+<script>
+(function(){
+function nth(y,m,dow,n){var d=new Date(y,m,1),f=(dow-d.getDay()+7)%7;return 1+f+(n-1)*7;}
+function last(y,m,dow){var d=new Date(y,m+1,0).getDate();while(new Date(y,m,d).getDay()!==dow)d--;return d;}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;return new Date(y,mo-1,da);}
+function put(a,b){a.length=0;b.forEach(function(v){a.push(v);});}
+function caHol(y,m,A,N){var e=easter(y),g=new Date(e);g.setDate(e.getDate()-2);if(m===0)A(1,N[0]);if(m===1)A(nth(y,1,1,3),N[1]);if(g.getMonth()===m)A(g.getDate(),N[2]);if(m===4){var v=24;while(new Date(y,4,v).getDay()!==1)v--;A(v,N[3]);}if(m===6)A(1,N[4]);if(m===7)A(nth(y,7,1,1),N[5]);if(m===8){A(nth(y,8,1,1),N[6]);A(30,N[7]);}if(m===9)A(nth(y,9,1,2),N[8]);if(m===10)A(11,N[9]);if(m===11){A(25,N[10]);A(26,N[11]);}}
+function eo(y,m,o,A,t){var e=easter(y),x=new Date(e);x.setDate(e.getDate()+o);if(x.getMonth()===m)A(x.getDate(),t);}
+function oe(y){var a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,mo=Math.floor((d+e+114)/31),da=(d+e+114)%31+1;return new Date(y,mo-1,da+13);}
+function oo(y,m,o,A,t){var e=oe(y),x=new Date(e);x.setDate(e.getDate()+o);if(x.getMonth()===m)A(x.getDate(),t);}
+var W=window.WCAL;
+
+window.PCAL={file:"ukrainian-photo-calendar",coverWord:"КАЛЕНДАР",MN:["січень", "лютий", "березень", "квітень", "травень", "червень", "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"],MS:["січ", "лют", "бер", "кві", "тра", "чер", "лип", "сер", "вер", "жов", "лис", "гру"],DS:["НД", "ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ"],DL:["Н", "П", "В", "С", "Ч", "П", "С"],T:{"cover": "Обкладинка", "year": "Увесь рік", "month": "Місяць", "start": "Перший місяць", "sty": ["Родина", "Діти", "Весілля", "Природа", "Квіти", "Просто"], "addPh": "📷 Натисніть «Додати фото» для: {0}", "covPh": "📷 Натисніть «Додати фото» для обкладинки", "yrPh": "📷 Натисніть «Додати фото» для сторінки року", "opening": "Відкриваємо фото…", "openingI": "Відкриваємо фото з iPhone…", "badPic": "На жаль, це фото не відкривається. Спробуйте JPG або PNG.", "added": "✅ Додано фото: {0}. Перетягніть кожне, щоб налаштувати.", "openN": "Відкриваємо фото {0} з {1}…", "making": "Створюємо сторінку {0} з {1}…", "makingP": "Створюємо зображення…", "picReady": "✅ Зображення готове.", "wait": "Зачекайте трохи й спробуйте знову.", "finishing": "Завершуємо PDF…", "pdfReady": "✅ PDF готовий. Надрукуйте вдома чи в друкарні.", "pdfFail": "На жаль, не вдалося створити PDF. Спробуйте PDF стандарт.", "saved": "✅ Збережено на пристрої. Наступного разу відкрийте тут.", "openCal": "Відкриваємо календар…", "calOpen": "✅ Календар відкрито.", "badFile": "На жаль, це не збережений фотокалендар.", "every": "(щороку)", "remove": "Видалити", "dl": "Завантажити {0}", "res": "Роздільність: {0} dpi · {1} × {2} пікселів на сторінку", "land": ", альбомна", "bleedTx": ", з випуском 1/8 дюйма й мітками обрізу", "resS": "Добре для домашнього принтера й поширення.", "resP": "Чіткі фото для друкарні чи доброго фотопринтера.", "resJ": "Зображення сторінки з екрана, щоб поділитися чи надрукувати."},
+ S:{"ct2": "ca", "sre": true, "sjc": false, "wk": 1},bind:[["ct2", "sel"], ["sre", "chk"], ["sjc", "chk"]],
+ hol:function(y,m,S){var r={},st=1,c=S.ct2,n=new Date(y,m+1,0).getDate();function A(d,t){(r[d]=r[d]||[]).push([t,st]);}
+if(S.hc){if(c==="ca")caHol(y,m,A,["Новий рік","День родини","Страсна п’ятниця","День Вікторії","День Канади","Громадський вихідний","День праці","День правди і примирення","День подяки","День пам’яті","Різдво","Boxing Day"]);
+ if(c==="ua"){if(m===0)A(1,"Новий рік");if(m===2)A(8,"Міжнародний жіночий день");oo(y,m,0,A,"Великдень");oo(y,m,49,A,"Трійця");if(m===4){A(1,"День праці");A(8,"День пам’яті та перемоги над нацизмом");}if(m===5)A(28,"День Конституції");if(m===6)A(15,"День Української Державності");if(m===7)A(24,"День Незалежності");if(m===9)A(1,"День захисників і захисниць");if(m===11)A(25,"Різдво Христове");}}
+ st=0;if(S.sre){if(c!=="ua")oo(y,m,0,A,"Великдень");oo(y,m,-7,A,"Вербна неділя");if(m===0)A(6,"Водохреще");if(m===11){A(6,"День святого Миколая");A(24,"Святвечір");}if(m===7)A(6,"Преображення (Спас)");}
+ if(S.sjc){if(m===0){A(6,"Святвечір (за юліанським)");A(7,"Різдво (за юліанським)");A(14,"Старий Новий рік");A(19,"Водохреще (за юліанським)");}if(m===11)A(19,"Святого Миколая (за юліанським)");}
+ if(S.hs){if(m===1)A(14,"День святого Валентина");if(m===4)A(nth(y,4,0,2),"День матері");if(m===5)A(nth(y,5,0,3),"День батька");if(m===10)A(nth(y,10,6,4),"День пам’яті жертв голодоморів");if(m===11)A(31,"Щедрий вечір");}
+ return r;}};
+})();
+</script>
+<script src="../assets/photocal.js?v=5"></script>
+</body>
+</html>
