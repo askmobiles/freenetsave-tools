@@ -168,7 +168,7 @@ function renderPage(c,W,H,dsc,prev){return dsc.t==="c"?renderCover(c,W,H,prev):d
 
 /* ---------- preview ---------- */
 var pv=g("pv"),ctx=pv.getContext("2d"),LAY=null,raf=0;
-function dims(){var a=S.pz==="A"?[210,297]:[8.5,11];return S.ly==="d"?[a[1],a[0]]:a;}
+var PZ={L:[8.5,11,0,"Letter","letter"],A:[210,297,1,"A4","A4"],T:[11,17,0,"Tabloid","11in 17in"],A3:[297,420,1,"A3","A3"]};function pzI(){return PZ[S.pz]||PZ.L;}function dims(){var z=pzI(),a=[z[0],z[1]];return S.ly==="d"?[a[1],a[0]]:a;}
 function draw(){raf=0;var d=dims(),w=pv.clientWidth||600,dpr=Math.min(2,window.devicePixelRatio||1),W=Math.round(w*dpr),H=Math.round(W*d[1]/d[0]);if(pv.width!==W||pv.height!==H){pv.width=W;pv.height=H;}
   needQR();var ds=desc();LAY=renderPage(ctx,W,H,ds,true);var o=monthAt(cur),lab=ds.t==="c"?(C.T&&C.T.cover||"Cover"):ds.t==="y"?(C.T&&C.T.year||"Year page")+" "+yrTxt():MN[o.m]+" "+o.y;g("pvt").textContent=lab;resTxt();g("pmn").textContent=lab;
   var mine=curOwn(),cp=mine||(ds.t==="m"?DEF:COV||DEF);g("rmp").hidden=!mine;g("zr").hidden=!cp;if(cp)g("zm").value=cp.z;if(g("pvnav"))g("pvnav").hidden=plist().length<2;}
@@ -246,14 +246,14 @@ function nav(dl){var L=plist(),ds=desc(),ix=0;L.forEach(function(p,k){if(p.t===d
 g("pvp").onclick=function(){nav(-1);};g("pvn").onclick=function(){nav(1);};
 window.addEventListener("resize",later);
 /* ---------- output ---------- */
-function dpi(){return S.q==="s"?170:300;}
-function inches(){var d=dims();return S.pz==="A"?[d[0]/25.4,d[1]/25.4]:d;}
+function dpi(){var b=S.pz==="T"||S.pz==="A3";return S.q==="s"?(b?130:170):(b?250:300);}
+function inches(){var d=dims();return pzI()[2]?[d[0]/25.4,d[1]/25.4]:d;}
 function outPx(){var i=inches(),r=dpi();return [Math.round(i[0]*r),Math.round(i[1]*r)];}
 function bleed(src){var r=dpi(),b=Math.round(r*.125),sl=Math.round(r*.25),W=src.width,H=src.height,o=document.createElement("canvas");o.width=W+2*sl;o.height=H+2*sl;var c=o.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,o.width,o.height);var x=sl,y=sl;c.drawImage(src,0,0,W,1,x,y-b,W,b);c.drawImage(src,0,H-1,W,1,x,y+H,W,b);c.drawImage(src,0,0,1,H,x-b,y,b,H);c.drawImage(src,W-1,0,1,H,x+W,y,b,H);c.drawImage(src,0,0,1,1,x-b,y-b,b,b);c.drawImage(src,W-1,0,1,1,x+W,y-b,b,b);c.drawImage(src,0,H-1,1,1,x-b,y+H,b,b);c.drawImage(src,W-1,H-1,1,1,x+W,y+H,b,b);c.drawImage(src,x,y);c.strokeStyle="#000";c.lineWidth=Math.max(1,r/150);var L=sl-b-Math.round(r*.02);[[x,y],[x+W,y],[x,y+H],[x+W,y+H]].forEach(function(p){var sx=p[0]===x?-1:1,sy=p[1]===y?-1:1;c.beginPath();c.moveTo(p[0],p[1]+sy*(b+2));c.lineTo(p[0],p[1]+sy*(b+2+L));c.moveTo(p[0]+sx*(b+2),p[1]);c.lineTo(p[0]+sx*(b+2+L),p[1]);c.stroke();});return o;}
 function pages(cb,done,o){o=o||{};var px=outPx(),cv=document.createElement("canvas");cv.width=px[0];cv.height=px[1];var c2=cv.getContext("2d"),PLs=o.list||plist(),i=0,end=PLs.length,useB=!!o.bleed,ty=o.png?"image/png":"image/jpeg";
   (function nxt(){if(i>=end){cv.width=cv.height=1;done();return;}g("ost").hidden=false;g("ost").textContent=end>1?T("making","Making page {0} of {1}…",[i+1,end]):T("makingP","Making the picture…");
     setTimeout(function(){renderPage(c2,px[0],px[1],PLs[i],false);var out=useB?bleed(cv):cv;out.toBlob(function(bb){if(useB){out.width=out.height=1;}Promise.resolve(cb(bb,i)).then(function(){i++;nxt();});},ty,S.q==="s"?.85:.93);},20);})();}
-function resTxt(){var px=outPx(),d=dims(),nm=S.pz==="A"?"A4":"Letter";var pdf=S.q==="p"||S.q==="s",bl=S.bl&&S.q==="p";g("blw").hidden=S.q!=="p";g("dlt").textContent=T("dl","Download {0}",[pdf?"PDF":S.q==="j"?"JPG":"PNG"]);g("res").textContent=T("res","Resolution: {0} dpi · {1} × {2} pixels per page",[dpi(),px[0],px[1]])+" ("+nm+(S.ly==="d"?T("land",", landscape"):"")+")"+(bl?T("bleedTx",", plus 1/8 inch bleed and crop marks"):"")+". "+(S.q==="s"?T("resS","Good for home printers and sharing."):pdf?T("resP","Sharp photos for a print shop or a good photo printer."):T("resJ","One picture of the page on screen, for sharing or photo printing."));}
+function resTxt(){var px=outPx(),d=dims(),nm=pzI()[3];var pdf=S.q==="p"||S.q==="s",bl=S.bl&&S.q==="p";g("blw").hidden=S.q!=="p";g("dlt").textContent=T("dl","Download {0}",[pdf?"PDF":S.q==="j"?"JPG":"PNG"]);g("res").textContent=T("res","Resolution: {0} dpi · {1} × {2} pixels per page",[dpi(),px[0],px[1]])+" ("+nm+(S.ly==="d"?T("land",", landscape"):"")+")"+(bl?T("bleedTx",", plus 1/8 inch bleed and crop marks"):"")+". "+(S.q==="s"?T("resS","Good for home printers and sharing."):pdf?T("resP","Sharp photos for a print shop or a good photo printer."):T("resJ","One picture of the page on screen, for sharing or photo printing."));}
 function fname(ext){var a=monthAt(0),b=monthAt(Math.max(0,(S.n||12)-1));return (C.file||"photo-calendar")+"-"+(S.n===0?"year-"+yrTxt().replace(/ – /,"-"):S.n===1?UMN[a.m].toLowerCase()+"-"+a.y:(a.y===b.y?a.y:a.y+"-"+b.y))+"."+ext;}
 function dl(blob,name){var a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);}
 g("pdf").onclick=function(){if(S.q==="j"||S.q==="n"){var bt=this;bt.disabled=true;var o=monthAt(cur),ds=desc(),nm=ds.t==="c"?"cover":ds.t==="y"?"year-"+yrTxt().replace(/ – /,"-"):UMN[o.m].toLowerCase()+"-"+o.y;pages(function(bl){dl(bl,(C.file||"photo-calendar")+"-"+nm+(S.q==="n"?".png":".jpg"));},function(){g("ost").textContent=T("picReady","✅ Your picture is ready.");bt.disabled=false;},{list:[ds],png:S.q==="n"});return;}
@@ -263,7 +263,7 @@ g("pdf").onclick=function(){if(S.q==="j"||S.q==="n"){var bt=this;bt.disabled=tru
       function(){g("ost").textContent=T("finishing","Finishing the PDF…");doc.save().then(function(bytes){dl(new Blob([bytes],{type:"application/pdf"}),fname("pdf"));g("ost").textContent=T("pdfReady","✅ Your PDF is ready. Print it at home or take it to a print shop.");btn.disabled=false;});},{bleed:useB});
   }).catch(function(){g("ost").textContent=T("pdfFail","Sorry, the PDF could not be made. Try PDF Standard.");btn.disabled=false;});};
 var pst=null;
-g("prt").onclick=function(){var pp=g("pp"),urls=[],btn=this;btn.disabled=true;pp.innerHTML="";var d=dims(),sz=S.pz==="A"?"A4":"letter";
+g("prt").onclick=function(){var pp=g("pp"),urls=[],btn=this;btn.disabled=true;pp.innerHTML="";var d=dims(),sz=pzI()[4];
   if(!pst){pst=document.createElement("style");document.head.appendChild(pst);}pst.textContent="@media print{@page{size:"+sz+" "+(S.ly==="d"?"landscape":"portrait")+";margin:0}}";
   pages(function(b){var u=URL.createObjectURL(b);urls.push(u);return new Promise(function(ok){var im=new Image();im.onload=ok;im.onerror=ok;im.src=u;pp.appendChild(im);});},
     function(){g("ost").hidden=true;btn.disabled=false;setTimeout(function(){window.print();},100);});};

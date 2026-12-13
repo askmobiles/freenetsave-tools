@@ -138,7 +138,7 @@
     <h2>4. デザイン</h2>
     <div class="f"><label>おすすめデザイン</label><div class="sty" id="sty"></div></div>
     <div class="row2 r4">
-      <div class="f"><label for="pz">用紙</label><select id="pz"><option value="L">レター（8.5 × 11 インチ）</option><option value="A">A4</option></select></div>
+      <div class="f"><label for="pz">用紙</label><select id="pz"><option value="L">レター（8.5 × 11 インチ）</option><option value="A">A4</option><option value="T">Tabloid (11 × 17 インチ)</option><option value="A3">A3</option></select></div>
       <div class="f"><label for="ly">レイアウト</label><select id="ly"><option value="w">壁掛け：写真を上に</option><option value="d">卓上：写真を左に</option></select></div>
       <div class="f"><label for="pe">写真のフチ</label><select id="pe"><option value="b">白フチ</option><option value="e">フチなし</option></select></div>
       <div class="f"><label for="wk">週の始まり</label><select id="wk"><option value="0">日曜日</option><option value="1">月曜日</option></select></div>
@@ -232,6 +232,6 @@ if(S.hc){if(c==="ca")caHol(y,m,A,["元日","ファミリーデー","聖金曜日
  return r;},sub:function(y,m,S){return "令和"+(y-2018)+"年";},cell:function(y,m,d,S){if(!W)return null;var o={top:[],bot:[]};if(S.sro){var q=W.chn(y,m+1,d,9);o.tr=RK[(q.m+q.d)%6];}if(S.ssk){var t=W.term(y,m+1,d,9);if(t>=0)o.bot.push([SK[t],"#374151",500,1]);}return o;}};
 })();
 </script>
-<script src="../assets/photocal.js?v=5"></script>
+<script src="../assets/photocal.js?v=6"></script>
 </body>
 </html>
