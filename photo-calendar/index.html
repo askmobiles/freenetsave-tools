@@ -73,7 +73,7 @@
   <div class="hide-embed">
     <h1>Free Personalized Photo Calendar Maker</h1>
     <p class="sub">Add your own photo for each month, birthdays and reminders, then print it or download a PDF.</p>
-    <p class="langs" id="langs" style="margin:6px 0 0;font-size:15px">🌐 <a href="../photo-calendar/">English</a> · <a href="../calendrier-photo/">Français (Québec)</a> · <a href="../tamil-photo-calendar/">தமிழ்</a> · <a href="../hindi-photo-calendar/">हिंदी</a> · <a href="../punjabi-photo-calendar/">ਪੰਜਾਬੀ</a> · <a href="../arabic-photo-calendar/">العربية</a> · <a href="../persian-photo-calendar/">فارسی</a> · <a href="../urdu-photo-calendar/">اردو</a> · <a href="../gujarati-photo-calendar/">ગુજરાતી</a> · <a href="../malayalam-photo-calendar/">മലയാളം</a> · <a href="../chinese-photo-calendar/">中文</a> · <a href="../calendario-con-fotos/">Español</a> · <a href="../tagalog-photo-calendar/">Tagalog</a> · <a href="../african-photo-calendar/">African</a></p>
+    <p class="langs" id="langs" style="margin:6px 0 0;font-size:15px">🌐 <a href="../photo-calendar/">English</a> · <a href="../calendrier-photo/">Français (Québec)</a> · <a href="../tamil-photo-calendar/">தமிழ்</a> · <a href="../hindi-photo-calendar/">हिंदी</a> · <a href="../punjabi-photo-calendar/">ਪੰਜਾਬੀ</a> · <a href="../arabic-photo-calendar/">العربية</a> · <a href="../persian-photo-calendar/">فارسی</a> · <a href="../urdu-photo-calendar/">اردو</a> · <a href="../gujarati-photo-calendar/">ગુજરાતી</a> · <a href="../malayalam-photo-calendar/">മലയാളം</a> · <a href="../chinese-photo-calendar/">中文</a> · <a href="../calendario-con-fotos/">Español</a> · <a href="../tagalog-photo-calendar/">Tagalog</a> · <a href="../korean-photo-calendar/">한국어</a> · <a href="../vietnamese-photo-calendar/">Tiếng Việt</a> · <a href="../bengali-photo-calendar/">বাংলা</a> · <a href="../telugu-photo-calendar/">తెలుగు</a> · <a href="../african-photo-calendar/">African</a></p>
   </div>
 
   <div class="card">
@@ -204,7 +204,7 @@ function nth(y,m,dow,n){var d=new Date(y,m,1),f=(dow-d.getDay()+7)%7;return 1+f+
 function last(y,m,dow){var d=new Date(y,m+1,0).getDate();while(new Date(y,m,d).getDay()!==dow)d--;return d;}
 function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;return new Date(y,mo-1,da);}
 function ed(y,o){var e=easter(y),x=new Date(e);x.setDate(e.getDate()+o);return x;}
-var WL=null,WP=null;function needW(){if(window.WCAL||WP)return;WP=new Promise(function(ok){var s=document.createElement("script");s.src="../assets/wcal.js?v=2";s.onload=function(){ok();if(window.PCAL&&window.PCAL._redraw)window.PCAL._redraw();};document.head.appendChild(s);});}
+var WL=null,WP=null;function needW(){if(window.WCAL||WP)return;WP=new Promise(function(ok){var s=document.createElement("script");s.src="../assets/wcal.js?v=3";s.onload=function(){ok();if(window.PCAL&&window.PCAL._redraw)window.PCAL._redraw();};document.head.appendChild(s);});}
 var PI={};function plIdx(n){if(PI[n]!=null)return PI[n];var W=window.WCAL,i=0;W.PL.forEach(function(p,k){if(p[0].indexOf(n)===0)i=k;});return PI[n]=i;}
 function hj(y,m,d){return window.WCAL.icl("islamic-umalqura",y,m+1,d);}
 var POYA=["Bak","Vesak","Poson","Esala","Nikini","Binara","Vap","Il","Unduvap","Duruthu","Navam","Medin"];
@@ -229,6 +229,6 @@ window.PCAL={S:{hct:"on"},bind:[["hct","sel"]],
   return r;}};
 })();
 </script>
-<script src="../assets/photocal.js?v=4"></script>
+<script src="../assets/photocal.js?v=5"></script>
 </body>
 </html>

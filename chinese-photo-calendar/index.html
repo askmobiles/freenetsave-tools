@@ -73,7 +73,7 @@
   <div class="hide-embed">
     <h1>照片日历制作 <small style="display:block;font-size:.55em;font-weight:700">Chinese Photo Calendar</small></h1>
     <p class="sub">每个月放一张自己的照片，加上农历、节日和生日，然后打印或下载 PDF。</p>
-    <p class="langs" style="margin:6px 0 0;font-size:15px">🌐 <a href="../photo-calendar/">English</a> · <a href="../calendrier-photo/">Français (Québec)</a> · <a href="../tamil-photo-calendar/">தமிழ்</a> · <a href="../hindi-photo-calendar/">हिंदी</a> · <a href="../punjabi-photo-calendar/">ਪੰਜਾਬੀ</a> · <a href="../arabic-photo-calendar/">العربية</a> · <a href="../persian-photo-calendar/">فارسی</a> · <a href="../urdu-photo-calendar/">اردو</a> · <a href="../gujarati-photo-calendar/">ગુજરાતી</a> · <a href="../malayalam-photo-calendar/">മലയാളം</a> · <a href="../chinese-photo-calendar/">中文</a> · <a href="../calendario-con-fotos/">Español</a> · <a href="../tagalog-photo-calendar/">Tagalog</a> · <a href="../african-photo-calendar/">African</a></p>
+    <p class="langs" style="margin:6px 0 0;font-size:15px">🌐 <a href="../photo-calendar/">English</a> · <a href="../calendrier-photo/">Français (Québec)</a> · <a href="../tamil-photo-calendar/">தமிழ்</a> · <a href="../hindi-photo-calendar/">हिंदी</a> · <a href="../punjabi-photo-calendar/">ਪੰਜਾਬੀ</a> · <a href="../arabic-photo-calendar/">العربية</a> · <a href="../persian-photo-calendar/">فارسی</a> · <a href="../urdu-photo-calendar/">اردو</a> · <a href="../gujarati-photo-calendar/">ગુજરાતી</a> · <a href="../malayalam-photo-calendar/">മലയാളം</a> · <a href="../chinese-photo-calendar/">中文</a> · <a href="../calendario-con-fotos/">Español</a> · <a href="../tagalog-photo-calendar/">Tagalog</a> · <a href="../korean-photo-calendar/">한국어</a> · <a href="../vietnamese-photo-calendar/">Tiếng Việt</a> · <a href="../bengali-photo-calendar/">বাংলা</a> · <a href="../telugu-photo-calendar/">తెలుగు</a> · <a href="../african-photo-calendar/">African</a></p>
   </div>
 
   <div class="card">
@@ -93,7 +93,7 @@
     <h2>农历和节日</h2>
     <div class="row2 r3">
       <div class="f"><label for="ct2">公众假期</label><select id="ct2"><option value="ca">加拿大（安大略）</option><option value="cn">中国大陆</option><option value="none">不显示</option></select></div>
-      <div class="f"><label for="lg">日历语言</label><select id="lg"><option value="zh">中文</option><option value="en">English</option></select></div>
+      <div class="f"><label for="lg">日历语言</label><select id="lg"><option value="zh">简体中文</option><option value="zht">繁體中文</option><option value="en">English</option></select></div>
     </div>
     <div class="row2 ck" style="margin-top:6px">
       <label class="chk"><input type="checkbox" id="slu"> 每天的农历日期</label>
@@ -210,7 +210,7 @@
 <div id="pp"></div>
 <script src="../assets/embed.js?v=14"></script>
 <script src="../assets/lib/pdf-lib.min.js"></script>
-<script src="../assets/wcal.js?v=2"></script>
+<script src="../assets/wcal.js?v=3"></script>
 <script>
 (function(){
 function nth(y,m,dow,n){var d=new Date(y,m,1),f=(dow-d.getDay()+7)%7;return 1+f+(n-1)*7;}
@@ -221,6 +221,8 @@ function caHol(y,m,A,N){var e=easter(y),g=new Date(e);g.setDate(e.getDate()-2);i
 function eo(y,m,o,A,t){var e=easter(y),x=new Date(e);x.setDate(e.getDate()+o);if(x.getMonth()===m)A(x.getDate(),t);}
 
 var W=window.WCAL;
+var TM={'节':'節','龙':'龍','头':'頭','万':'萬','圣':'聖','亲':'親','国':'國','庆':'慶','劳':'勞','动':'動','诞':'誕','礼':'禮','维':'維','亚':'亞','与':'與','恩':'恩','殇':'殤','纪':'紀','稣':'穌','难':'難','腊':'臘','闰':'閏','谷':'穀','满':'滿','种':'種','处':'處','惊':'驚','蛰':'蟄','历':'曆','周':'週','马':'馬','鸡':'雞','猪':'豬','阳':'陽','长':'長','华':'華','岁':'歲','农':'農','气':'氣','门':'門','假':'假','陆':'陸','们':'們','为':'為','这':'這','个':'個','发':'發','时':'時','间':'間','对':'對','开':'開','来':'來','从':'從','东':'東','车':'車','图':'圖','冬':'冬','龙':'龍','丑':'丑','兔':'兔','蛇':'蛇','猴':'猴','狗':'狗','鼠':'鼠','虎':'虎','羊':'羊','牛':'牛'};
+function cv(s,S){return S&&S.lg==="zht"?String(s).replace(/./g,function(c){return TM[c]||c;}):s;}
 var MZ=["一月","二月","三月","四月","五月","六月","七月","八月","九月","十月","十一月","十二月"],DZ=["周日","周一","周二","周三","周四","周五","周六"],DLZ=["日","一","二","三","四","五","六"],
 ME=["January","February","March","April","May","June","July","August","September","October","November","December"],DE=["SUN","MON","TUE","WED","THU","FRI","SAT"],DLE=["S","M","T","W","T","F","S"];
 var CM=["正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","冬月","腊月"],CD=["初一","初二","初三","初四","初五","初六","初七","初八","初九","初十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"];
@@ -232,25 +234,26 @@ var SB="甲乙丙丁戊己庚辛壬癸",BR="子丑寅卯辰巳午未申酉戌亥
 function gz(y,z){var a=((y-4)%10+10)%10,b=((y-4)%12+12)%12;return z?SB[a]+BR[b]+AN[b]+"年":"Year of the "+ANE[b];}
 var C=window.PCAL={file:"chinese-photo-calendar",coverWord:"日历",noSpace:true,MN:MZ.slice(),MS:MZ.slice(),DS:DZ.slice(),DL:DLZ.slice(),T:{"cover": "封面", "year": "全年", "month": "月份", "start": "开始月份", "sty": ["家庭", "儿童", "婚礼", "自然", "花卉", "简约"], "addPh": "📷 点“添加照片”加入{0}的照片", "covPh": "📷 点“添加照片”加入封面照片", "yrPh": "📷 点“添加照片”加入全年页照片", "opening": "正在打开图片…", "openingI": "正在打开 iPhone 照片…", "badPic": "抱歉，无法打开这张图片。请试试 JPG 或 PNG 照片。", "added": "✅ 已添加 {0} 张照片。拖动每张来调整。", "openN": "正在打开第 {0} / {1} 张照片…", "making": "正在生成第 {0} / {1} 页…", "makingP": "正在生成图片…", "picReady": "✅ 图片已准备好。", "wait": "请稍等片刻再试。", "finishing": "正在完成 PDF…", "pdfReady": "✅ PDF 已准备好。可在家或印刷店打印。", "pdfFail": "抱歉，无法生成 PDF。请试试 PDF 标准版。", "saved": "✅ 已保存到你的设备。下次在这里打开。", "openCal": "正在打开你的日历…", "calOpen": "✅ 你的日历已打开。", "badFile": "抱歉，这不是保存的照片日历文件。", "every": "（每年）", "remove": "删除", "dl": "下载 {0}", "res": "分辨率：{0} dpi · 每页 {1} × {2} 像素", "land": "，横向", "bleedTx": "，另加 1/8 英寸出血和裁切线", "resS": "适合家用打印机和分享。", "resP": "清晰照片，适合印刷店或好的照片打印机。", "resJ": "屏幕上这一页的图片，用于分享或打印。"},
  S:{hs:false,ct2:"ca",lg:"zh",slu:true,sfe:true,sst:true},bind:[["ct2","sel"],["lg","sel"],["slu","chk"],["sfe","chk"],["sst","chk"]],
- hol:function(y,m,S){var r={},st=1,c=S.ct2,z=S.lg==="zh",n=new Date(y,m+1,0).getDate();function A(d,t){(r[d]=r[d]||[]).push([t,st]);}
+ hol:function(y,m,S){var r={},st=1,c=S.ct2,z=S.lg!=="en",n=new Date(y,m+1,0).getDate();function A(d,t){(r[d]=r[d]||[]).push([cv(t,S),st]);}
   if(S.hc){if(c==="ca")caHol(y,m,A,z?CA:CAE);
    if(c==="cn"){if(m===0)A(1,z?"元旦":"New Year's Day");if(m===4)A(1,z?"劳动节":"Labour Day");if(m===9)for(var k=1;k<=3;k++)A(k,z?"国庆节":"National Day");
     for(var d=1;d<=n;d++){var q=lu(y,m,d);if(!q.leap&&q.m===1&&q.d<=3)A(d,z?"春节假期":"Spring Festival holiday");if(!q.leap&&q.m===5&&q.d===5)A(d,z?"端午节":"Dragon Boat Festival");if(!q.leap&&q.m===8&&q.d===15)A(d,z?"中秋节":"Mid-Autumn Festival");if(W.term(y,m+1,d)===1)A(d,z?"清明节":"Qingming Festival");}}}
   st=0;if(S.hs){if(m===1)A(14,z?"情人节":"Valentine's Day");if(m===4)A(nth(y,4,0,2),z?"母亲节":"Mother's Day");if(m===5)A(nth(y,5,0,3),z?"父亲节":"Father's Day");if(m===9)A(31,z?"万圣节":"Halloween");}
   return r;},
- sub:function(y,m,S){var n=new Date(y,m+1,0).getDate(),a=lu(y,m,1),b=lu(y,m,n),z=S.lg==="zh";function nm(q){return z?(q.leap?"闰":"")+CM[q.m-1]:(q.leap?"Leap ":"")+"Month "+q.m;}
-   return (nm(a)===nm(b)?nm(a):nm(a)+" – "+nm(b))+" · "+(a.y===b.y?gz(a.y,z):gz(a.y,z)+(z?" / ":" / ")+gz(b.y,z));},
- cell:function(y,m,d,S){var q=lu(y,m,d),z=S.lg==="zh",o={top:[],bot:[]};
+ sub:function(y,m,S){var n=new Date(y,m+1,0).getDate(),a=lu(y,m,1),b=lu(y,m,n),z=S.lg!=="en";function nm(q){return z?(q.leap?"闰":"")+CM[q.m-1]:(q.leap?"Leap ":"")+"Month "+q.m;}
+   return cv((nm(a)===nm(b)?nm(a):nm(a)+" – "+nm(b))+" · "+(a.y===b.y?gz(a.y,z):gz(a.y,z)+(z?" / ":" / ")+gz(b.y,z)),S);},
+ cell:function(y,m,d,S){var q=lu(y,m,d),z=S.lg!=="en",o={top:[],bot:[]};
    if(S.slu)o.tr=q.d===1?(z?(q.leap?"闰":"")+CM[q.m-1]:(q.leap?"L":"")+"M"+q.m):(z?CD[q.d-1]:String(q.d));
    if(S.sfe){if(!q.leap)FE.forEach(function(f){if(f[0]===q.m&&f[1]===q.d){o.top.push([(f[4]?f[4]+" ":"")+(z?f[2]:f[3]),f[5]?"acc":"#9a3412",f[5]?700:600]);if(f[5])o.big=1;}});
      var t=new Date(y,m,d+1),nq=lu(t.getFullYear(),t.getMonth(),t.getDate());if(nq.m===1&&nq.d===1&&!nq.leap){o.top.push([z?"🧨 除夕":"🧨 Lunar New Year's Eve","acc",700]);o.big=1;}}
    var tm=W.term(y,m+1,d);if(tm>=0&&(S.sst||(S.sfe&&tm===1))){var isQ=tm===1;o.bot.push([(isQ?"🌿 ":"")+(z?ST[tm]+(isQ?"节":""):STE[tm]),isQ?"#166534":"#374151",isQ?700:500,1]);}
+   if(S.lg==="zht"){if(o.tr)o.tr=cv(o.tr,S);o.top.forEach(function(q){q[0]=cv(q[0],S);});o.bot.forEach(function(q){q[0]=cv(q[0],S);});}
    return o;},
  onSet:function(S){lang(S);},onUI:function(S){lang(S);}};
-function lang(S){var z=S.lg==="zh";C.noSpace=z;C.coverWord=z?"日历":"CALENDAR";put(C.MN,z?MZ:ME);put(C.MS,z?MZ:ME.map(function(x){return x.slice(0,3);}));put(C.DS,z?DZ:DE);put(C.DL,z?DLZ:DLE);}
+function lang(S){var z=S.lg!=="en";C.noSpace=z;C.coverWord=z?cv("日历",S):"CALENDAR";put(C.MN,z?MZ:ME);put(C.MS,z?MZ:ME.map(function(x){return x.slice(0,3);}));put(C.DS,z?DZ.map(function(x){return cv(x,S);}):DE);put(C.DL,z?DLZ:DLE);}
 lang(C.S);
 })();
 </script>
-<script src="../assets/photocal.js?v=4"></script>
+<script src="../assets/photocal.js?v=5"></script>
 </body>
 </html>

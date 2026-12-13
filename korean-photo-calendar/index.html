@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 사진 달력 만들기 – 음력, 24절기, 공휴일, 무료 PDF | Korean Photo Calendar</title>
+<meta name="description" content="내 사진으로 2027년 달력을 무료로 만드세요: 날마다 음력 날짜, 설날, 추석, 부처님오신날 같은 명절, 24절기, 대한민국 또는 캐나다 공휴일. 인쇄용 무료 PDF, 사진은 올라가지 않습니다.">
+<link rel="canonical" href="https://tools.freenetsave.com/korean-photo-calendar/">
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "사진 달력 만들기", "inLanguage": "ko", "url": "https://tools.freenetsave.com/korean-photo-calendar/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "description": "내 사진으로 2027년 달력을 무료로 만드세요: 날마다 음력 날짜, 설날, 추석, 부처님오신날 같은 명절, 24절기, 대한민국 또는 캐나다 공휴일. 인쇄용 무료 PDF, 사진은 올라가지 않습니다."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "음력이 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 날마다 음력 날짜와 명절, 24절기가 나옵니다."}}, {"@type": "Question", "name": "인쇄소에서 인쇄할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 300 dpi PDF 인쇄용을 내려받으세요."}}, {"@type": "Question", "name": "사진이 인터넷에 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 모두 내 기기 안에서만 처리됩니다."}}]}]}</script>
+<style>
+[hidden]{display:none!important}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 12px}
+.card h2{font-size:19px;margin:0 0 10px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:759px){.row2.r3 .f:nth-child(3){grid-column:span 2}}
+@media(min-width:760px){.row2.r3{grid-template-columns:repeat(3,minmax(0,1fr))}.row2.r4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.f label{display:block;font-weight:650;font-size:14.5px;margin:0 0 4px}
+.f select,.f input[type=text],.f input[type=number],.f input[type=date]{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1.5px solid #dde5f2;border-radius:10px;background:#fff;box-sizing:border-box}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:0;font:inherit;font-size:15.5px;padding:10px 12px;border-radius:10px;border:1.5px solid #dde5f2;background:#fff;cursor:pointer;font-weight:650}
+.seg button.on{border-color:var(--brand);background:var(--soft,#eef4ff);color:var(--brand)}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+@media(min-width:600px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.months button{position:relative;aspect-ratio:4/3;border-radius:10px;border:2px solid #dde5f2;background:#f3f6fb center/cover no-repeat;cursor:pointer;font:inherit;padding:0;overflow:hidden}
+.months button span{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.88);font-size:13px;font-weight:750;padding:3px 2px;color:#172033}
+.months button.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.months button i{position:absolute;top:4px;right:6px;font-style:normal;font-size:12px}
+.pv{position:relative;margin:12px auto 0;max-width:620px}
+.pv canvas{width:100%;display:block;border-radius:6px;box-shadow:0 2px 14px rgba(15,23,42,.18);touch-action:none;background:#fff}
+.pv.desk{max-width:860px}
+.pvnav{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 0}
+.pvnav b{min-width:160px;text-align:center}
+.pvnav button{font:inherit;font-size:20px;width:44px;height:40px;border-radius:10px;border:1.5px solid #dde5f2;background:#fff;cursor:pointer}
+.hint{font-size:14px;color:var(--muted);text-align:center;margin:6px 0 0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btnrow .btn{width:auto;flex:1;min-width:150px}
+.btn.line{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.alt{background:var(--accent)}
+.btn.sm{font-size:15px;padding:9px 12px}
+.zoom{display:flex;align-items:center;gap:10px;margin-top:10px}
+.zoom input{flex:1}
+.sty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 12px}@media(min-width:600px){.sty{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.sty button{border:2px solid #dde5f2;border-radius:12px;padding:10px 4px 8px;cursor:pointer;font:inherit;font-weight:700;font-size:14px;color:#172033;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sty button i{display:block;width:70%;height:10px;border-radius:99px}
+.sty button.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sw button{height:38px;border-radius:9px;border:2px solid #dde5f2;cursor:pointer}
+.sw button.on{border-color:#172033;box-shadow:0 0 0 2px #fff inset}
+.chk{display:flex;gap:8px;align-items:center;font-size:15.5px;margin:8px 0}
+.chk input{width:20px;height:20px;flex:none}
+@media(max-width:599px){.row2.ck{grid-template-columns:1fr}}
+.ev{list-style:none;padding:0;margin:10px 0 0}
+.ev li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e5eaf3;font-size:15.5px}
+.ev li b{min-width:74px}
+.ev li span{flex:1}
+.ev li button{border:0;background:none;color:#991b1b;font:inherit;cursor:pointer;font-size:14px}
+.busy{margin-top:10px;font-weight:650;color:var(--brand)}
+#pp{display:none}
+@media print{body *{visibility:hidden}#pp,#pp *{visibility:visible}#pp{display:block;position:absolute;left:0;top:0}#pp img{display:block;width:100%;height:auto;page-break-after:always;break-after:page}#pp img:last-child{page-break-after:auto;break-after:auto}.fh,.ff{display:none!important}}
+.guide{max-width:1240px;margin:26px auto 0;padding:0 4px;color:#25324a;font-size:16.5px;line-height:1.6}
+.guide h2{font-size:22px;margin:26px 0 10px;color:#172033}
+.guide ol,.guide ul{padding-left:22px;margin:0 0 10px}
+.guide li{margin:4px 0}
+.guide details{background:#fff;border:1px solid #dde5f2;border-radius:12px;padding:12px 16px;margin:8px 0}
+.guide summary{font-weight:700;cursor:pointer}
+.guide .rel{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.guide .rel a{display:inline-block;background:#eef4ff;color:#1d4ed8;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:650;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hide-embed">
+    <h1>사진 달력 만들기 <small style="display:block;font-size:.55em;font-weight:700">Korean Photo Calendar</small></h1>
+    <p class="sub">달마다 내 사진을 넣고, 음력과 명절, 생일을 더해 인쇄하거나 PDF로 내려받으세요.</p>
+    <p class="langs" style="margin:6px 0 0;font-size:15px">🌐 <a href="../photo-calendar/">English</a> · <a href="../calendrier-photo/">Français (Québec)</a> · <a href="../tamil-photo-calendar/">தமிழ்</a> · <a href="../hindi-photo-calendar/">हिंदी</a> · <a href="../punjabi-photo-calendar/">ਪੰਜਾਬੀ</a> · <a href="../arabic-photo-calendar/">العربية</a> · <a href="../persian-photo-calendar/">فارسی</a> · <a href="../urdu-photo-calendar/">اردو</a> · <a href="../gujarati-photo-calendar/">ગુજરાતી</a> · <a href="../malayalam-photo-calendar/">മലയാളം</a> · <a href="../chinese-photo-calendar/">中文</a> · <a href="../calendario-con-fotos/">Español</a> · <a href="../tagalog-photo-calendar/">Tagalog</a> · <a href="../korean-photo-calendar/">한국어</a> · <a href="../vietnamese-photo-calendar/">Tiếng Việt</a> · <a href="../bengali-photo-calendar/">বাংলা</a> · <a href="../telugu-photo-calendar/">తెలుగు</a> · <a href="../african-photo-calendar/">African</a></p>
+  </div>
+
+  <div class="card">
+    <h2>1. 내 달력</h2>
+    <div class="seg" id="mode"><button type="button" data-v="12" class="on">12개월</button><button type="button" data-v="1">한 달</button><button type="button" data-v="0">한 장에 1년</button></div>
+    <div class="row2 r3" style="margin-top:10px">
+      <div class="f"><label for="sm" id="sml">시작 달</label><select id="sm"></select></div>
+      <div class="f"><label for="sy">연도</label><input id="sy" type="number" inputmode="numeric" min="1900" max="2200"></div>
+      <div class="f"><label for="ttl">제목 <small>(선택)</small></label><input id="ttl" type="text" maxlength="40" placeholder="예: 우리 가족"></div>
+    </div>
+    <div class="months" id="months"></div>
+    <div id="covw"><label class="chk"><input type="checkbox" id="cov"> 표지 추가 (사진, 연도, 제목)</label>
+    <div class="f" id="ctw" hidden style="max-width:420px"><label for="ct">표지 제목</label><input id="ct" type="text" maxlength="60" placeholder="예: 김씨네 가족 2027"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>음력과 공휴일</h2>
+    <div class="row2 r3">
+      <div class="f"><label for="ct2">공휴일</label><select id="ct2"><option value="kr">대한민국</option><option value="ca">캐나다 (온타리오)</option><option value="none">표시 안 함</option></select></div>
+      <div class="f"><label for="lg">달력 언어</label><select id="lg"><option value="ko">한국어</option><option value="en">English</option></select></div>
+    </div>
+    <div class="row2 ck" style="margin-top:6px">
+      <label class="chk"><input type="checkbox" id="slu"> 날마다 음력 날짜</label>
+      <label class="chk"><input type="checkbox" id="sfe"> 명절과 세시풍속 (설날, 정월대보름, 단오, 추석…)</label>
+      <label class="chk"><input type="checkbox" id="sst"> 24절기</label>
+    </div>
+    <p class="lead" style="margin:6px 0 0">음력과 절기는 한국 시간으로 계산합니다. 해외에서는 드물게 하루 차이가 날 수 있습니다. 대체공휴일은 표시하지 않습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. 사진: <span id="pmn">이번 달</span></h2>
+    <div class="btnrow" style="margin-top:0">
+      <button class="btn sm" type="button" id="addp">📷 사진 추가</button>
+      <button class="btn line sm" type="button" id="addm">🗂️ 사진 12장 한 번에 추가</button>
+      <button class="btn line sm" type="button" id="allp">🖼️ 모든 달에 같은 사진</button>
+      <button class="btn line sm" type="button" id="rmp" hidden>사진 삭제</button>
+    </div>
+    <input type="file" id="fp" accept="image/*,.heic,.heif" hidden>
+    <input type="file" id="fm" accept="image/*,.heic,.heif" multiple hidden>
+    <input type="file" id="fa" accept="image/*,.heic,.heif" hidden>
+    <div class="zoom" id="zr" hidden><span>🔍 확대</span><input type="range" id="zm" min="1" max="3" step="0.01" value="1"></div>
+    <p class="lead" id="ph" style="margin:8px 0 0">달력 위에서 사진을 끌어 옮기세요. 사진이 없는 달은 “모든 달” 사진을 씁니다.</p>
+    <div class="busy" id="pst" hidden></div>
+  </div>
+
+  <div class="pv" id="pvw"><canvas id="pv" aria-label="달력 미리보기"></canvas></div>
+  <div class="pvnav" id="pvnav"><button type="button" id="pvp" aria-label="이전 달">‹</button><b id="pvt"></b><button type="button" id="pvn" aria-label="다음 달">›</button></div>
+  <p class="hint">날짜를 눌러 생일이나 알림을 추가하세요. 사진은 끌어서 옮기세요.</p>
+
+  <div class="card" id="evc" style="margin-top:16px">
+    <h2>3. 생일과 알림</h2>
+    <div class="row2 r4">
+      <div class="f"><label for="ed">날짜</label><input id="ed" type="date"></div>
+      <div class="f"><label for="ei">종류</label><select id="ei"><option value="🎂">🎂 생일</option><option value="💍">💍 결혼기념일</option><option value="⭐">⭐ 알림</option><option value="📌">📌 청구서 / 납부</option><option value="🎉">🎉 파티</option><option value="✈️">✈️ 여행</option><option value="🩺">🩺 진료 예약</option><option value="">아이콘 없음</option></select></div>
+      <div class="f" style="grid-column:span 2"><label for="et">메모</label><input id="et" type="text" maxlength="40" placeholder="예: 엄마 생신"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="er" checked> 매년 반복</label>
+    <button class="btn" type="button" id="ea">달력에 추가</button>
+    <ul class="ev" id="evl"></ul>
+  </div>
+
+  <div class="card">
+    <h2>4. 꾸미기</h2>
+    <div class="f"><label>기본 디자인</label><div class="sty" id="sty"></div></div>
+    <div class="row2 r4">
+      <div class="f"><label for="pz">용지</label><select id="pz"><option value="L">Letter (8.5 × 11 인치)</option><option value="A">A4</option></select></div>
+      <div class="f"><label for="ly">배치</label><select id="ly"><option value="w">벽걸이: 사진 위</option><option value="d">탁상용: 사진 왼쪽</option></select></div>
+      <div class="f"><label for="pe">사진 가장자리</label><select id="pe"><option value="b">흰 테두리</option><option value="e">가장자리까지</option></select></div>
+      <div class="f"><label for="wk">한 주의 시작</label><select id="wk"><option value="0">일요일</option><option value="1">월요일</option></select></div>
+      <div class="f"><label for="fn">글꼴</label><select id="fn"><option value="c">깔끔하게</option><option value="s">클래식</option><option value="b">굵게</option></select></div>
+      <div class="f"><label for="pt">무늬</label><select id="pt"><option value="">없음</option><option value="dots">물방울</option><option value="stripes">줄무늬</option><option value="confetti">색종이</option><option value="stars">별</option><option value="hearts">하트</option></select></div>
+      <div class="f" style="grid-column:span 2"><label>배경 사진 <small>(선택)</small></label><div class="btnrow" style="margin:0"><button class="btn line sm" type="button" id="bga">배경 추가</button><button class="btn line sm" type="button" id="bgr" hidden>삭제</button></div><input type="file" id="fb" accept="image/*,.heic,.heif" hidden></div>
+    </div>
+    <div class="zoom" id="bgs" hidden><span>배경 진하기</span><input type="range" id="bgk" min="0.1" max="1" step="0.05" value="0.35"></div>
+    <div class="row2" style="margin-top:12px">
+      <div class="f"><label>색상</label><div class="sw" id="acs"></div></div>
+      <div class="f"><label>바탕색</label><div class="sw" id="bgc"></div></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="hc" checked> 공휴일 표시</label>
+    <label class="chk"><input type="checkbox" id="hs" checked> 기념일 (밸런타인데이, 어버이날, 핼러윈…)</label>
+    <label class="chk"><input type="checkbox" id="mi" checked> 이전 달과 다음 달 작은 달력</label>
+  </div>
+
+  <div class="card">
+    <h2>사업체 정보 <small style="font-weight:600;color:var(--muted)">(선택)</small></h2>
+    <p class="lead" style="margin:0 0 10px">고객에게 드릴 업체 달력: 모든 쪽에 로고, 전화번호, 웹사이트와 QR 코드.</p>
+    <div class="row2 r3">
+      <div class="f"><label for="bn">상호</label><input id="bn" type="text" maxlength="60" placeholder="예: 김씨 휴대폰"></div>
+      <div class="f"><label for="bp">전화</label><input id="bp" type="text" maxlength="40" inputmode="tel" placeholder="예: 416-555-0123"></div>
+      <div class="f"><label for="bw">웹사이트</label><input id="bw" type="text" maxlength="60" inputmode="url" placeholder="예: kimmobile.ca"></div>
+    </div>
+    <div class="btnrow"><button class="btn line sm" type="button" id="lga">로고 추가</button><button class="btn line sm" type="button" id="lgr" hidden>로고 삭제</button></div>
+    <input type="file" id="fl" accept="image/*" hidden>
+    <label class="chk"><input type="checkbox" id="bq" checked> 웹사이트(또는 전화) QR 코드</label>
+    <div class="busy" id="bst" hidden></div>
+  </div>
+
+  <div class="card">
+    <h2>5. 인쇄 또는 저장</h2>
+    <div class="f" style="max-width:520px"><label for="q">파일 형식</label><select id="q"><option value="p">PDF 인쇄용 · 300 dpi (고화질, 인쇄에 가장 좋음)</option><option value="s">PDF 일반 · 170 dpi (작은 파일)</option><option value="j">JPG 이미지 · 300 dpi (이 쪽)</option><option value="n">PNG 이미지 · 300 dpi (이 쪽)</option></select></div>
+    <label class="chk" id="blw"><input type="checkbox" id="bl"> 재단선과 도련 (인쇄소용)</label>
+    <p class="lead" id="res" style="margin:6px 0 0"></p>
+    <div class="btnrow">
+      <button class="btn alt" type="button" id="pdf">⬇️ <span id="dlt">PDF 내려받기</span></button>
+      <button class="btn" type="button" id="prt">🖨️ 인쇄</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn line sm" type="button" id="sv">💾 내 달력 저장</button>
+      <button class="btn line sm" type="button" id="op">📂 저장한 달력 열기</button>
+      <input type="file" id="fo" accept=".json,application/json" hidden>
+    </div>
+    <div class="busy" id="ost" hidden></div>
+    <p class="lead" style="margin-top:10px">“내 달력 저장”을 누르면 사진과 메모가 담긴 작은 파일이 생깁니다. 다음에 여기서 열어 이어서 만드세요.</p>
+  </div>
+  <p class="note">🔒 이 도구는 내 기기에서만 작동합니다. 사진, 생일, 메모는 업로드되거나 저장되지 않습니다.</p>
+
+  <div class="guide">
+    <h2>사진 달력 만드는 법</h2>
+    <ol>
+      <li><b>12개월</b>, <b>한 달</b> 또는 <b>한 장에 1년</b>을 고르고 시작 달을 고르세요.</li>
+      <li>공휴일(대한민국 또는 캐나다)과 음력, 명절, 24절기 표시를 고르세요.</li>
+      <li>달을 누르고 <b>사진 추가</b>를 누르거나, 사진 12장을 한 번에 넣으세요. 사진을 끌어 맞추세요.</li>
+      <li>날짜를 눌러 생일, 기념일, 알림을 넣으세요. 음력 생일은 해마다 날짜가 바뀌니 그해 날짜로 넣으세요.</li>
+      <li>파일 형식을 고르고 <b>내려받기</b> 또는 <b>인쇄</b>를 누르세요.</li>
+    </ol>
+    <h2>자주 묻는 질문</h2>
+    <details><summary>인쇄소에서 인쇄할 수 있나요?</summary><p>네. <b>PDF 인쇄용 · 300 dpi</b>를 고르고 내려받아 USB로 가져가거나 보내세요.</p></details>
+    <details><summary>사진이 인터넷에 올라가나요?</summary><p>아니요. 모두 휴대폰이나 컴퓨터 안에서만 처리됩니다.</p></details>
+    <h2>다른 달력</h2>
+    <ul class="rel"><li><a href="../korean-lunar-calendar/">음력 변환</a></li><li><a href="../chinese-photo-calendar/">中文日历</a></li><li><a href="../photo-calendar/">Photo calendar (English)</a></li></ul>
+
+  </div>
+</div>
+<div id="pp"></div>
+<script src="../assets/embed.js?v=14"></script>
+<script src="../assets/lib/pdf-lib.min.js"></script>
+<script src="../assets/wcal.js?v=3"></script>
+<script>
+(function(){
+function nth(y,m,dow,n){var d=new Date(y,m,1),f=(dow-d.getDay()+7)%7;return 1+f+(n-1)*7;}
+function last(y,m,dow){var d=new Date(y,m+1,0).getDate();while(new Date(y,m,d).getDay()!==dow)d--;return d;}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;return new Date(y,mo-1,da);}
+function put(a,b){a.length=0;b.forEach(function(v){a.push(v);});}
+function caHol(y,m,A,N){var e=easter(y),g=new Date(e);g.setDate(e.getDate()-2);if(m===0)A(1,N[0]);if(m===1)A(nth(y,1,1,3),N[1]);if(g.getMonth()===m)A(g.getDate(),N[2]);if(m===4){var v=24;while(new Date(y,4,v).getDay()!==1)v--;A(v,N[3]);}if(m===6)A(1,N[4]);if(m===7)A(nth(y,7,1,1),N[5]);if(m===8){A(nth(y,8,1,1),N[6]);A(30,N[7]);}if(m===9)A(nth(y,9,1,2),N[8]);if(m===10)A(11,N[9]);if(m===11){A(25,N[10]);A(26,N[11]);}}
+function eo(y,m,o,A,t){var e=easter(y),x=new Date(e);x.setDate(e.getDate()+o);if(x.getMonth()===m)A(x.getDate(),t);}
+
+var W=window.WCAL;
+var MK=["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"],DK=["일","월","화","수","목","금","토"],ME=["January","February","March","April","May","June","July","August","September","October","November","December"],DE=["SUN","MON","TUE","WED","THU","FRI","SAT"],DLE=["S","M","T","W","T","F","S"];
+var STK=["춘분","청명","곡우","입하","소만","망종","하지","소서","대서","입추","처서","백로","추분","한로","상강","입동","소설","대설","동지","소한","대한","입춘","우수","경칩"],STE=["Spring Equinox","Cheongmyeong","Gogu","Ipha","Soman","Mangjong","Summer Solstice","Soseo","Daeseo","Ipchu","Cheoseo","Baengno","Autumn Equinox","Hallo","Sanggang","Ipdong","Soseol","Daeseol","Winter Solstice","Sohan","Daehan","Ipchun","Usu","Gyeongchip"];
+var FE=[[1,1,"설날","Seollal","🧧",1],[1,15,"정월대보름","Jeongwol Daeboreum","🌕",0],[4,8,"부처님오신날","Buddha's Birthday","🪷",1],[5,5,"단오","Dano","",0],[7,7,"칠석","Chilseok","",0],[7,15,"백중","Baekjung","",0],[8,15,"추석","Chuseok","🌕",1]];
+var CA=["새해 첫날","가족의 날","성금요일","빅토리아 데이","캐나다 데이","시민의 날","노동절","진실과 화해의 날","추수감사절","영령기념일","크리스마스","박싱 데이"],CAE=["New Year's Day","Family Day","Good Friday","Victoria Day","Canada Day","Civic Holiday","Labour Day","Truth & Reconciliation","Thanksgiving","Remembrance Day","Christmas","Boxing Day"];
+var SB="갑을병정무기경신임계",BR="자축인묘진사오미신유술해",AN=["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"],ANE=["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
+function lu(y,m,d){return W.chn(y,m+1,d,9);}function gz(y,k){var a=((y-4)%10+10)%10,b=((y-4)%12+12)%12;return k?SB[a]+BR[b]+"년 ("+AN[b]+"띠)":"Year of the "+ANE[b];}
+var C=window.PCAL={file:"korean-photo-calendar",coverWord:"달력",noSpace:true,MN:MK.slice(),MS:MK.slice(),DS:DK.slice(),DL:DK.slice(),T:{"cover": "표지", "year": "1년", "month": "달", "start": "시작 달", "sty": ["가족", "어린이", "결혼", "자연", "꽃", "단순"], "addPh": "📷 “사진 추가”를 눌러 {0} 사진을 넣으세요", "covPh": "📷 “사진 추가”를 눌러 표지 사진을 넣으세요", "yrPh": "📷 “사진 추가”를 눌러 1년 쪽 사진을 넣으세요", "opening": "사진을 여는 중…", "openingI": "아이폰 사진을 여는 중…", "badPic": "죄송합니다. 이 사진을 열 수 없습니다. JPG나 PNG 사진을 써 보세요.", "added": "✅ 사진 {0}장을 넣었습니다. 사진마다 끌어서 맞추세요.", "openN": "사진 {0}/{1} 여는 중…", "making": "{0}/{1}쪽 만드는 중…", "makingP": "이미지 만드는 중…", "picReady": "✅ 이미지가 준비되었습니다.", "wait": "잠시 후 다시 시도하세요.", "finishing": "PDF 마무리 중…", "pdfReady": "✅ PDF가 준비되었습니다. 집이나 인쇄소에서 인쇄하세요.", "pdfFail": "죄송합니다. PDF를 만들지 못했습니다. PDF 일반을 써 보세요.", "saved": "✅ 기기에 저장했습니다. 다음에 여기서 여세요.", "openCal": "달력을 여는 중…", "calOpen": "✅ 달력을 열었습니다.", "badFile": "죄송합니다. 저장한 사진 달력 파일이 아닙니다.", "every": "(매년)", "remove": "삭제", "dl": "{0} 내려받기", "res": "해상도: {0} dpi · 쪽마다 {1} × {2} 픽셀", "land": ", 가로", "bleedTx": ", 1/8인치 도련과 재단선 포함", "resS": "집 프린터와 공유에 알맞습니다.", "resP": "인쇄소나 좋은 사진 프린터용 선명한 사진.", "resJ": "화면에 보이는 쪽의 이미지, 공유나 사진 인쇄용."},
+ S:{hs:true,ct2:"kr",lg:"ko",slu:true,sfe:true,sst:true},bind:[["ct2","sel"],["lg","sel"],["slu","chk"],["sfe","chk"],["sst","chk"]],
+ hol:function(y,m,S){var r={},st=1,c=S.ct2,k=S.lg==="ko",n=new Date(y,m+1,0).getDate();function A(d,t){(r[d]=r[d]||[]).push([t,st]);}
+  if(S.hc){if(c==="ca")caHol(y,m,A,k?CA:CAE);
+   if(c==="kr"){var F=[[0,1,"신정","New Year's Day"],[2,1,"삼일절","Independence Movement Day"],[4,5,"어린이날","Children's Day"],[5,6,"현충일","Memorial Day"],[7,15,"광복절","Liberation Day"],[9,3,"개천절","National Foundation Day"],[9,9,"한글날","Hangeul Day"],[11,25,"성탄절","Christmas"]];F.forEach(function(q){if(q[0]===m)A(q[1],k?q[2]:q[3]);});
+    for(var d=1;d<=n;d++){var q=lu(y,m,d),t=new Date(y,m,d+1),nq=lu(t.getFullYear(),t.getMonth(),t.getDate());if(!q.leap&&((q.m===1&&q.d<=2)||(nq.m===1&&nq.d===1&&!nq.leap)))A(d,k?"설날 연휴":"Seollal holiday");if(!q.leap&&q.m===8&&q.d>=14&&q.d<=16)A(d,k?"추석 연휴":"Chuseok holiday");if(!q.leap&&q.m===4&&q.d===8)A(d,k?"부처님오신날":"Buddha's Birthday");}}}
+  st=0;if(S.hs){if(c==="kr"){if(m===1)A(14,k?"밸런타인데이":"Valentine's Day");if(m===2)A(14,k?"화이트데이":"White Day");if(m===4){A(8,k?"어버이날":"Parents' Day");A(15,k?"스승의 날":"Teachers' Day");}if(m===10)A(11,k?"빼빼로데이":"Pepero Day");}else{if(m===1)A(14,k?"밸런타인데이":"Valentine's Day");if(m===4)A(nth(y,4,0,2),k?"어머니의 날":"Mother's Day");if(m===5)A(nth(y,5,0,3),k?"아버지의 날":"Father's Day");}if(m===9)A(31,k?"핼러윈":"Halloween");}
+  return r;},
+ sub:function(y,m,S){var n=new Date(y,m+1,0).getDate(),a=lu(y,m,1),b=lu(y,m,n),k=S.lg==="ko";function nm(q){return k?"음력 "+(q.leap?"윤":"")+q.m+"월":(q.leap?"Leap ":"")+"Lunar month "+q.m;}return (nm(a)===nm(b)?nm(a):nm(a)+" – "+nm(b))+" · "+(a.y===b.y?gz(a.y,k):gz(a.y,k)+" / "+gz(b.y,k));},
+ cell:function(y,m,d,S){var q=lu(y,m,d),k=S.lg==="ko",o={top:[],bot:[]};
+   if(S.slu)o.tr=(q.d===1||q.d===15||d===1)?(q.leap?(k?"윤":"L"):"")+q.m+"."+q.d:String(q.d);
+   if(S.sfe&&!q.leap)FE.forEach(function(f){if(f[0]===q.m&&f[1]===q.d){o.top.push([(f[4]?f[4]+" ":"")+(k?f[2]:f[3]),f[5]?"acc":"#9a3412",f[5]?700:600]);if(f[5])o.big=1;}});
+   var tm=W.term(y,m+1,d,9);if(tm>=0&&S.sst)o.bot.push([k?STK[tm]:STE[tm],"#374151",tm===18?700:500,1]);
+   return o;},
+ onSet:function(S){lang(S);},onUI:function(S){lang(S);}};
+function lang(S){var k=S.lg==="ko";C.noSpace=k;C.coverWord=k?"달력":"CALENDAR";put(C.MN,k?MK:ME);put(C.MS,k?MK:ME.map(function(x){return x.slice(0,3);}));put(C.DS,k?DK:DE);put(C.DL,k?DK:DLE);}
+lang(C.S);
+})();
+</script>
+<script src="../assets/photocal.js?v=5"></script>
+</body>
+</html>
