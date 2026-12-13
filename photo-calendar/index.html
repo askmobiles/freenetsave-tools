@@ -7,7 +7,7 @@
 <meta name="description" content="Free photo calendar maker. Add your own picture for each month, birthdays and reminders, Canadian holidays and a background, then print it or download a PDF for home or a print shop. Nothing is uploaded.">
 <link rel="canonical" href="https://tools.freenetsave.com/photo-calendar/">
 <link rel="stylesheet" href="../assets/style.css?v=9">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Photo Calendar Maker","url":"https://tools.freenetsave.com/photo-calendar/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"description":"Make a 12-month or one-month photo calendar with your own pictures, birthdays and reminders. Print it or download a PDF."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I print the calendar at a print shop?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Print shop (best) quality, download the PDF and take it to the store on a USB stick or send it to them. Ask for thick paper or card stock."}},{"@type":"Question","name":"Are my photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Your photos, birthdays and notes stay on your own phone or computer. Nothing is sent or saved by us."}},{"@type":"Question","name":"Can I use a different photo for each month?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick 12 months, tap a month and add its photo. Months without their own photo can use one photo for all months."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Photo Calendar Maker","url":"https://tools.freenetsave.com/photo-calendar/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"description":"Make a 12-month or one-month photo calendar with your own pictures, birthdays and reminders. Print it or download a PDF."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I print the calendar at a print shop?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose PDF Print (300 dpi), download the PDF and take it to the store on a USB stick or send it to them. Ask for thick paper or card stock."}},{"@type":"Question","name":"Are my photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Your photos, birthdays and notes stay on your own phone or computer. Nothing is sent or saved by us."}},{"@type":"Question","name":"Can I use a different photo for each month?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick 12 months, tap a month and add its photo. Months without their own photo can use one photo for all months."}}]}]}</script>
 <style>
 [hidden]{display:none!important}
 .lead{color:var(--muted);font-size:15.5px;margin:0 0 12px}
@@ -134,9 +134,11 @@
 
   <div class="card">
     <h2>5. Print or save</h2>
-    <div class="f" style="max-width:420px"><label for="q">Quality</label><select id="q"><option value="h">Home printer (smaller file)</option><option value="p">Print shop (best)</option></select></div>
+    <div class="f" style="max-width:520px"><label for="q">File type</label><select id="q"><option value="p">PDF Print · 300 dpi (high quality, best for printing)</option><option value="s">PDF Standard · 170 dpi (smaller file)</option><option value="j">JPG picture · 300 dpi (this month)</option><option value="n">PNG picture · 300 dpi (this month)</option></select></div>
+    <label class="chk" id="blw"><input type="checkbox" id="bl"> Crop marks and bleed (for print shops)</label>
+    <p class="lead" id="res" style="margin:6px 0 0"></p>
     <div class="btnrow">
-      <button class="btn alt" type="button" id="pdf">⬇️ Download PDF</button>
+      <button class="btn alt" type="button" id="pdf">⬇️ <span id="dlt">Download PDF</span></button>
       <button class="btn" type="button" id="prt">🖨️ Print</button>
     </div>
     <div class="btnrow">
@@ -156,10 +158,10 @@
       <li>Tap a month and press <b>Add photo</b>. Drag the photo to move it and use Zoom to fit it.</li>
       <li>Tap any date to add a birthday, anniversary, bill or reminder. Tick <b>Repeat every year</b> for birthdays.</li>
       <li>Choose the colours, a pattern or your own background picture.</li>
-      <li>Press <b>Download PDF</b> or <b>Print</b>.</li>
+      <li>Pick the file type (PDF Print, PDF Standard, JPG or PNG) and press <b>Download</b> or <b>Print</b>.</li>
     </ol>
     <h2>Questions</h2>
-    <details><summary>Can I print it at a print shop?</summary><p>Yes. Choose <b>Print shop (best)</b>, download the PDF and take it to the store on a USB stick, or upload or email it to them. Ask for thick paper or card stock for a stronger calendar.</p></details>
+    <details><summary>Can I print it at a print shop?</summary><p>Yes. Choose <b>PDF Print · 300 dpi</b> (tick <b>Crop marks and bleed</b> if the shop asks for it), download the PDF and take it to the store on a USB stick, or upload or email it to them. Ask for thick paper or card stock for a stronger calendar.</p></details>
     <details><summary>Are my photos uploaded?</summary><p>No. Everything happens on your own phone or computer. Nothing is sent to us.</p></details>
     <details><summary>Can I use iPhone photos?</summary><p>Yes. iPhone (HEIC) photos open here too.</p></details>
     <details><summary>Edge to edge or white border?</summary><p>Most home printers can't print right to the edge of the paper, so “White border” looks best at home. A print shop can usually print edge to edge.</p></details>
@@ -179,7 +181,7 @@ var ACC=["#b8892b","#1f3a68","#c0392b","#2e7d4f","#0f7c86","#6b3fa0"];
 var BGS=["#ffffff","#fbf6ec","#eaf3fb","#e9f6ef","#fbecef","#f1ecfa"];
 var FONTS={c:'"Helvetica Neue",Helvetica,Arial,sans-serif',s:'Georgia,"Times New Roman",serif',b:'"Arial Black","Segoe UI Black","Helvetica Neue",Arial,sans-serif'};
 var now=new Date();
-var S={n:12,m:now.getMonth()+1>11?0:now.getMonth()+1,y:now.getMonth()===11?now.getFullYear()+1:now.getFullYear(),title:"",pz:"L",ly:"w",pe:"b",wk:0,fn:"c",pt:"",acc:0,bg:0,hc:true,hs:true,mi:true,bgk:0.35,q:"h"};
+var S={n:12,m:now.getMonth()+1>11?0:now.getMonth()+1,y:now.getMonth()===11?now.getFullYear()+1:now.getFullYear(),title:"",pz:"L",ly:"w",pe:"b",wk:0,fn:"c",pt:"",acc:0,bg:0,hc:true,hs:true,mi:true,bgk:0.35,q:"p",bl:false};
 var P={},DEF=null,BG=null,EV=[],cur=0;
 /* ---------- dates ---------- */
 function monthAt(i){var m=S.m+i,y=S.y+Math.floor(m/12);return {y:y,m:((m%12)+12)%12};}
@@ -283,7 +285,7 @@ function render(c,W,H,i,prev){var o=monthAt(i),y=o.y,m=o.m,F=FONTS[S.fn],acc=ACC
 var pv=g("pv"),ctx=pv.getContext("2d"),LAY=null,raf=0;
 function dims(){var a=S.pz==="A"?[210,297]:[8.5,11];return S.ly==="d"?[a[1],a[0]]:a;}
 function draw(){raf=0;var d=dims(),w=pv.clientWidth||600,dpr=Math.min(2,window.devicePixelRatio||1),W=Math.round(w*dpr),H=Math.round(W*d[1]/d[0]);if(pv.width!==W||pv.height!==H){pv.width=W;pv.height=H;}
-  LAY=render(ctx,W,H,cur,true);var o=monthAt(cur);g("pvt").textContent=MN[o.m]+" "+o.y;g("pmn").textContent=MN[o.m]+" "+o.y;
+  LAY=render(ctx,W,H,cur,true);var o=monthAt(cur);g("pvt").textContent=MN[o.m]+" "+o.y;resTxt();g("pmn").textContent=MN[o.m]+" "+o.y;
   var hp=!!P[key(o)];g("rmp").hidden=!hp;g("zr").hidden=!(hp||(!hp&&DEF));if(hp||DEF)g("zm").value=(P[key(o)]||DEF).z;}
 function later(){if(!raf)raf=requestAnimationFrame(draw);}
 function tiles(){var b=g("months");if(S.n===1){b.hidden=true;return;}b.hidden=false;var h="";
@@ -330,7 +332,7 @@ g("evl").onclick=function(e){var k=e.target.getAttribute("data-k");if(k!=null){E
 function sw(id,list,prop){var b=g(id);b.innerHTML=list.map(function(c,i){return '<button type="button" data-i="'+i+'" style="background:'+c+'" aria-label="Colour '+(i+1)+'"'+(S[prop]===i?' class="on"':"")+"></button>";}).join("");
   b.onclick=function(e){var i=e.target.getAttribute("data-i");if(i==null)return;S[prop]=+i;sw(id,list,prop);draw();};}
 function fillUI(){g("sm").innerHTML=MN.map(function(m,i){return '<option value="'+i+'">'+m+"</option>";}).join("");g("sm").value=S.m;g("sy").value=S.y;g("ttl").value=S.title;
-  ["pz","ly","pe","wk","fn","pt","q"].forEach(function(k){g(k).value=S[k];});["hc","hs","mi"].forEach(function(k){g(k).checked=S[k];});g("bgk").value=S.bgk;
+  ["pz","ly","pe","wk","fn","pt","q"].forEach(function(k){g(k).value=S[k];});["hc","hs","mi","bl"].forEach(function(k){g(k).checked=S[k];});g("bgk").value=S.bgk;
   [].forEach.call(g("mode").children,function(b){b.classList.toggle("on",+b.dataset.v===S.n);});g("sml").textContent=S.n===1?"Month":"Start month";
   sw("acs",ACC,"acc");sw("bgc",BGS,"bg");g("pvw").classList.toggle("desk",S.ly==="d");}
 g("mode").onclick=function(e){var v=e.target.dataset&&e.target.dataset.v;if(!v)return;S.n=+v;cur=0;fillUI();all();};
@@ -339,22 +341,27 @@ g("sy").oninput=function(){var v=parseInt(this.value,10);if(v>=1900&&v<=2200){S.
 g("ttl").oninput=function(){S.title=this.value.trim();later();};
 ["pz","ly","pe","fn","pt","q"].forEach(function(k){g(k).onchange=function(){S[k]=this.value;g("pvw").classList.toggle("desk",S.ly==="d");draw();};});
 g("wk").onchange=function(){S.wk=+this.value;draw();};
-["hc","hs","mi"].forEach(function(k){g(k).onchange=function(){S[k]=this.checked;draw();};});
+["hc","hs","mi","bl"].forEach(function(k){g(k).onchange=function(){S[k]=this.checked;draw();};});
 g("months").onclick=function(e){var b=e.target.closest("button");if(!b)return;cur=+b.dataset.i;all();};
 g("pvp").onclick=function(){cur=(cur-1+S.n)%S.n;all();};g("pvn").onclick=function(){cur=(cur+1)%S.n;all();};
 window.addEventListener("resize",later);
 /* ---------- output ---------- */
-function outPx(){var d=dims(),dpi=S.q==="p"?300:170,inch=S.pz==="A"?[d[0]/25.4,d[1]/25.4]:d;return [Math.round(inch[0]*dpi),Math.round(inch[1]*dpi)];}
-function pages(cb,done){var px=outPx(),cv=document.createElement("canvas");cv.width=px[0];cv.height=px[1];var c2=cv.getContext("2d"),i=0;
-  (function nxt(){if(i>=S.n){cv.width=cv.height=1;done();return;}g("ost").hidden=false;g("ost").textContent="Making page "+(i+1)+" of "+S.n+"…";
-    setTimeout(function(){render(c2,px[0],px[1],i,false);cv.toBlob(function(b){Promise.resolve(cb(b,i)).then(function(){i++;nxt();});},"image/jpeg",S.q==="p"?.92:.85);},20);})();}
+function dpi(){return S.q==="s"?170:300;}
+function inches(){var d=dims();return S.pz==="A"?[d[0]/25.4,d[1]/25.4]:d;}
+function outPx(){var i=inches(),r=dpi();return [Math.round(i[0]*r),Math.round(i[1]*r)];}
+function bleed(src){var r=dpi(),b=Math.round(r*.125),sl=Math.round(r*.25),W=src.width,H=src.height,o=document.createElement("canvas");o.width=W+2*sl;o.height=H+2*sl;var c=o.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,o.width,o.height);var x=sl,y=sl;c.drawImage(src,0,0,W,1,x,y-b,W,b);c.drawImage(src,0,H-1,W,1,x,y+H,W,b);c.drawImage(src,0,0,1,H,x-b,y,b,H);c.drawImage(src,W-1,0,1,H,x+W,y,b,H);c.drawImage(src,0,0,1,1,x-b,y-b,b,b);c.drawImage(src,W-1,0,1,1,x+W,y-b,b,b);c.drawImage(src,0,H-1,1,1,x-b,y+H,b,b);c.drawImage(src,W-1,H-1,1,1,x+W,y+H,b,b);c.drawImage(src,x,y);c.strokeStyle="#000";c.lineWidth=Math.max(1,r/150);var L=sl-b-Math.round(r*.02);[[x,y],[x+W,y],[x,y+H],[x+W,y+H]].forEach(function(p){var sx=p[0]===x?-1:1,sy=p[1]===y?-1:1;c.beginPath();c.moveTo(p[0],p[1]+sy*(b+2));c.lineTo(p[0],p[1]+sy*(b+2+L));c.moveTo(p[0]+sx*(b+2),p[1]);c.lineTo(p[0]+sx*(b+2+L),p[1]);c.stroke();});return o;}
+function pages(cb,done,o){o=o||{};var px=outPx(),cv=document.createElement("canvas");cv.width=px[0];cv.height=px[1];var c2=cv.getContext("2d"),i=o.from||0,end=o.to!=null?o.to:S.n,useB=!!o.bleed,ty=o.png?"image/png":"image/jpeg";
+  (function nxt(){if(i>=end){cv.width=cv.height=1;done();return;}g("ost").hidden=false;g("ost").textContent=end-(o.from||0)>1?"Making page "+(i+1)+" of "+S.n+"…":"Making the picture…";
+    setTimeout(function(){render(c2,px[0],px[1],i,false);var out=useB?bleed(cv):cv;out.toBlob(function(bb){if(useB){out.width=out.height=1;}Promise.resolve(cb(bb,i)).then(function(){i++;nxt();});},ty,S.q==="s"?.85:.93);},20);})();}
+function resTxt(){var px=outPx(),d=dims(),nm=S.pz==="A"?"A4":"Letter";var pdf=S.q==="p"||S.q==="s",bl=S.bl&&S.q==="p";g("blw").hidden=S.q!=="p";g("dlt").textContent=pdf?"Download PDF":"Download "+(S.q==="j"?"JPG":"PNG");g("res").textContent="Resolution: "+dpi()+" dpi · "+px[0]+" × "+px[1]+" pixels per page ("+nm+(S.ly==="d"?", landscape":"")+")"+(bl?", plus 1/8 inch bleed and crop marks":"")+". "+(S.q==="s"?"Good for home printers and sharing.":pdf?"Sharp photos for a print shop or a good photo printer.":"One picture of the month on screen, for sharing or photo printing.");}
 function fname(ext){var a=monthAt(0),b=monthAt(S.n-1);return "photo-calendar-"+(S.n===1?MN[a.m].toLowerCase()+"-"+a.y:(a.y===b.y?a.y:a.y+"-"+b.y))+"."+ext;}
 function dl(blob,name){var a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);}
-g("pdf").onclick=function(){if(!window.PDFLib){g("ost").hidden=false;g("ost").textContent="Please wait a moment and try again.";return;}var btn=this;btn.disabled=true;
-  PDFLib.PDFDocument.create().then(function(doc){var d=dims(),pw=S.pz==="A"?d[0]/25.4*72:d[0]*72,phh=S.pz==="A"?d[1]/25.4*72:d[1]*72;doc.setTitle("Photo calendar");doc.setCreator("freenetsave.com");
+g("pdf").onclick=function(){if(S.q==="j"||S.q==="n"){var bt=this;bt.disabled=true;var o=monthAt(cur);pages(function(bl){dl(bl,"photo-calendar-"+MN[o.m].toLowerCase()+"-"+o.y+(S.q==="n"?".png":".jpg"));},function(){g("ost").textContent="✅ Your picture is ready.";bt.disabled=false;},{from:cur,to:cur+1,png:S.q==="n"});return;}
+  if(!window.PDFLib){g("ost").hidden=false;g("ost").textContent="Please wait a moment and try again.";return;}var btn=this;btn.disabled=true;
+  var useB=S.bl&&S.q==="p";PDFLib.PDFDocument.create().then(function(doc){var ii=inches(),pw=(ii[0]+(useB?.5:0))*72,phh=(ii[1]+(useB?.5:0))*72;doc.setTitle("Photo calendar");doc.setCreator("freenetsave.com");
     pages(function(b){return b.arrayBuffer().then(function(ab){return doc.embedJpg(ab);}).then(function(j){doc.addPage([pw,phh]).drawImage(j,{x:0,y:0,width:pw,height:phh});});},
-      function(){g("ost").textContent="Finishing the PDF…";doc.save().then(function(bytes){dl(new Blob([bytes],{type:"application/pdf"}),fname("pdf"));g("ost").textContent="✅ Your PDF is ready. Print it at home or take it to a print shop.";btn.disabled=false;});});
-  }).catch(function(){g("ost").textContent="Sorry, the PDF could not be made. Try Home printer quality.";btn.disabled=false;});};
+      function(){g("ost").textContent="Finishing the PDF…";doc.save().then(function(bytes){dl(new Blob([bytes],{type:"application/pdf"}),fname("pdf"));g("ost").textContent="✅ Your PDF is ready. Print it at home or take it to a print shop.";btn.disabled=false;});},{bleed:useB});
+  }).catch(function(){g("ost").textContent="Sorry, the PDF could not be made. Try PDF Standard.";btn.disabled=false;});};
 var pst=null;
 g("prt").onclick=function(){var pp=g("pp"),urls=[],btn=this;btn.disabled=true;pp.innerHTML="";var d=dims(),sz=S.pz==="A"?"A4":"letter";
   if(!pst){pst=document.createElement("style");document.head.appendChild(pst);}pst.textContent="@media print{@page{size:"+sz+" "+(S.ly==="d"?"landscape":"portrait")+";margin:0}}";
@@ -369,7 +376,7 @@ g("op").onclick=function(){g("fo").click();};
 function dec(p){if(!p||typeof p.s!=="string"||p.s.indexOf("data:image/")!==0)return Promise.resolve(null);return new Promise(function(ok){var im=new Image();im.onload=function(){var cv=shrink(im,3000);ok({img:cv,th:thumb(cv),z:+p.z||1,x:+p.x||0,y:+p.y||0});};im.onerror=function(){ok(null);};im.src=p.s;});}
 g("fo").onchange=function(){var f=this.files[0];this.value="";if(!f)return;g("ost").hidden=false;g("ost").textContent="Opening your calendar…";
   f.text().then(function(t){var o=JSON.parse(t);if(o.app!=="freenetsave-photo-calendar")throw 0;
-    for(var k in S)if(o.S&&k in o.S&&typeof o.S[k]===typeof S[k])S[k]=o.S[k];
+    for(var k in S)if(o.S&&k in o.S&&typeof o.S[k]===typeof S[k])S[k]=o.S[k];if(!/^[psjn]$/.test(S.q))S.q="p";
     EV=(o.EV||[]).filter(function(e){return e&&typeof e.t==="string"&&e.m>=0&&e.m<12&&e.d>=1&&e.d<=31;}).map(function(e){return {m:e.m,d:e.d,y:typeof e.y==="number"?e.y:null,t:e.t.slice(0,40),i:typeof e.i==="string"?e.i.slice(0,4):""};});
     var ks=Object.keys(o.P||{}).filter(function(k){return /^\d{4}-\d{1,2}$/.test(k);});
     return Promise.all([dec(o.DEF),dec(o.BG)].concat(ks.map(function(k){return dec(o.P[k]);}))).then(function(r){DEF=r[0];BG=r[1];P={};ks.forEach(function(k,i){if(r[i+2])P[k]=r[i+2];});
