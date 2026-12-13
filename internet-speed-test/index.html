@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet Speed Test: check your download, upload and ping (free)</title>
+<meta name="description" content="Free internet speed test. Check your download speed, upload speed, ping and jitter in about 20 seconds, on Wi-Fi or mobile data. No sign-up, nothing saved.">
+<link rel="canonical" href="https://tools.freenetsave.com/internet-speed-test/">
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<style>
+[hidden]{display:none !important}
+.st{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}
+.gauge{position:relative;max-width:440px;margin:0 auto;width:100%}
+.gauge svg{display:block;width:100%;height:auto}
+.gauge svg{margin-bottom:-6px}.gv{text-align:center;margin-top:0}
+.gv b{display:block;font-size:clamp(40px,7vw,60px);font-weight:850;letter-spacing:-.03em;line-height:1;color:#172033}
+.gv span{font-size:16px;color:#5b6b85;font-weight:650}
+.phase{text-align:center;font-weight:700;color:#1d4ed8;min-height:24px;margin:4px 0 10px}
+.go{display:block;margin:6px auto 0;width:200px;height:64px;border-radius:999px;border:0;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font:inherit;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 10px 26px rgba(37,99,235,.35)}
+.go:hover{filter:brightness(1.08)}.go:disabled{opacity:.6;cursor:default}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res div{background:#f5f8fe;border:1px solid #dde5f2;border-radius:16px;padding:14px 16px}
+.res span{display:block;font-size:14px;color:#4b5a75;font-weight:650}
+.res b{font-size:30px;font-weight:850;letter-spacing:-.02em;color:#172033}
+.res small{font-size:15px;color:#5b6b85;font-weight:650;margin-left:4px}
+.res .dl b{color:#1d4ed8}.res .ul b{color:#7c3aed}
+.meta{font-size:14.5px;color:#4b5a75;margin:12px 0 0;line-height:1.5}
+.verdict{margin-top:14px;padding:14px 16px;border-radius:14px;background:#ecfdf3;border:1px solid #bfe9cf;font-size:16px;line-height:1.5}
+.verdict ul{margin:6px 0 0;padding-left:20px}
+@media (max-width:760px){.st{grid-template-columns:1fr}}
+.guide{max-width:1240px;margin:26px auto 0;padding:0 4px;color:#25324a;font-size:16.5px;line-height:1.6}
+.guide h2{font-size:22px;margin:26px 0 10px;color:#172033}
+.guide ol,.guide ul{padding-left:22px;margin:0 0 10px}
+.guide li{margin:4px 0}
+.guide details{background:#fff;border:1px solid #dde5f2;border-radius:12px;padding:12px 16px;margin:8px 0}
+.guide summary{font-weight:700;cursor:pointer}
+.guide .rel{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.guide .rel a{display:inline-block;background:#eef4ff;color:#1d4ed8;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:650;font-size:15px}
+.guide table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0}.guide td,.guide th{border-bottom:1px solid #e5eaf3;padding:7px 10px;text-align:left}
+.embedded .guide{display:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Internet Speed Test","url":"https://tools.freenetsave.com/internet-speed-test/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"description":"Free internet speed test. Check your download speed, upload speed, ping and jitter in about 20 seconds, on Wi-Fi or mobile data."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good internet speed?","acceptedAnswer":{"@type":"Answer","text":"For one person, 25 Mbps download is enough for HD video and video calls. A family that streams 4K and games at the same time is happier with 100 Mbps or more."}},{"@type":"Question","name":"What is ping?","acceptedAnswer":{"@type":"Answer","text":"Ping is how long it takes for a tiny message to go to the test server and come back, in milliseconds. Lower is better. Under 30 ms is great for games and video calls."}},{"@type":"Question","name":"Why is my speed lower than my plan?","acceptedAnswer":{"@type":"Answer","text":"Wi-Fi distance and walls, other devices using the internet, an old router or a busy time of day can all lower the result. Test close to the router or with a cable to see the real speed of your plan."}},{"@type":"Question","name":"Does the test use my mobile data?","acceptedAnswer":{"@type":"Answer","text":"Yes. On mobile data one test can use about 50 to 300 MB, depending on how fast your connection is."}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="hide-embed">
+    <h1>Internet Speed Test</h1>
+    <p class="sub">Check your download speed, upload speed and ping in about 20 seconds.</p>
+  </div>
+  <div class="card">
+    <div class="st">
+      <div>
+        <div class="gauge">
+          <svg viewBox="0 0 300 175" aria-hidden="true">
+            <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+            <path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="#e6ecf6" stroke-width="20" stroke-linecap="round"/>
+            <path id="arc" d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="url(#gg)" stroke-width="20" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+            <g id="ticks" font-size="11" fill="#5b6b85" font-family="system-ui,sans-serif" text-anchor="middle"></g>
+            <g id="needle" transform="rotate(-90 150 160)"><path d="M146.5 160 L150 88 L153.5 160 Z" fill="#172033"/><circle cx="150" cy="160" r="9" fill="#172033"/></g>
+          </svg>
+          <div class="gv"><b id="big">0</b><span id="unit">Mbps</span></div>
+        </div>
+        <p class="phase" id="phase" aria-live="polite">Press Start to test your internet</p>
+        <button class="go" type="button" id="go">Start</button>
+      </div>
+      <div>
+        <div class="res">
+          <div class="dl"><span>⬇️ Download</span><b id="rDl">–</b><small>Mbps</small></div>
+          <div class="ul"><span>⬆️ Upload</span><b id="rUl">–</b><small>Mbps</small></div>
+          <div><span>📶 Ping</span><b id="rPing">–</b><small>ms</small></div>
+          <div><span>〰️ Jitter</span><b id="rJit">–</b><small>ms</small></div>
+        </div>
+        <p class="meta" id="meta"></p>
+        <div class="verdict" id="verdict" hidden></div>
+        <div class="actions" id="acts" hidden><button class="btn ghost" type="button" id="copy">📋 Copy result</button></div>
+      </div>
+    </div>
+    <p class="lead" style="font-size:13px;color:#5b6b85;margin:14px 0 0">The test downloads and uploads blank test data to Cloudflare's public speed test server near you. On mobile data one test can use about 50 to 300 MB.</p>
+  </div>
+  <p class="note">🔒 We do not save your results or your IP address. The test runs in your browser.</p>
+  <div class="guide">
+    <h2>How to use it</h2>
+    <ol><li>Close videos, downloads and games on this device for the most accurate result.</li><li>Press <b>Start</b>. The test checks ping first, then download, then upload.</li><li>Read your result and what you can do with that speed. Tap <b>Copy result</b> to send it to your internet provider.</li></ol>
+    <h2>What speed do you need?</h2>
+    <table><tr><th>What you do</th><th>Download speed</th></tr><tr><td>Email, web, music</td><td>5 Mbps</td></tr><tr><td>HD video, video calls</td><td>10 to 25 Mbps</td></tr><tr><td>4K video</td><td>25 Mbps per TV</td></tr><tr><td>Online games</td><td>25 Mbps and ping under 50 ms</td></tr><tr><td>A busy family home</td><td>100 Mbps or more</td></tr><tr><td>Working from home, sending big files</td><td>Upload 10 Mbps or more</td></tr></table>
+    <h2>Common questions</h2>
+    <details><summary>What is a good internet speed?</summary><p>For one person, 25 Mbps download is enough for HD video and video calls. A family that streams 4K and games at the same time is happier with 100 Mbps or more.</p></details>
+    <details><summary>What is ping?</summary><p>Ping is how long it takes for a tiny message to go to the test server and come back, in milliseconds. Lower is better. Under 30 ms is great for games and video calls.</p></details>
+    <details><summary>What is jitter?</summary><p>Jitter is how much the ping changes from one moment to the next. Low jitter (under 10 ms) means calls and games feel smooth.</p></details>
+    <details><summary>Why is my speed lower than my plan?</summary><p>Wi-Fi distance and walls, other devices using the internet, an old router or a busy time of day can all lower the result. Test close to the router or with a cable to see the real speed of your plan.</p></details>
+    <details><summary>Does the test use my mobile data?</summary><p>Yes. On mobile data one test can use about 50 to 300 MB, depending on how fast your connection is.</p></details>
+    <h2>More free tools</h2>
+    <ul class="rel"><li><a href="https://tools.freenetsave.com/my-ip/">What is my IP?</a></li><li><a href="https://tools.freenetsave.com/download-time/">Download time calculator</a></li><li><a href="https://tools.freenetsave.com/data-usage/">How much data do I need?</a></li><li><a href="https://tools.freenetsave.com/phone-plan-compare/">Compare phone plans</a></li></ul>
+  </div>
+</div>
+<script src="../assets/embed.js?v=14"></script>
+<script>
+(function(){
+var S="https://speed.cloudflare.com",MAXS=[0,1,5,10,25,50,100,250,500,1000];
+function $(i){return document.getElementById(i);}
+function pos(v){if(v<=0)return 0;for(var i=1;i<MAXS.length;i++)if(v<=MAXS[i])return (i-1+(v-MAXS[i-1])/(MAXS[i]-MAXS[i-1]))/(MAXS.length-1);return 1;}
+(function(){var g=$("ticks"),h="";for(var i=0;i<MAXS.length;i++){var a=Math.PI*(1-i/(MAXS.length-1)),x=150+92*Math.cos(a),y=160-92*Math.sin(a)+4;h+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+MAXS[i]+'</text>';}g.innerHTML=h;})();
+function show(v){var p=pos(v);$("arc").setAttribute("stroke-dasharray",(p*100).toFixed(2)+" 100");$("arc").style.opacity=p>0?1:0;$("needle").setAttribute("transform","rotate("+(-90+180*p).toFixed(2)+" 150 160)");$("big").textContent=v>=100?Math.round(v):v.toFixed(1);}
+function fmt(v){return v>=100?String(Math.round(v)):v.toFixed(1);}
+function now(){return performance.now();}
+function med(a){var b=a.slice().sort(function(x,y){return x-y;}),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;}
+async function ping(){var t=[];for(var i=0;i<12;i++){var s=now();await fetch(S+"/__down?bytes=0&r="+Math.random(),{cache:"no-store"});t.push(now()-s);}t.shift();var j=0;for(var k=1;k<t.length;k++)j+=Math.abs(t[k]-t[k-1]);return {p:med(t),j:j/(t.length-1)};}
+function xfer(up,dur){return new Promise(function(res){var bytes=0,start=now(),done=false,act=[],size=up?2e6:25e6,last=0;
+  function fin(){if(done)return;done=true;act.forEach(function(x){try{x.abort();}catch(e){}});var s=(now()-start)/1000;res(bytes*8/s/1e6);}
+  function one(){if(done)return;var x=new XMLHttpRequest(),seen=0;act.push(x);
+    var tgt=up?x.upload:x;tgt.onprogress=function(e){bytes+=e.loaded-seen;seen=e.loaded;};
+    x.onload=x.onerror=function(){if(up&&seen<size){bytes+=size-seen;}act.splice(act.indexOf(x),1);one();};
+    if(up){x.open("POST",S+"/__up",true);x.send(new Blob([new Uint8Array(size)]));}else{x.open("GET",S+"/__down?bytes="+size+"&r="+Math.random(),true);x.responseType="arraybuffer";x.send();}}
+  for(var i=0;i<4;i++)one();
+  var iv=setInterval(function(){var s=(now()-start)/1000;if(s>0.3){var v=bytes*8/s/1e6;show(v);}if(s>=dur){clearInterval(iv);fin();}},150);});}
+var last=null;
+async function run(){var b=$("go");b.disabled=true;b.textContent="Testing…";["rDl","rUl","rPing","rJit"].forEach(function(i){$(i).textContent="–";});$("verdict").hidden=true;$("acts").hidden=true;show(0);
+ try{
+  fetch(S+"/meta").then(function(r){return r.json();}).then(function(m){var t=[];if(m.asOrganization)t.push("Internet provider: "+m.asOrganization);if(m.colo&&m.colo.city)t.push("Test server: "+m.colo.city);$("meta").textContent=t.join(" · ");}).catch(function(){});
+  $("phase").textContent="Checking ping…";$("unit").textContent="ms";var pg=await ping();$("rPing").textContent=Math.round(pg.p);$("rJit").textContent=Math.round(pg.j);$("big").textContent=Math.round(pg.p);
+  $("phase").textContent="Testing download…";$("unit").textContent="Mbps";var dl=await xfer(false,9);$("rDl").textContent=fmt(dl);show(0);
+  $("phase").textContent="Testing upload…";var ul=await xfer(true,8);$("rUl").textContent=fmt(ul);
+  show(dl);$("phase").textContent="Done. Press Start to test again.";
+  last={dl:dl,ul:ul,p:pg.p,j:pg.j};verdict(last);$("acts").hidden=false;
+ }catch(e){$("phase").textContent="The test could not reach the speed server. Check that you are online and try again.";}
+ b.disabled=false;b.textContent="Start again";}
+function verdict(r){var ok=[],no=[];
+ [[5,"Email, web and music"],[10,"HD video and video calls"],[25,"4K video on one TV"],[100,"A busy home with many devices"]].forEach(function(x){(r.dl>=x[0]?ok:no).push(x[1]);});
+ if(r.dl>=25&&r.p<50)ok.push("Online games");else no.push("Online games (needs 25 Mbps and ping under 50 ms)");
+ if(r.ul>=10)ok.push("Sending big files and live streaming");else no.push("Sending big files quickly (needs 10 Mbps upload)");
+ var lv=r.dl>=100?"Very fast":r.dl>=25?"Fast":r.dl>=10?"OK":"Slow";
+ $("verdict").innerHTML="<b>"+lv+" internet.</b> Good for:<ul>"+ok.map(function(x){return "<li>✅ "+x+"</li>";}).join("")+(no.length?no.map(function(x){return "<li>⚠️ "+x+"</li>";}).join(""):"")+"</ul>";$("verdict").hidden=false;}
+window.FNS_SHARE=function(){return last?{text:"My internet speed: "+fmt(last.dl)+" Mbps down, "+fmt(last.ul)+" Mbps up, ping "+Math.round(last.p)+" ms (free test on freenetsave)"}:null;};
+$("go").onclick=run;show(0);
+$("copy").onclick=function(){if(last)copyText("Download "+fmt(last.dl)+" Mbps · Upload "+fmt(last.ul)+" Mbps · Ping "+Math.round(last.p)+" ms · Jitter "+Math.round(last.j)+" ms · "+new Date().toLocaleString()+" · "+$("meta").textContent);};
+})();
+</script>
+</body>
+</html>
