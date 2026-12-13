@@ -186,7 +186,7 @@ E("saved").addEventListener("click",function(e){var b=e.target.closest("button")
   if(a<0||c===-2){say("This saved stop is not in the current schedule any more. Remove it and save the route again.");return;}
   sel.from=a;E("from").value=r[0];sel.to=c;E("to").value=r[1]||"";setNow();find();});
 setNow();wire("from");wire("to");
-fetch("data.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+fetch((function(){var t=new Date(),k=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate(),F=[[20261220,"data-20261220.json"]],u="data.json";F.forEach(function(x){if(k>=x[0])u=x[1];});return u;})(),{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
   j.places.forEach(function(p){p.k=norm(p[0]);p.st=/Station$/.test(p[0]);});
   SV=j.trips.map(function(f){var n=f.length/3,S={n:n,pat:new Int32Array(n),start:new Int32Array(n),prof:new Int32Array(n)},m=0;for(var i=0;i<n;i++){S.pat[i]=f[3*i];m+=f[3*i+1];S.start[i]=m;S.prof[i]=f[3*i+2];}return S;});
   D=j;E("cover").innerHTML="Schedule in this tool: <b>"+niceDate(j.first)+"</b> to <b>"+niceDate(j.last)+"</b>.";drawS();
