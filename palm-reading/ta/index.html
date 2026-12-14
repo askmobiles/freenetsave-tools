@@ -32,7 +32,7 @@
 .pr-bar{flex:1;height:8px;background:#e6ecf5;border-radius:99px;overflow:hidden}.pr-bar i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
 .pr-q{font-size:21px;margin:4px 0 6px;color:#172033}
 .pr-cols{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.pr-mine{flex:0 0 220px;text-align:center}.pr-mine img{width:220px;max-height:300px;object-fit:contain;border-radius:12px;border:1px solid #dde5f2;background:#f8fafc}
+.pr-mine{flex:0 0 220px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.pr-mine img{width:220px;max-height:300px;object-fit:contain;border-radius:12px;border:1px solid #dde5f2;background:#f8fafc}
 .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .pr-cols>*:not(.pr-mine){flex:1 1 300px;min-width:0}
 @media (max-width:640px){.pr-cols{flex-direction:column;gap:10px}.pr-cols>*{width:100%}.pr-mine{flex:none}.pr-mine img{width:auto;max-width:100%;max-height:190px}.pr-grid{grid-template-columns:1fr 1fr;gap:8px}.pr-opt svg{width:84px}.pr-q{font-size:19px}}
@@ -142,5 +142,6 @@ $("ph").onchange=e=>{const f=e.target.files[0];if(!f)return;if(photo)URL.revokeO
  document.querySelector('label[for="ph"]').textContent=U.photo2;};
 
 </script>
+<script src="/assets/palmai.js?v=1" defer></script>
 </body>
 </html>

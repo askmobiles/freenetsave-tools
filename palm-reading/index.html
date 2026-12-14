@@ -32,7 +32,7 @@
 .pr-bar{flex:1;height:8px;background:#e6ecf5;border-radius:99px;overflow:hidden}.pr-bar i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
 .pr-q{font-size:21px;margin:4px 0 6px;color:#172033}
 .pr-cols{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.pr-mine{flex:0 0 220px;text-align:center}.pr-mine img{width:220px;max-height:300px;object-fit:contain;border-radius:12px;border:1px solid #dde5f2;background:#f8fafc}
+.pr-mine{flex:0 0 220px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.pr-mine img{width:220px;max-height:300px;object-fit:contain;border-radius:12px;border:1px solid #dde5f2;background:#f8fafc}
 .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .pr-cols>*:not(.pr-mine){flex:1 1 300px;min-width:0}
 @media (max-width:640px){.pr-cols{flex-direction:column;gap:10px}.pr-cols>*{width:100%}.pr-mine{flex:none}.pr-mine img{width:auto;max-width:100%;max-height:190px}.pr-grid{grid-template-columns:1fr 1fr;gap:8px}.pr-opt svg{width:84px}.pr-q{font-size:19px}}
@@ -68,9 +68,9 @@
       <div class="pr-hero"><svg viewBox="0 0 240 282" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g><path d="M62 272.0 C52 250.0 44 210.0 42 170 L40 91.0 Q40 78.0 52.0 78.0 Q64 78.0 64 91.0 L65 124 L66 53.0 Q66 40.0 80.0 40.0 Q94 40.0 94 53.0 L95 124 L96 41.0 Q96 28.0 110.0 28.0 Q124 28.0 124 41.0 L125 124 L126 59.0 Q126 46.0 140.0 46.0 Q154 46.0 154 59.0 L156 150 Q160 168.0 172 160.0 L196 132.0 Q206 120.0 216 128.0 Q224 136.0 216 148.0 L190 200.0 C178 228.0 166 250.0 156 272.0 Z" fill="#fde7d4" stroke="#a86b4c" stroke-width="2.5" stroke-linejoin="round"/><path d="M45.0 110.0 q7.0 2.5 14.0 0" stroke="#e2b89c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M45.0 94.0 q7.0 2.5 14.0 0" stroke="#e2b89c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M71.0 93.8 q9.0 2.5 18.0 0" stroke="#e2b89c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M71.0 66.9 q9.0 2.5 18.0 0" stroke="#e2b89c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M101.0 89.4 q9.0 2.5 18.0 0" stroke="#e2b89c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M101.0 58.7 q9.0 2.5 18.0 0" stroke="#e2b89c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M131.0 95.9 q9.0 2.5 18.0 0" stroke="#e2b89c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M131.0 71.0 q9.0 2.5 18.0 0" stroke="#e2b89c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M70 262.0 Q108 266.0 148 262.0" stroke="#e2b89c" stroke-width="1.6" fill="none"/></g></svg></div>
       <p class="lead">Answer 7 quick picture questions about your own hand and get your palm reading. Use the hand you write with.</p>
       <div class="pr-photo">
-        <label class="btn line" for="ph" style="width:auto">📷 Add a photo of my palm (optional)</label>
+        <label class="btn line" for="ph" style="width:auto">📷 Add a photo of my palm: AI finds your lines</label>
         <input type="file" id="ph" accept="image/*" hidden>
-        <p class="pr-small">Your photo stays on your phone. It is never uploaded or saved, and it disappears when you close this page.</p>
+        <p class="pr-small">The AI runs on your own phone: your photo is never uploaded or saved, and it disappears when you close this page. Use a bright, close photo of your open palm. The AI's guesses are for fun, and you can change any answer.</p>
       </div>
       <div class="btnrow"><button class="btn" type="button" id="go">Start my reading</button></div>
     </div>
@@ -142,5 +142,6 @@ $("ph").onchange=e=>{const f=e.target.files[0];if(!f)return;if(photo)URL.revokeO
  document.querySelector('label[for="ph"]').textContent=U.photo2;};
 
 </script>
+<script src="/assets/palmai.js?v=1" defer></script>
 </body>
 </html>
