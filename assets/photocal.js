@@ -284,3 +284,12 @@ g("fo").onchange=function(){var f=this.files[0];this.value="";if(!f)return;g("os
   .catch(function(){g("ost").textContent=T("badFile","Sorry, that file is not a saved photo calendar.");});};
 fillUI();evList();all();
 })();
+
+/* phone language picker: keeps the links for search engines, shows a dropdown on small screens */
+(function(){function go(){var p=document.querySelector(".langs");if(!p||p.getAttribute("data-sel"))return;p.setAttribute("data-sel","1");var as=p.querySelectorAll("a");if(as.length<4)return;
+var st=document.createElement("style");st.textContent=".langsel{display:none;width:100%;font-size:16px;padding:11px 12px;margin-top:8px;border:2px solid #cbd5e1;border-radius:12px;background:#fff;color:#172033}@media (max-width:700px){.langs{display:none!important}.langsel{display:block}}";document.head.appendChild(st);
+var sel=document.createElement("select");sel.className="langsel";sel.setAttribute("aria-label","Choose a calendar language");var here=location.pathname.replace(/index\.html$/,"");
+var o0=document.createElement("option");o0.textContent="🌐 Change language · "+as.length+" calendars";o0.value="";sel.appendChild(o0);
+[].forEach.call(as,function(a){var o=document.createElement("option");o.textContent=a.textContent;o.value=a.href;if(a.pathname.replace(/index\.html$/,"")===here){o.textContent="✓ "+a.textContent;o.disabled=true;}sel.appendChild(o);});
+sel.onchange=function(){if(sel.value)location.href=sel.value;};p.parentNode.insertBefore(sel,p.nextSibling);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wi-Fi Check: test your Wi-Fi in every room (free, no app)</title>
-<meta name="description" content="Free Wi-Fi checker. Test speed, ping and drop-outs in each room of your home, compare rooms on a chart and find weak Wi-Fi spots. Plus a 1-minute stability test. No app, nothing saved.">
+<title>Free WiFi Checker – Find Weak Wi-Fi &amp; Dead Spots in Every Room (No App)</title>
+<meta name="description" content="Free WiFi checker and dead spot finder. Test Wi-Fi speed, ping, jitter and stability in every room, compare rooms with your router spot, and see which rooms are good for video calls and games. No app, nothing saved.">
 <link rel="canonical" href="https://tools.freenetsave.com/wifi-check/">
 <link rel="stylesheet" href="../assets/style.css?v=9">
 <style>
@@ -22,7 +22,8 @@
 .live{margin:12px 0;padding:14px 16px;border-radius:14px;background:#f5f8fe;border:1px solid #dde5f2}
 .live b{font-size:20px}
 .bar{height:10px;border-radius:99px;background:#e6ecf6;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:width .2s}
-table.wr{width:100%;border-collapse:collapse;font-size:15.5px;margin:12px 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table.wr{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0;min-width:760px}.gf{white-space:nowrap;font-size:14px}.gf s{opacity:.35;text-decoration:none}
+@media print{body *{visibility:hidden}#rep,#rep *{visibility:visible}#rep{position:absolute;left:0;top:0;width:100%}#rep .actions,#rep .del{display:none}.tw{overflow:visible}table.wr{min-width:0;font-size:12px}}
 table.wr th,table.wr td{padding:9px 10px;border-bottom:1px solid #e5eaf3;text-align:left}
 table.wr th{color:#4b5a75;font-size:14px}
 .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13.5px;font-weight:750}
@@ -42,12 +43,12 @@ table.wr th{color:#4b5a75;font-size:14px}
 .guide .rel a{display:inline-block;background:#eef4ff;color:#1d4ed8;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:650;font-size:15px}
 .embedded .guide{display:none}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Wi-Fi Check","url":"https://tools.freenetsave.com/wifi-check/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"description":"Test Wi-Fi speed, ping and drop-outs in each room, compare rooms on a chart and find weak Wi-Fi spots. Plus a 1-minute stability test."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a website show my Wi-Fi signal bars?","acceptedAnswer":{"@type":"Answer","text":"No. Phones and computers do not let websites read the Wi-Fi signal strength. This page measures what the signal gives you instead: speed, ping and drop-outs in each room."}},{"@type":"Question","name":"How do I find Wi-Fi dead spots?","acceptedAnswer":{"@type":"Answer","text":"Run the room test in each room with the same phone or laptop. Rooms with much lower speed, high ping or drop-outs are your weak spots."}},{"@type":"Question","name":"How can I make my Wi-Fi stronger?","acceptedAnswer":{"@type":"Answer","text":"Put the router high, in the middle of the home and in the open. Keep it away from microwaves, fish tanks and thick walls. For big homes or basements, add a mesh point or a Wi-Fi extender."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Wi-Fi Checker and Dead Spot Finder","url":"https://tools.freenetsave.com/wifi-check/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"description":"Test Wi-Fi speed, ping, jitter and missed checks in each room, compare rooms on a chart and find weak Wi-Fi spots. Plus a 1-minute stability test."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a website show my Wi-Fi signal bars?","acceptedAnswer":{"@type":"Answer","text":"No. Phones and computers do not let websites read the Wi-Fi signal strength. This page measures what the signal gives you instead: speed, ping, jitter and missed checks in each room."}},{"@type":"Question","name":"How do I find Wi-Fi dead spots?","acceptedAnswer":{"@type":"Answer","text":"Run the room test in each room with the same phone or laptop. Rooms with much lower speed, high ping or missed checks are your weak spots."}},{"@type":"Question","name":"How can I make my Wi-Fi stronger?","acceptedAnswer":{"@type":"Answer","text":"Put the router high, in the middle of the home and in the open. Keep it away from microwaves, fish tanks and thick walls. For big homes or basements, add a mesh point or a Wi-Fi extender."}}]}]}</script>
 </head>
 <body>
 <div class="wrap">
   <div class="hide-embed">
-    <h1>Wi-Fi Check</h1>
+    <h1>Free Wi-Fi Checker &amp; Dead Spot Finder</h1>
     <p class="sub">Test your Wi-Fi in every room and find the weak spots.</p>
   </div>
   <div class="card">
@@ -56,12 +57,12 @@ table.wr th{color:#4b5a75;font-size:14px}
     <div class="rin"><div class="field"><label for="rn">Room name</label><input id="rn" maxlength="30" value="Near the router"></div></div>
     <div class="bigb"><button class="btn" type="button" id="go">📶 Test this room (15 s)</button><button class="btn line" type="button" id="stab">⏱️ 1-minute stability test</button></div>
     <div class="live" id="live" hidden><b id="lt">Testing…</b><div id="ls" style="font-size:15px;color:#4b5a75;margin-top:4px"></div><div class="bar"><i id="lb"></i></div></div>
-    <div id="res" hidden>
+    <div id="res" hidden><div id="rep"><p id="rdate" style="display:none"></p>
       <h2 style="font-size:20px;margin:18px 0 4px">Your rooms</h2>
       <div class="chart" id="chart"></div>
-      <table class="wr"><thead><tr><th>Room</th><th>Download</th><th>Upload</th><th>Ping</th><th>Drop-outs</th><th>Wi-Fi here</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+      <div class="tw"><table class="wr"><thead><tr><th>Room</th><th>Download</th><th>Upload</th><th>vs router</th><th>Ping</th><th>Jitter</th><th>Ping while busy</th><th>Missed checks</th><th>Good for</th><th>Wi-Fi here</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
       <div class="tips" id="tips"></div>
-      <div class="actions"><button class="btn ghost" type="button" id="copy">📋 Copy results</button><button class="btn ghost" type="button" id="clear">🗑️ Clear all rooms</button></div>
+      <div class="actions"><button class="btn ghost" type="button" id="copy">📋 Copy results</button><button class="btn ghost" type="button" id="prt">🖨️ Print Wi-Fi report</button><button class="btn ghost" type="button" id="clear">🗑️ Clear all rooms</button></div></div>
     </div>
     <p class="lead" style="font-size:13px;margin-top:14px">The test sends blank test data to and from Cloudflare's public speed test server near you. On mobile data one room test uses about 30 to 150 MB, so use Wi-Fi.</p>
   </div>
@@ -70,12 +71,12 @@ table.wr th{color:#4b5a75;font-size:14px}
     <h2>How to use it</h2>
     <ol><li>Connect your phone or laptop to your home Wi-Fi (not mobile data).</li><li>Start next to the router: pick <b>Near the router</b> and press <b>Test this room</b>.</li><li>Walk to each room (kitchen, bedrooms, basement, backyard) and test again with that room's name.</li><li>Look at the chart. Rooms marked <b>Weak</b> need help: see the tips under the table.</li><li>If calls or games keep freezing in one spot, stand there and run the <b>1-minute stability test</b>.</li></ol>
     <h2>What the results mean</h2>
-    <ul><li><b>Download</b>: how fast pages and videos load. Compare each room with the room next to the router.</li><li><b>Ping</b>: how quickly your device gets an answer. Under 50 ms is good; over 100 ms feels laggy.</li><li><b>Drop-outs</b>: requests that took far too long or failed. Even a few drop-outs make video calls freeze.</li></ul>
+    <ul><li><b>Download</b>: how fast pages and videos load. Compare each room with the room next to the router.</li><li><b>Ping</b>: how quickly your device gets an answer. Under 50 ms is good; over 100 ms feels laggy.</li><li><b>vs router</b>: each room's download as a percent of the room next to the router (or your fastest room). Under 60% means the Wi-Fi is getting weaker there.</li><li><b>Jitter</b>: how much the ping jumps around. Under 30 ms is fine for calls; games like under 15 ms.</li><li><b>Ping while busy</b>: the ping while a big download is running. If it jumps a lot, calls and games lag when someone else is streaming.</li><li><b>Missed checks</b>: quick checks that failed or took longer than 0.8 seconds. They are a sign of an unsteady connection, not an exact packet-loss measurement.</li><li><b>Good for</b>: 📞 video calls, 🎮 online games, 📺 4K video. Faded icons mean that room is not good enough for it.</li></ul><h2>Before and after</h2><p>Moved the router or added a mesh point? Test the same room again with a new name, like <b>Bedroom (after)</b>, and compare the two rows.</p>
     <h2>Common questions</h2>
-    <details><summary>Can a website show my Wi-Fi signal bars?</summary><p>No. Phones and computers do not let websites read the Wi-Fi signal strength. This page measures what the signal gives you instead: speed, ping and drop-outs in each room.</p></details>
-    <details><summary>How do I find Wi-Fi dead spots?</summary><p>Run the room test in each room with the same phone or laptop. Rooms with much lower speed, high ping or drop-outs are your weak spots.</p></details>
+    <details><summary>Can a website show my Wi-Fi signal bars?</summary><p>No. Phones and computers do not let websites read the Wi-Fi signal strength. This page measures what the signal gives you instead: speed, ping, jitter and missed checks in each room.</p></details>
+    <details><summary>How do I find Wi-Fi dead spots?</summary><p>Run the room test in each room with the same phone or laptop. Rooms with much lower speed, high ping or missed checks are your weak spots.</p></details>
     <details><summary>How can I make my Wi-Fi stronger?</summary><p>Put the router high, in the middle of the home and in the open. Keep it away from microwaves, fish tanks and thick walls. For big homes or basements, add a mesh point or a Wi-Fi extender.</p></details>
-    <details><summary>Is the problem my Wi-Fi or my internet plan?</summary><p>If the speed next to the router is already low, the problem is the internet plan or the modem. If it is good next to the router but low in other rooms, the problem is the Wi-Fi.</p></details>
+    <details><summary>Is the problem my Wi-Fi or my internet plan?</summary><p>If the speed is good next to the router but low in other rooms, the problem is the Wi-Fi coverage. If it is already low next to the router, it can be the internet plan, the modem or router, a busy evening on your provider's network, interference from nearby networks, or the phone or laptop itself. Try another device, restart the modem and router, and test again at a different time before changing your plan.</p></details>
     <h2>More free tools</h2>
     <ul class="rel"><li><a href="https://tools.freenetsave.com/internet-speed-test/">Internet speed test</a></li><li><a href="https://tools.freenetsave.com/my-ip/">What is my IP?</a></li><li><a href="https://tools.freenetsave.com/download-time/">Download time calculator</a></li><li><a href="https://tools.freenetsave.com/data-usage/">How much data do I need?</a></li></ul>
   </div>
@@ -102,35 +103,40 @@ function xfer(up,dur,p0,p1,label){return new Promise(function(res){var bytes=0,s
 async function roomTest(){if(busy)return;busy=true;var name=($("rn").value||"Room").trim().slice(0,30);$("go").disabled=$("stab").disabled=true;
  try{var t=[],lost=0;for(var i=0;i<20;i++){prog("Checking ping…",(i+1)+" of 20",0.25*i/20);var v=await pingOnce();if(v<0||v>800)lost++;if(v>=0)t.push(v);}
   if(t.length<5)throw 0;t.shift();var d=[];for(var k=1;k<t.length;k++)d.push(Math.abs(t[k]-t[k-1]));
-  var dl=await xfer(false,6,0.25,0.65,"Testing download…"),ul=await xfer(true,5,0.65,1,"Testing upload…");
-  R.push({n:name,dl:dl,ul:ul,p:med(t),j:med(d),lost:lost,of:20});prog("Done: "+name,"Download "+fmt(dl)+" Mbps · Upload "+fmt(ul)+" Mbps · Ping "+Math.round(med(t))+" ms",1);draw();
+  var lp=[],busyP=true;(async function(){await new Promise(function(r){setTimeout(r,800);});while(busyP){var q=await pingOnce();if(q>=0)lp.push(q);await new Promise(function(r){setTimeout(r,300);});}})();
+  var dl=await xfer(false,6,0.25,0.65,"Testing download…");busyP=false;var ul=await xfer(true,5,0.65,1,"Testing upload…");
+  R.push({n:name,dl:dl,ul:ul,p:med(t),j:med(d),lp:lp.length?med(lp):med(t),lost:lost,of:20});prog("Done: "+name,"Download "+fmt(dl)+" Mbps · Upload "+fmt(ul)+" Mbps · Ping "+Math.round(med(t))+" ms",1);draw();
  }catch(e){prog("The test could not reach the speed server.","Check that you are connected to Wi-Fi and try again.",0);}
  busy=false;$("go").disabled=$("stab").disabled=false;}
 async function stabTest(){if(busy)return;busy=true;var name=($("rn").value||"Room").trim().slice(0,30);$("go").disabled=$("stab").disabled=true;
  var t=[],lost=0,spikes=0,start=now();
- while(now()-start<60000){var v=await pingOnce();if(v<0)lost++;else{t.push(v);if(v>250)spikes++;}var s=(now()-start)/1000;prog("Stability test: "+Math.round(60-s)+" s left","Answers: "+t.length+" · Drop-outs: "+lost+" · Lag spikes: "+spikes+(t.length?" · Ping now "+Math.round(t[t.length-1])+" ms":""),Math.min(1,s/60));await new Promise(function(r){setTimeout(r,250);});}
+ while(now()-start<60000){var v=await pingOnce();if(v<0)lost++;else{t.push(v);if(v>250)spikes++;}var s=(now()-start)/1000;prog("Stability test: "+Math.round(60-s)+" s left","Answers: "+t.length+" · Missed checks: "+lost+" · Lag spikes: "+spikes+(t.length?" · Ping now "+Math.round(t[t.length-1])+" ms":""),Math.min(1,s/60));await new Promise(function(r){setTimeout(r,250);});}
  var p=med(t),verdict=lost===0&&spikes<=2?"Steady: good for video calls and games.":lost<=2&&spikes<=8?"Mostly steady, with a few hiccups. Calls may freeze now and then.":"Unsteady: expect freezing in calls and games here. Move closer to the router or add a mesh point.";
- prog("Stability in "+name+": "+verdict,"Median ping "+Math.round(p)+" ms · Lag spikes (over 250 ms): "+spikes+" · Drop-outs: "+lost+" of "+(t.length+lost),1);
+ prog("Stability in "+name+": "+verdict,"Median ping "+Math.round(p)+" ms · Lag spikes (over 250 ms): "+spikes+" · Missed checks: "+lost+" of "+(t.length+lost),1);
  busy=false;$("go").disabled=$("stab").disabled=false;}
 function rate(r,best){var f=best>0?r.dl/best:1,bad=r.lost>=3||r.p>150||f<0.3||r.dl<5,mid=r.lost>=1||r.p>70||f<0.6||r.dl<15;return bad?["Weak","t-bad"]:mid?["OK","t-mid"]:["Strong","t-ok"];}
-function draw(){$("res").hidden=!R.length;if(!R.length)return;var best=Math.max.apply(null,R.map(function(r){return r.dl;}));
- $("tb").innerHTML=R.map(function(r,i){var q=rate(r,best);return "<tr><td><b>"+esc(r.n)+"</b></td><td>"+fmt(r.dl)+" Mbps</td><td>"+fmt(r.ul)+" Mbps</td><td>"+Math.round(r.p)+" ms</td><td>"+r.lost+" of "+r.of+"</td><td><span class='tag "+q[1]+"'>"+q[0]+"</span></td><td><button class='del' type='button' data-i='"+i+"' aria-label='Remove'>✕</button></td></tr>";}).join("");
+function base(best){var n=R.filter(function(r){return /router/i.test(r.n);})[0];return n&&n.dl>0?n.dl:best;}
+function good(r){var c=r.dl>=5&&r.ul>=3&&r.j<30&&r.lp<200&&r.lost===0,g=r.dl>=10&&r.p<50&&r.j<15&&r.lp<120&&r.lost===0,v=r.dl>=25&&r.lost<=1;return (c?'📞':'<s>📞</s>')+' '+(g?'🎮':'<s>🎮</s>')+' '+(v?'📺':'<s>📺</s>');}
+function draw(){$("res").hidden=!R.length;if(!R.length)return;var best=Math.max.apply(null,R.map(function(r){return r.dl;}));var B=base(best);$("rdate").textContent="Wi-Fi report, "+new Date().toLocaleString();
+ $("tb").innerHTML=R.map(function(r,i){var q=rate(r,best);return "<tr><td><b>"+esc(r.n)+"</b></td><td>"+fmt(r.dl)+" Mbps</td><td>"+fmt(r.ul)+" Mbps</td><td>"+Math.round(100*r.dl/B)+"%</td><td>"+Math.round(r.p)+" ms</td><td>"+Math.round(r.j)+" ms</td><td>"+Math.round(r.lp)+" ms</td><td>"+r.lost+" of "+r.of+"</td><td class='gf'>"+good(r)+"</td><td><span class='tag "+q[1]+"'>"+q[0]+"</span></td><td><button class='del' type='button' data-i='"+i+"' aria-label='Remove'>✕</button></td></tr>";}).join("");
  var W=640,rowH=34,H=R.length*rowH+20,mx=best*1.1||1,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Download speed by room">';
  R.forEach(function(r,i){var y=10+i*rowH,w=Math.max(4,(W-260)*r.dl/mx),q=rate(r,best),c=q[1]==="t-ok"?"#16a34a":q[1]==="t-mid"?"#d97706":"#dc2626";
    s+='<text x="0" y="'+(y+20)+'" font-size="15" fill="#25324a" font-family="system-ui,sans-serif">'+esc(r.n.length>18?r.n.slice(0,17)+"…":r.n)+'</text><rect x="160" y="'+(y+5)+'" width="'+w.toFixed(1)+'" height="22" rx="6" fill="'+c+'"/><text x="'+(166+w).toFixed(1)+'" y="'+(y+21)+'" font-size="14" fill="#25324a" font-family="system-ui,sans-serif">'+fmt(r.dl)+' Mbps</text>';});
  $("chart").innerHTML=s+"</svg>";
  var weak=R.filter(function(r){return rate(r,best)[0]==="Weak";}),tips=[];
  var near=R.filter(function(r){return /router/i.test(r.n);})[0];
- if(near&&near.dl<25)tips.push("Even next to the router the speed is low ("+fmt(near.dl)+" Mbps). The problem is likely your internet plan or modem, not the Wi-Fi. Restart the modem, or call your provider.");
+ if(near&&near.dl<25)tips.push("Even next to the router the speed is low ("+fmt(near.dl)+" Mbps). This is not a Wi-Fi coverage problem. It can be your plan, the modem or router, a busy time on your provider's network, or this device. Restart the modem and router, try another device, and test again later; if it stays low, call your provider.");
  if(weak.length)tips.push("Weak rooms: <b>"+weak.map(function(r){return esc(r.n);}).join(", ")+"</b>. Try moving the router higher and closer to the middle of your home, away from walls, metal and the microwave.");
  if(weak.length>=2)tips.push("With several weak rooms, a mesh Wi-Fi system or a Wi-Fi extender placed halfway between the router and the weak room usually fixes it.");
- if(R.some(function(r){return r.lost>0;}))tips.push("Some rooms had drop-outs. Run the 1-minute stability test there to see how often it happens.");
+ if(R.some(function(r){return r.lost>0;}))tips.push("Some rooms had missed checks. Run the 1-minute stability test there to see how often it happens.");
+ if(R.some(function(r){return r.lp-r.p>100;}))tips.push("Ping jumps a lot while the connection is busy. Calls and games may lag when someone else is streaming or downloading. Some routers have a setting called QoS or Smart Queue that helps.");
  tips.push("If your router has a 5 GHz network, use it in rooms close to the router (faster), and 2.4 GHz for far rooms (reaches further).");
  $("tips").innerHTML="<b>What to do</b><ul>"+tips.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul>";}
 $("tb").addEventListener("click",function(e){var b=e.target.closest(".del");if(!b)return;R.splice(+b.getAttribute("data-i"),1);draw();});
 $("go").onclick=roomTest;$("stab").onclick=stabTest;
 $("clear").onclick=function(){R=[];draw();$("live").hidden=true;};
-$("copy").onclick=function(){copyText("Wi-Fi check, "+new Date().toLocaleString()+"\n"+R.map(function(r){return r.n+": "+fmt(r.dl)+" Mbps down, "+fmt(r.ul)+" Mbps up, ping "+Math.round(r.p)+" ms, drop-outs "+r.lost+"/"+r.of;}).join("\n"));};
+$("copy").onclick=function(){copyText("Wi-Fi check, "+new Date().toLocaleString()+"\n"+R.map(function(r){return r.n+": "+fmt(r.dl)+" Mbps down, "+fmt(r.ul)+" Mbps up, ping "+Math.round(r.p)+" ms, jitter "+Math.round(r.j)+" ms, ping while busy "+Math.round(r.lp)+" ms, missed checks "+r.lost+"/"+r.of;}).join("\n"));};
+$("prt").onclick=function(){$("rdate").style.display="block";window.print();setTimeout(function(){$("rdate").style.display="none";},500);};
 window.FNS_SHARE=function(){return {text:"Check your Wi-Fi in every room (free, no app)"};};
 })();
 </script>

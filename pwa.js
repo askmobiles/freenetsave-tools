@@ -23,7 +23,7 @@
     +".fns-app-x{width:34px;height:34px;border-radius:50%;background:#fff;color:#172033;box-shadow:0 2px 10px rgba(23,32,51,.22);font-size:18px;line-height:1}"
     +".fns-app-tip{position:fixed;left:14px;right:14px;bottom:66px;max-width:360px;z-index:99991;background:#fff;color:#172033;border-radius:16px;padding:16px 18px;box-shadow:0 10px 34px rgba(23,32,51,.3);font:400 15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}"
     +".fns-app-tip b{display:block;font-size:17px;margin-bottom:6px}.fns-app-tip ol{margin:0;padding-left:20px}"
-    +"@media print{.fns-app,.fns-app-tip{display:none!important}}";d.head.appendChild(s);}
+    +".fns-app{transition:opacity .2s,transform .2s}.fns-app.off{opacity:0;transform:translateY(90px);pointer-events:none}"+"@media print{.fns-app,.fns-app-tip{display:none!important}}";d.head.appendChild(s);}
   function hide(){if(box){box.remove();box=null;d.body.style.paddingBottom="";}var t=d.getElementById("fnsAppTip");if(t)t.remove();}
   function show(){if(box||!d.body)return;css();box=d.createElement("div");box.className="fns-app";box.setAttribute("translate","no");
     var go=d.createElement("button");go.type="button";go.className="fns-app-go";
@@ -35,6 +35,9 @@
       t.innerHTML="<b>Add this to your iPhone or iPad</b><ol><li>Tap the Share button (the square with an arrow).</li><li>Tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol>";d.body.appendChild(t);};
     x.onclick=function(){try{sessionStorage.setItem("fnsAppX","1");}catch(e){}hide();};
     box.appendChild(go);box.appendChild(x);d.body.appendChild(box);d.body.style.paddingBottom="76px";}
+  /* get out of the way: hide while the visitor scrolls down or types, come back near the top */
+  function fit(){if(!box)return;var f=d.activeElement,typing=f&&/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName);box.classList.toggle("off",typing||(window.scrollY||0)>200);}
+  window.addEventListener("scroll",fit,{passive:true});d.addEventListener("focusin",fit);d.addEventListener("focusout",function(){setTimeout(fit,50);});
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ask=e;show();});
   window.addEventListener("appinstalled",function(){ask=null;hide();});
   if(ios){if(d.readyState==="loading"){d.addEventListener("DOMContentLoaded",show);}else{show();}}
