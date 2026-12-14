@@ -45,32 +45,48 @@ function seam(c,N,dir,a0,a1,b0,b1,step){var A0=Math.round(a0*(N-1)),A1=Math.roun
 function stats(c){var a=Array.prototype.slice.call(c).sort(function(x,y){return x-y;});return {med:a[a.length>>1],p90:a[Math.floor(a.length*0.9)]};}
 function solid(path,thr){var on=path.map(function(p){return p.s>thr;}),n=0,gaps=0,run=0;on.forEach(function(x,i){if(x)n++;if(!x){run++;}else{if(run>=3&&i>0)gaps++;run=0;}});return {frac:n/path.length,gaps:gaps,mean:path.reduce(function(s,p){return s+p.s;},0)/path.length};}
 function vAt(path,u){var b=path[0];path.forEach(function(p){if(Math.abs(p.u-u)<Math.abs(b.u-u))b=p;});return b.v;}
+/* smooth one curve through a found line: weighted quadratic fit, then drop far points and fit again */
+function fit(path,key){var oth=key==="u"?"v":"u",pts=path.slice(),co=[0,0,0];
+ for(var it=0;it<3;it++){var S=[0,0,0,0,0],T=[0,0,0];pts.forEach(function(p){var x=p[key],y=p[oth],w=Math.max(0.05,p.s)*Math.max(0.05,p.s);S[0]+=w;S[1]+=w*x;S[2]+=w*x*x;S[3]+=w*x*x*x;S[4]+=w*x*x*x*x;T[0]+=w*y;T[1]+=w*x*y;T[2]+=w*x*x*y;});
+  var A=[[S[0],S[1],S[2]],[S[1],S[2],S[3]],[S[2],S[3],S[4]]],d=det3(A);if(Math.abs(d)<1e-12)break;
+  co=[0,1,2].map(function(k){var B=A.map(function(r,i){var q=r.slice();q[k]=T[i];return q;});return det3(B)/d;});
+  var lim=it===0?0.08:0.05,keep=path.filter(function(p){return Math.abs(p[oth]-(co[0]+co[1]*p[key]+co[2]*p[key]*p[key]))<lim;});if(keep.length<path.length*0.3)break;pts=keep;}
+ return function(x){return co[0]+co[1]*x+co[2]*x*x;};}
+function det3(m){return m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);}
+/* where the line is clearly there: first and last spot where most of a short window is dark enough */
+function span(path,thr){var n=path.length,w=Math.max(4,Math.round(n/12)),ok=[];for(var i=0;i<n;i++){var c=0,t=0;for(var j=Math.max(0,i-w);j<=Math.min(n-1,i+w);j++){t++;if(path[j].s>thr)c++;}ok.push(c/t>0.5);}
+ var a=ok.indexOf(true),b=ok.lastIndexOf(true);return a<0?null:[path[a],path[b]];}
+function smoothLine(path,key,thr){var f=fit(path,key),sp=span(path,thr);if(!sp)return {f:f,pts:[]};var oth=key==="u"?"v":"u",x0=sp[0][key],x1=sp[1][key],out=[];
+ for(var i=0;i<=40;i++){var x=x0+(x1-x0)*i/40,q={};q[key]=x;q[oth]=Math.max(0,Math.min(1,f(x)));q.s=1;out.push(q);}return {f:f,pts:out};}
 function analyse(img,L){var W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,pts=L.map(function(l){return P(l,W,H);}),M=mapper(pts),N=160;
  var g=grayGrid(img,M,N),c=creases(g,N),st=stats(c),thr=st.med+(st.p90-st.med)*0.55;
  var heart=seam(c,N,"h",0.04,0.97,0.06,0.42,2),hv=vAt(heart,0.5);
  var head=seam(c,N,"h",0.02,0.82,Math.min(0.62,hv+0.10),0.72,2);
  var LM=lifeMap(pts),lg=grayGrid(img,LM,N),lc=creases(lg,N),life=seam(lc,N,"h",0.0,1.0,0.25,0.95,2);life.forEach(function(q){var m=LM(q.u,q.v);q.px=m;});
  var fate=seam(c,N,"v",0.30,0.97,0.42,0.68,1);
+ var gH=smoothLine(heart,"u",thr*0.8),gD=smoothLine(head,"u",thr*0.8),gL=smoothLine(life,"u",thr*0.8),gF=smoothLine(fate,"v",thr*0.9);
+ gL.pts.forEach(function(q){q.px=LM(q.u,q.v);});
  var sH=solid(heart,thr),sD=solid(head,thr),sL=solid(life,thr),sF=solid(fate,thr*1.1);
  var A={};
  /* hand shape from the landmarks */
  var palmL=len(sub(pts[0],pts[9])),palmW=len(sub(pts[5],pts[17]))*1.25,fing=len(sub(pts[9],pts[10]))+len(sub(pts[10],pts[11]))+len(sub(pts[11],pts[12]));
  var longPalm=palmL/palmW>1.12,longFing=fing/palmL>0.86;A.shape=longPalm?(longFing?"water":"fire"):(longFing?"air":"earth");
  /* heart: index end higher than the little-finger start = curves up */
- var rise=vAt(heart,0.92)-vAt(heart,0.12);
+ var rise=gH.f(0.92)-gH.f(0.12);
  A.heart=sH.gaps>=3?"chain":sH.frac<0.5?"short":rise>0.06?"curve":"straight";
- var drop=vAt(head,0.75)-vAt(head,0.08);
+ var drop=gD.f(0.75)-gD.f(0.08);
  A.head=sD.frac<0.5?"short":drop>0.10?"slope":"straight";
  var far=life.slice(Math.floor(life.length*0.3),Math.floor(life.length*0.7)).reduce(function(s,p){return s+p.v;},0)/(Math.floor(life.length*0.7)-Math.floor(life.length*0.3));
  A.life=sL.frac<0.45?"short":far>0.62?"wide":"narrow";
  var lowStrong=solid(fate.filter(function(p){return p.v>0.75;}),thr*1.1).frac;
  A.fate=sF.frac<0.35?"none":lowStrong>0.5?"wrist":"mid";
  var th=len(sub(pts[1],pts[2]))+len(sub(pts[2],pts[3]))+len(sub(pts[3],pts[4]));A.thumb=th/palmL>0.95?"long":"short";
- return {ans:A,lines:{heart:heart,head:head,life:life,fate:fate},solid:{heart:sH,head:sD,life:sL,fate:sF},map:M,pts:pts,thr:thr};}
+ return {ans:A,draw:{heart:gH.pts,head:gD.pts,life:gL.pts,fate:gF.pts},lines:{heart:heart,head:head,life:life,fate:fate},solid:{heart:sH,head:sD,life:sL,fate:sF},map:M,pts:pts,thr:thr};}
 function overlay(img,R){var W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,cv=document.createElement("canvas"),k=Math.min(1,900/Math.max(W,H));cv.width=Math.round(W*k);cv.height=Math.round(H*k);var x=cv.getContext("2d");x.drawImage(img,0,0,cv.width,cv.height);
  var col={heart:"#ef4444",head:"#2563eb",life:"#16a34a",fate:"#a855f7"};x.lineCap="round";x.lineJoin="round";
- Object.keys(R.lines).forEach(function(n){var p=R.lines[n],s=R.solid[n];if(n==="fate"&&R.ans.fate==="none")return;x.strokeStyle=col[n];x.lineWidth=Math.max(3,cv.width/120);x.globalAlpha=0.85;x.beginPath();
-  var drawing=false;p.forEach(function(q,i){var m=q.px||R.map(q.u,q.v),X=m.x*k,Y=m.y*k,on=q.s>R.thr*0.6;if(on&&!drawing){x.moveTo(X,Y);drawing=true;}else if(on){x.lineTo(X,Y);}else drawing=false;});x.stroke();});
+ Object.keys(R.draw).forEach(function(n){var p=R.draw[n];if(p.length<2)return;if(n==="fate"&&R.ans.fate==="none")return;
+  x.globalAlpha=0.9;x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=Math.max(5,cv.width/80);x.beginPath();p.forEach(function(q,i){var m=q.px||R.map(q.u,q.v);i?x.lineTo(m.x*k,m.y*k):x.moveTo(m.x*k,m.y*k);});x.stroke();
+  x.strokeStyle=col[n];x.lineWidth=Math.max(3,cv.width/130);x.stroke();});
  x.globalAlpha=1;return cv;}
 window.PALMAI_DBG=function(img,R){var cv=overlay(img,R),x=cv.getContext("2d"),W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,k=cv.width/W;x.strokeStyle="#fff";x.lineWidth=1;x.beginPath();[[0,0],[1,0],[1,1],[0,1],[0,0]].forEach(function(q,i){var m=R.map(q[0],q[1]);i?x.lineTo(m.x*k,m.y*k):x.moveTo(m.x*k,m.y*k);});x.stroke();x.setLineDash([3,3]);Object.keys(R.lines).forEach(function(n){x.beginPath();R.lines[n].forEach(function(q,i){var m=q.px||R.map(q.u,q.v);i?x.lineTo(m.x*k,m.y*k):x.moveTo(m.x*k,m.y*k);});x.stroke();});R.pts.forEach(function(p,i){x.fillStyle="#ff0";x.fillRect(p.x*k-2,p.y*k-2,4,4);});return cv;};
 window.PALMAI={run:function(img){return detect(img).then(function(r){var L=r&&r.multiHandLandmarks&&r.multiHandLandmarks[0];if(!L)return {ok:false};var R=analyse(img,L);R.ok=true;R.canvas=overlay(img,R);return R;});},preload:function(){return getHands();}};
