@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dot to Dot Maker: Free Printable Connect the Dots for Kids</title>
-<meta name="description" content="Make free connect-the-dots pictures: star, heart, fish, rocket, cat, butterfly and more. Pick 10 to 70 dots, count by 1s, 2s, 5s or 10s, or use letters. Play on screen or print with the answer.">
+<meta name="description" content="Make free connect-the-dots pictures: 57 pictures in 7 groups (animals, things that go, nature, food, toys, holidays, shapes) plus endless mystery shapes. Pick 10 to 70 dots, count by 1s, 2s, 5s or 10s, or use letters. Play on screen or print with the answer.">
 <link rel="canonical" href="https://tools.freenetsave.com/dot-to-dot/">
 <link rel="stylesheet" href="../assets/style.css?v=9">
 <style>
@@ -70,7 +70,7 @@
   <div class="card">
     <div class="dd">
       <div class="opts">
-        <div class="field"><label class="t">Picture</label><div class="pics" id="pics"></div></div>
+        <div class="field"><label class="t">Pictures</label><div class="seg" id="cat" style="margin-bottom:8px"></div><div class="pics" id="pics"></div><p id="endTxt" hidden style="margin:6px 0 0;font-size:14.5px;color:#25324a">A new mystery shape every time: stars, flowers, gears and blobs. It never runs out! <button class="btn" type="button" id="endNew" style="width:auto;margin-top:8px">🎲 New mystery shape</button></p></div>
         <div class="field"><label class="t">Dots</label><div class="seg" id="level"><button type="button" data-v="10" class="on">Easy · 10</button><button type="button" data-v="20">Medium · 20</button><button type="button" data-v="40">Hard · 40</button><button type="button" data-v="70">Expert · 70</button></div></div>
         <div class="field"><label class="t">Count by</label><div class="seg" id="count"><button type="button" data-v="1" class="on">1s</button><button type="button" data-v="2">2s</button><button type="button" data-v="5">5s</button><button type="button" data-v="10">10s</button><button type="button" data-v="abc">A B C</button></div></div>
         <div class="field"><label class="t">Paper size</label><div class="seg" id="paper"><button type="button" class="on" data-v="letter">Letter</button><button type="button" data-v="a4">A4</button></div></div>
@@ -90,7 +90,7 @@
   <p class="note">🔒 Made in your browser. Free to print for home, school and classes.</p>
   <div class="guide">
     <h2>How to use it</h2>
-    <ol><li>Pick a picture, or tap <b>Surprise me</b>.</li><li>Pick how many dots: Easy has 10, Expert has 70.</li><li>Pick how to count: 1s, 2s, 5s, 10s, or the letters A to Z.</li><li>Tap the dots in order on the screen, or print the page and use a pencil.</li><li>Colour in your picture when you are done!</li></ol>
+    <ol><li>Pick a group, like Animals or Holidays, then a picture. Or tap <b>Surprise me</b>.</li><li>Want more? Pick <b>🎲 Endless</b> for a new mystery shape every time. It never runs out.</li><li>Pick how many dots: Easy has 10, Expert has 70.</li><li>Pick how to count: 1s, 2s, 5s, 10s, or the letters A to Z.</li><li>Tap the dots in order on the screen, or print the page and use a pencil.</li><li>Colour in your picture when you are done!</li></ol>
     <h2>Which level is right?</h2>
     <ul><li><b>Easy (10 dots):</b> ages 3 to 5, learning numbers 1 to 10.</li><li><b>Medium (20 dots):</b> ages 5 to 6.</li><li><b>Hard (40 dots):</b> ages 6 to 8.</li><li><b>Expert (70 dots):</b> ages 8 and up.</li><li><b>Count by 2s, 5s or 10s:</b> great skip counting practice for Grades 1 to 3.</li></ul>
     <h2>Common questions</h2>
@@ -104,26 +104,80 @@
 <script src="../assets/embed.js?v=14"></script>
 <script>
 (function(){
+var G=function(t){return t;};
+function polar(fn,n,closed){var d="";for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n,r=fn(a,i);d+=(i?" L":"M")+(50+r*Math.cos(a)).toFixed(1)+" "+(52+r*Math.sin(a)).toFixed(1);}return d+" Z";}
+function starP(k,inner){return polar(function(a,i){return i%2?44*inner:44;},2*k);}
+function smooth(fn){var d="";for(var i=0;i<=180;i++){var a=-Math.PI/2+i*2*Math.PI/180,r=fn(a);d+=(i?" L":"M")+(50+r*Math.cos(a)).toFixed(1)+" "+(52+r*Math.sin(a)).toFixed(1);}return d+" Z";}
+var CATS=[["animals","🐾 Animals"],["go","🚗 Things that go"],["nature","🌳 Nature"],["food","🍎 Food"],["home","🧸 Home and toys"],["holiday","🎄 Holidays"],["shapes","⭐ Shapes"],["endless","🎲 Endless"]];
 var P=[
-["star","⭐","Star","M50 6 L61 38 L95 38 L68 58 L78 92 L50 72 L22 92 L32 58 L5 38 L39 38 Z"],
-["heart","❤️","Heart","M50 88 C20 66 5 48 12 30 C19 13 42 12 50 30 C58 12 81 13 88 30 C95 48 80 66 50 88 Z"],
-["fish","🐟","Fish","M8 50 C22 26 58 22 74 44 L93 28 L88 50 L93 72 L74 56 C58 78 22 74 8 50 Z"],
-["house","🏠","House","M14 92 L14 46 L50 14 L86 46 L86 92 L60 92 L60 66 L40 66 L40 92 Z"],
-["rocket","🚀","Rocket","M50 4 C66 20 69 42 66 64 L82 80 L82 94 L62 84 L38 84 L18 94 L18 80 L34 64 C31 42 34 20 50 4 Z"],
-["cat","🐱","Cat","M22 90 C10 72 12 46 20 36 L17 8 L38 24 C46 21 54 21 62 24 L83 8 L80 36 C88 46 90 72 78 90 Z"],
-["butterfly","🦋","Butterfly","M50 32 C40 6 6 6 8 30 C10 47 34 49 47 50 C34 52 12 62 18 80 C24 95 45 82 50 62 C55 82 76 95 82 80 C88 62 66 52 53 50 C66 49 90 47 92 30 C94 6 60 6 50 32 Z"],
-["boat","⛵","Sailboat","M26 90 L12 70 L47 70 L47 6 L82 62 L53 62 L53 70 L88 70 L74 90 Z"],
-["tree","🎄","Tree","M50 4 L70 34 L60 34 L79 60 L66 60 L86 86 L56 86 L56 97 L44 97 L44 86 L14 86 L34 60 L21 60 L40 34 L30 34 Z"],
-["crown","👑","Crown","M10 84 L10 28 L30 54 L50 16 L70 54 L90 28 L90 84 Z"],
-["moon","🌙","Moon","M60 6 C30 10 11 34 14 58 C17 83 45 97 71 89 C83 85 91 77 95 66 C70 78 42 68 38 45 C35 28 45 13 60 6 Z"],
-["car","🚗","Car","M6 72 L6 56 L21 52 L32 34 L68 34 L80 52 L94 56 L94 72 L81 72 C81 60 66 60 66 72 L34 72 C34 60 19 60 19 72 Z"],
-["turtle","🐢","Turtle","M12 66 C15 41 33 28 51 28 C70 28 84 40 86 58 L95 55 C99 61 96 67 88 67 L80 69 L84 80 L73 80 L69 71 L35 71 L30 80 L19 80 L23 69 Z"],
-["bird","🐦","Bird","M8 56 C18 40 34 35 48 40 L63 22 L60 42 C71 40 81 37 94 33 C87 48 73 59 58 63 L50 78 L45 64 C29 67 17 63 8 56 Z"],
-["apple","🍎","Apple","M50 28 C40 17 13 20 13 50 C13 77 35 94 50 86 C65 94 87 77 87 50 C87 20 60 17 50 28 C49 18 53 9 61 4"],
-["umbrella","☂️","Umbrella","M7 52 C9 22 30 7 50 7 C70 7 91 22 93 52 C86 45 76 45 71 52 C65 45 56 45 51 52 L51 86 C51 96 37 96 37 86"]
+["fish","🐟","Fish","animals","M8 50 C22 26 58 22 74 44 L93 28 L88 50 L93 72 L74 56 C58 78 22 74 8 50 Z"],
+["cat","🐱","Cat","animals","M22 90 C10 72 12 46 20 36 L17 8 L38 24 C46 21 54 21 62 24 L83 8 L80 36 C88 46 90 72 78 90 Z"],
+["dog","🐶","Dog","animals","M30 20 C18 10 6 22 10 40 C13 52 22 50 24 44 C24 70 36 88 50 88 C64 88 76 70 76 44 C78 50 87 52 90 40 C94 22 82 10 70 20 C62 15 38 15 30 20 Z"],
+["bunny","🐰","Bunny","animals","M38 52 C32 40 28 20 32 8 C36 2 42 6 44 20 C45 30 46 40 46 44 C48 43 52 43 54 44 C54 40 55 30 56 20 C58 6 64 2 68 8 C72 20 68 40 62 52 C74 58 80 70 76 82 C72 94 28 94 24 82 C20 70 26 58 38 52 Z"],
+["owl","🦉","Owl","animals","M28 16 L37 28 C45 25 55 25 63 28 L72 16 L75 36 C85 50 83 78 71 88 C61 96 39 96 29 88 C17 78 15 50 25 36 Z"],
+["whale","🐳","Whale","animals","M6 54 C8 32 40 28 62 34 C74 37 80 44 82 50 L90 34 L97 42 L89 56 L97 68 L90 72 L82 62 C78 74 60 80 40 78 C20 76 6 70 6 54 Z"],
+["duck","🦆","Duck","animals","M12 58 C14 48 26 46 36 52 C34 32 46 22 60 24 C70 26 74 34 72 40 L88 42 L74 48 C72 54 66 58 62 60 C80 58 92 62 90 72 C86 88 30 92 18 78 C12 72 10 64 12 58 Z"],
+["turtle","🐢","Turtle","animals","M12 66 C15 41 33 28 51 28 C70 28 84 40 86 58 L95 55 C99 61 96 67 88 67 L80 69 L84 80 L73 80 L69 71 L35 71 L30 80 L19 80 L23 69 Z"],
+["bird","🐦","Bird","animals","M8 56 C18 40 34 35 48 40 L63 22 L60 42 C71 40 81 37 94 33 C87 48 73 59 58 63 L50 78 L45 64 C29 67 17 63 8 56 Z"],
+["butterfly","🦋","Butterfly","animals","M50 32 C40 6 4 6 6 30 C8 46 30 48 44 50 C30 54 10 62 16 80 C22 96 44 84 50 64 C56 84 78 96 84 80 C90 62 70 54 56 50 C70 48 92 46 94 30 C96 6 60 6 50 32 Z"],
+["snail","🐌","Snail","animals","M6 82 L82 82 C90 82 94 76 90 72 L80 72 C86 58 84 40 68 30 C52 22 32 30 30 48 C28 62 40 70 52 68 C62 66 66 56 62 48 C58 42 50 42 48 48"],
+["rocket","🚀","Rocket","go","M50 4 C66 20 69 42 66 64 L82 80 L82 94 L62 84 L38 84 L18 94 L18 80 L34 64 C31 42 34 20 50 4 Z"],
+["car","🚗","Car","go","M6 72 L6 56 L21 52 L32 34 L68 34 L80 52 L94 56 L94 72 L81 72 C81 60 66 60 66 72 L34 72 C34 60 19 60 19 72 Z"],
+["bus","🚌","Bus","go","M8 74 L8 26 C8 20 12 16 18 16 L84 16 C90 16 94 20 94 26 L94 74 L82 74 C82 64 68 64 68 74 L34 74 C34 64 20 64 20 74 Z"],
+["truck","🚚","Truck","go","M6 74 L6 26 L58 26 L58 40 L78 40 L94 58 L94 74 L84 74 C84 64 70 64 70 74 L34 74 C34 64 20 64 20 74 Z"],
+["train","🚂","Train","go","M8 78 L8 44 L22 44 L22 22 L16 22 L16 14 L36 14 L36 22 L30 22 L30 44 L56 44 L56 24 L90 24 L90 78 L78 78 C78 68 64 68 64 78 L40 78 C40 68 26 68 26 78 Z"],
+["plane","✈️","Airplane","go","M50 4 C54 4 56 10 56 18 L56 38 L94 56 L94 64 L56 54 L56 78 L68 88 L68 94 L50 90 L32 94 L32 88 L44 78 L44 54 L6 64 L6 56 L44 38 L44 18 C44 10 46 4 50 4 Z"],
+["boat","⛵","Sailboat","go","M26 90 L12 70 L47 70 L47 6 L82 62 L53 62 L53 70 L88 70 L74 90 Z"],
+["balloonair","🎈","Hot air balloon","go","M50 6 C74 6 90 22 90 42 C90 60 70 72 60 80 L60 94 L40 94 L40 80 C30 72 10 60 10 42 C10 22 26 6 50 6 Z"],
+["sun","☀️","Sun","nature",starP(12,0.72)],
+["moon","🌙","Moon","nature","M60 6 C30 10 11 34 14 58 C17 83 45 97 71 89 C83 85 91 77 95 66 C70 78 42 68 38 45 C35 28 45 13 60 6 Z"],
+["flower","🌼","Flower","nature",smooth(function(a){return 26+16*Math.abs(Math.cos(2.5*(a+Math.PI/2)));})],
+["leaf","🍃","Leaf","nature","M50 94 L50 80 C20 70 10 40 20 10 C50 18 86 30 84 60 C82 76 66 82 50 80"],
+["cloud","☁️","Cloud","nature","M20 72 C6 72 6 52 20 50 C18 34 38 28 46 40 C52 24 76 24 78 44 C94 42 96 72 80 72 Z"],
+["mountain","⛰️","Mountains","nature","M4 86 L30 40 L40 54 L58 20 L96 86 Z"],
+["lightning","⚡","Lightning","nature","M58 4 L22 54 L46 54 L36 96 L80 40 L54 40 L68 4 Z"],
+["apple","🍎","Apple","food","M50 28 C40 17 13 20 13 50 C13 77 35 94 50 86 C65 94 87 77 87 50 C87 20 60 17 50 28 C49 18 53 9 61 4"],
+["pear","🍐","Pear","food","M50 10 C56 10 58 24 60 32 C64 44 80 52 80 72 C80 88 66 96 50 96 C34 96 20 88 20 72 C20 52 36 44 40 32 C42 24 44 10 50 10 Z"],
+["icecream","🍦","Ice cream","food","M30 44 C26 26 40 14 50 14 C60 14 74 26 70 44 L50 94 Z"],
+["cupcake","🧁","Cupcake","food","M22 56 C14 50 18 34 32 34 C32 20 46 12 56 18 C66 12 82 22 76 36 C88 38 88 54 78 56 L70 92 L30 92 Z"],
+["carrot","🥕","Carrot","food","M50 96 L34 34 L44 30 L40 10 L48 26 L52 6 L56 26 L62 12 L58 30 L66 34 Z"],
+["pizza","🍕","Pizza slice","food","M50 94 L14 18 C36 8 64 8 86 18 Z"],
+["banana","🍌","Banana","food","M14 28 C20 70 60 90 90 70 L92 60 C66 72 36 60 26 24 Z"],
+["house","🏠","House","home","M14 92 L14 46 L50 14 L86 46 L86 92 L60 92 L60 66 L40 66 L40 92 Z"],
+["crown","👑","Crown","home","M10 84 L10 28 L30 54 L50 16 L70 54 L90 28 L90 84 Z"],
+["kite","🪁","Kite","home","M50 76 L20 40 L50 4 L80 40 L50 76 C44 84 56 88 50 96"],
+["balloon","🎈","Balloon","home","M50 6 C72 6 84 22 84 40 C84 60 64 74 54 76 L58 82 L42 82 L46 76 C36 74 16 60 16 40 C16 22 28 6 50 6 Z"],
+["mug","☕","Mug","home","M14 20 L70 20 L70 36 C88 36 92 64 70 64 L68 86 L16 86 Z"],
+["shirt","👕","T-shirt","home","M34 10 C40 18 60 18 66 10 L94 24 L84 44 L74 38 L74 92 L26 92 L26 38 L16 44 L6 24 Z"],
+["bulb","💡","Light bulb","home","M50 6 C72 6 84 22 84 38 C84 52 70 60 66 72 L66 82 L34 82 L34 72 C30 60 16 52 16 38 C16 22 28 6 50 6 Z"],
+["key","🔑","Key","home","M30 18 C44 18 52 28 52 40 L90 40 L90 52 L82 52 L82 62 L72 62 L72 52 L52 52 C50 64 42 72 30 72 C16 72 8 60 8 46 C8 30 18 18 30 18 Z"],
+["umbrella","☂️","Umbrella","home","M7 52 C9 22 30 7 50 7 C70 7 91 22 93 52 C86 45 76 45 71 52 C65 45 56 45 51 52 L51 86 C51 96 37 96 37 86"],
+["tree","🎄","Christmas tree","holiday","M50 4 L70 34 L60 34 L79 60 L66 60 L86 86 L56 86 L56 97 L44 97 L44 86 L14 86 L34 60 L21 60 L40 34 L30 34 Z"],
+["snowman","⛄","Snowman","holiday","M50 6 C60 6 66 14 66 22 C66 28 62 33 58 35 C70 38 76 46 76 56 C76 64 72 70 66 74 C80 78 86 86 86 94 L14 94 C14 86 20 78 34 74 C28 70 24 64 24 56 C24 46 30 38 42 35 C38 33 34 28 34 22 C34 14 40 6 50 6 Z"],
+["gift","🎁","Gift","holiday","M12 40 L12 30 L40 30 C30 24 30 10 40 10 C46 10 50 22 50 28 C50 22 54 10 60 10 C70 10 70 24 60 30 L88 30 L88 40 L84 40 L84 92 L16 92 L16 40 Z"],
+["pumpkin","🎃","Pumpkin","holiday","M50 22 C46 14 48 6 56 4 L58 10 C54 12 53 16 54 22 C66 18 86 26 88 54 C90 80 70 92 50 90 C30 92 10 80 12 54 C14 26 34 18 50 22 Z"],
+["bell","🔔","Bell","holiday","M50 6 C54 6 56 10 56 14 C70 18 76 32 76 50 C76 66 82 74 90 80 L10 80 C18 74 24 66 24 50 C24 32 30 18 44 14 C44 10 46 6 50 6 Z"],
+["cane","🍬","Candy cane","holiday","M40 96 L40 36 C40 14 76 14 76 36 L76 44 L64 44 L64 36 C64 26 52 26 52 36 L52 96 Z"],
+["star","⭐","Star","shapes","M50 6 L61 38 L95 38 L68 58 L78 92 L50 72 L22 92 L32 58 L5 38 L39 38 Z"],
+["heart","❤️","Heart","shapes","M50 88 C20 66 5 48 12 30 C19 13 42 12 50 30 C58 12 81 13 88 30 C95 48 80 66 50 88 Z"],
+["circle","⚪","Circle","shapes",smooth(function(){return 42;})],
+["triangle","🔺","Triangle","shapes","M50 8 L94 88 L6 88 Z"],
+["square","🟦","Square","shapes","M12 12 L88 12 L88 88 L12 88 Z"],
+["diamond","🔷","Diamond","shapes","M50 4 L90 50 L50 96 L10 50 Z"],
+["hexagon","⬡","Hexagon","shapes",polar(function(){return 44;},6)],
+["arrow","➡️","Arrow","shapes","M6 38 L56 38 L56 18 L94 50 L56 82 L56 62 L6 62 Z"],
+["plus","➕","Plus","shapes","M38 8 L62 8 L62 38 L92 38 L92 62 L62 62 L62 92 L38 92 L38 62 L8 62 L8 38 L38 38 Z"]
 ];
+function endless(seed){var R=rng(seed),t=Math.floor(R()*5),k,nm,d;
+  if(t===0){k=5+Math.floor(R()*5);var inr=0.35+R()*0.3;d=starP(k,inr);nm="a "+k+"-point star";}
+  else if(t===1){k=4+Math.floor(R()*5);var dep=8+R()*14;d=smooth(function(a){return 42-dep+dep*Math.abs(Math.cos(k/2*(a+Math.PI/2)));});nm="a flower with "+k+" petals";}
+  else if(t===2){k=5+Math.floor(R()*6);d=polar(function(){return 44;},k);nm="a shape with "+k+" sides";}
+  else if(t===3){var A=[],i;for(i=0;i<5;i++)A.push([R()*5/(i+2),R()*6.28]);d=smooth(function(a){var r=32;A.forEach(function(c,i){r+=c[0]*Math.cos((i+2)*a+c[1]);});return Math.max(16,Math.min(46,r));});nm="a mystery blob";}
+  else{k=8+Math.floor(R()*8);d=polar(function(a,i){return i%4<2?44:36;},k*2);nm="a gear with "+k+" teeth";}
+  return ["endless","🎲","Mystery shape","endless",d,nm];}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function $(i){return document.getElementById(i);}
-var cur=0,N=10,cnt="1",paper="letter",pts=[],done=0,solved=false;
+var cur=0,cat="animals",eseed=0,IT=null,N=10,cnt="1",paper="letter",pts=[],done=0,solved=false;
 var tmp=document.createElementNS("http://www.w3.org/2000/svg","path");
 var hold=document.createElementNS("http://www.w3.org/2000/svg","svg");hold.setAttribute("width","0");hold.setAttribute("height","0");hold.style.position="absolute";hold.appendChild(tmp);document.body.appendChild(hold);
 function sample(d,n){
@@ -151,49 +205,61 @@ function label(i){if(cnt==="abc")return String.fromCharCode(65+i);var st=+cnt;re
 var S;
 function build(){
   if(cnt==="abc"&&N>26){cnt="1";[].forEach.call($("count").children,function(x){x.classList.toggle("on",x.getAttribute("data-v")==="1");});}
-  S=sample(P[cur][3],N);pts=S.p;done=0;solved=false;draw();}
+  IT=cat==="endless"?endless(eseed):P[cur];S=sample(IT[4],N);pts=S.p;done=0;solved=false;draw();}
 function svg(mode,forPrint){
-  var r=N>40?1.1:N>20?1.35:1.6,fs=N>40?2.6:N>20?3.1:3.8,cx=0,cy=0,o=[];
+  var r=N>40?1.0:N>20?1.35:1.6,fs=N>40?2.3:N>20?3.0:3.8,cx=0,cy=0,o=[];
   pts.forEach(function(p){cx+=p[0];cy+=p[1];});cx/=pts.length;cy/=pts.length;
   o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 112" font-family="Arial,Helvetica,sans-serif">');
   var upto=mode==="ans"?pts.length:done;
   if(upto>1||mode==="ans"){var d="M"+pts[0].join(" ");for(var i=1;i<upto;i++)d+=" L"+pts[i].join(" ");if(mode==="ans"&&S.closed)d+=" Z";if(mode!=="ans"&&upto===pts.length&&S.closed)d+=" L"+pts[0].join(" ");
     o.push('<path d="'+d+'" fill="'+(mode==="ans"||(upto===pts.length&&S.closed)?"#fde68a":"none")+'" stroke="#1d4ed8" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>');}
+  var placed=[],lw=function(t){return fs*0.58*String(t).length+fs*0.2;};
   pts.forEach(function(p,i){
     var prev=pts[(i-1+pts.length)%pts.length],next=pts[(i+1)%pts.length];
+    if(!S.closed&&i===0)prev=p;if(!S.closed&&i===pts.length-1)next=p;
     var nx=-(next[1]-prev[1]),ny=next[0]-prev[0],l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
     if((p[0]-cx)*nx+(p[1]-cy)*ny<0){nx=-nx;ny=-ny;}
-    var lx=p[0]+nx*(r+fs*0.75),ly=p[1]+ny*(r+fs*0.75)+fs*0.35;
+    var t=label(i),w=lw(t),h=fs*0.9,base=Math.atan2(ny,nx),best=null,bestScore=1e9;
+    [0,0.6,-0.6,1.2,-1.2,1.9,-1.9,Math.PI].forEach(function(da,k){[1,1.45].forEach(function(dm,m){
+      var an=base+da,dd=(r+fs*0.55)*dm+Math.abs(Math.cos(an))*w*0.5,qx=p[0]+Math.cos(an)*dd,qy=p[1]+Math.sin(an)*dd,score=k*2+m*3;
+      placed.forEach(function(L){var ox=Math.max(0,(w+L[2])/2-Math.abs(qx-L[0])),oy=Math.max(0,(h+L[3])/2-Math.abs(qy-L[1]));score+=ox*oy*40;});
+      pts.forEach(function(D){var ox=Math.max(0,w/2+r-Math.abs(qx-D[0])),oy=Math.max(0,h/2+r-Math.abs(qy-D[1]));score+=ox*oy*60;});
+      if(score<bestScore){bestScore=score;best=[qx,qy];}});});
+    placed.push([best[0],best[1],w,h]);
     var on=mode==="play"&&i<done,nextOne=mode==="play"&&i===done;
-    o.push('<g class="dot" data-i="'+i+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(forPrint?r*0.8:r*2.6)+'" fill="transparent"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+(on?"#1d4ed8":nextOne?"#f97316":"#172033")+'"/>'+(i===0?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r+1)+'" fill="none" stroke="#15803d" stroke-width="0.5"/>':'')+'<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="'+fs+'" text-anchor="middle" fill="'+(i===0?"#15803d":"#172033")+'" font-weight="'+(i===0?700:400)+'">'+label(i)+'</text></g>');});
+    o.push('<g class="dot" data-i="'+i+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(forPrint?r*0.8:r*2.6)+'" fill="transparent"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+(on?"#1d4ed8":nextOne?"#f97316":"#172033")+'"/>'+(i===0?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r+1)+'" fill="none" stroke="#15803d" stroke-width="0.5"/>':'')+'<text x="'+best[0].toFixed(1)+'" y="'+(best[1]+fs*0.35).toFixed(1)+'" font-size="'+fs+'" text-anchor="middle" fill="'+(i===0?"#15803d":"#172033")+'" font-weight="'+(i===0?700:400)+'">'+t+'</text></g>');});
   o.push('</svg>');return o.join("");}
 function draw(){
   var hide=$("hide").checked&&!solved&&done<pts.length;
-  $("title").textContent=hide?"What will it be? 🤔":P[cur][1]+" "+P[cur][2];
+  $("title").textContent=hide?"What will it be? 🤔":IT[1]+" "+IT[2];
   $("svgbox").innerHTML=svg(solved?"ans":"play");
   $("win").hidden=!(done===pts.length&&!solved);
-  if(done===pts.length)$("wintxt").textContent="🎉 It's a "+P[cur][2].toLowerCase()+"!";
+  if(done===pts.length)$("wintxt").textContent="🎉 It's "+(IT[5]||("a "+IT[2].toLowerCase()))+"!";
   $("hint").textContent=done===0?"Start at the green "+label(0)+", then tap the dots in order.":done<pts.length?"Next: "+label(done):"Well done! Print it and colour it in.";
-  [].forEach.call($("pics").children,function(b,i){b.classList.toggle("on",i===cur);});}
+  [].forEach.call($("pics").children,function(b){b.classList.toggle("on",+b.getAttribute("data-i")===cur&&cat!=="endless");});}
 $("svgbox").addEventListener("click",function(e){var g=e.target.closest(".dot");if(!g||solved)return;var i=+g.getAttribute("data-i");if(i===done&&done<pts.length){done++;draw();}else if(i!==done){$("hint").textContent="Find "+label(done)+" next (the orange dot).";}});
-$("pics").innerHTML=P.map(function(p,i){return'<button type="button" data-i="'+i+'" aria-label="'+p[2]+'">'+p[1]+'</button>';}).join("");
+$("cat").innerHTML=CATS.map(function(c){return '<button type="button" data-v="'+c[0]+'">'+c[1]+'</button>';}).join("");
+function showCat(){[].forEach.call($("cat").children,function(x){x.classList.toggle("on",x.getAttribute("data-v")===cat);});
+  $("pics").innerHTML=P.map(function(p,i){return p[3]===cat?'<button type="button" data-i="'+i+'" aria-label="'+p[2]+'">'+p[1]+'</button>':'';}).join("");$("pics").hidden=cat==="endless";$("endTxt").hidden=cat!=="endless";}
+$("cat").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cat=b.getAttribute("data-v");showCat();if(cat==="endless"){eseed=Math.floor(Math.random()*1e9)+1;}else{for(var i=0;i<P.length;i++)if(P[i][3]===cat){cur=i;break;}}build();save();});
+$("endNew").onclick=function(){eseed=Math.floor(Math.random()*1e9)+1;$("hide").checked=true;build();save();};
 $("pics").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=+b.getAttribute("data-i");build();save();});
 function segs(id,cb){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(id==="count"&&b.getAttribute("data-v")==="abc"&&N>26){$("hint").textContent="A B C works with Easy or Medium (26 letters).";return;}[].forEach.call($(id).children,function(x){x.classList.toggle("on",x===b);});cb(b.getAttribute("data-v"));});}
 segs("level",function(v){N=+v;build();save();});segs("count",function(v){cnt=v;draw();save();});segs("paper",function(v){paper=v;});
 $("hide").onchange=draw;
-$("rand").onclick=function(){var k;do{k=Math.floor(Math.random()*P.length);}while(k===cur&&P.length>1);cur=k;$("hide").checked=true;build();save();};
+$("rand").onclick=function(){if(cat==="endless"){eseed=Math.floor(Math.random()*1e9)+1;}else{var k;do{k=Math.floor(Math.random()*P.length);}while(k===cur);cur=k;cat=P[k][3];showCat();}$("hide").checked=true;build();save();};
 $("solve").onclick=function(){solved=!solved;$("solve").textContent=solved?"✏️ Back to the dots":"💡 Show the picture";draw();};
 $("reset").onclick=function(){done=0;solved=false;$("solve").textContent="💡 Show the picture";draw();};
-function save(){try{history.replaceState(null,"","?p="+P[cur][0]+"&n="+N+"&c="+cnt);}catch(e){}}
+function save(){try{history.replaceState(null,"","?p="+(cat==="endless"?"endless&e="+eseed:P[cur][0])+"&n="+N+"&c="+cnt);}catch(e){}}
 $("print").onclick=function(){
-  var hide=$("hide").checked,t=hide?"Connect the dots: what is it?":"Connect the dots: "+P[cur][2],out=[];
+  var hide=$("hide").checked,t=hide?"Connect the dots: what is it?":"Connect the dots: "+IT[2],out=[];
   out.push('<div class="pp"><h3>'+t+'</h3><div class="nm"><span>Name: ______________________</span><span>Start at '+label(0)+' · end at '+label(pts.length-1)+'</span></div>'+svg("print",1)+'<p class="ft">Join the dots in order, then colour it in · freenetsave.com</p></div>');
-  if($("ans").checked)out.push('<div class="pp"><h3>Answer: '+P[cur][1]+' '+P[cur][2]+'</h3>'+svg("ans",1)+'<p class="ft">freenetsave.com</p></div>');
+  if($("ans").checked)out.push('<div class="pp"><h3>Answer: '+IT[1]+' '+(IT[5]||IT[2])+'</h3>'+svg("ans",1)+'<p class="ft">freenetsave.com</p></div>');
   $("printArea").innerHTML=out.join("");
   $("pageSize").textContent="@page{size:"+(paper==="a4"?"A4":"letter")+" portrait;margin:10mm}";
   window.print();};
 var q=location.search;function qp(k){var m=q.match(new RegExp("[?&]"+k+"=([a-z0-9]+)"));return m?m[1]:null;}
-var qi=P.map(function(p){return p[0];}).indexOf(qp("p"));if(qi>=0)cur=qi;
+var qi=P.map(function(p){return p[0];}).indexOf(qp("p"));if(qi>=0){cur=qi;cat=P[qi][3];}if(qp("p")==="endless"){cat="endless";eseed=+qp("e")||1;}showCat();
 var qn=+qp("n");if([10,20,40,70].indexOf(qn)>=0)N=qn;
 var qc=qp("c");if(["1","2","5","10","abc"].indexOf(qc)>=0)cnt=qc;
 [].forEach.call($("level").children,function(x){x.classList.toggle("on",+x.getAttribute("data-v")===N);});

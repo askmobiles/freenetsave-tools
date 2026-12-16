@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maze Maker: Free Printable Mazes for Kids, Easy to Very Hard</title>
-<meta name="description" content="Make a free maze in one tap: easy, medium, hard, very hard or expert. Colourful themes like mouse and cheese or rocket and planet, fun shapes like a heart, star or round maze. Play on screen or print 1, 2 or 4 mazes a page with the answers.">
+<meta name="description" content="Make a free maze in one tap: easy, medium, hard, very hard or expert. Colourful themes like mouse and cheese or rocket and planet, fun shapes like a heart, star, round maze or any letter and number. Timer, daily maze, certificate and a booklet maker for 10 to 50 mazes with answers.">
 <link rel="canonical" href="https://tools.freenetsave.com/maze-maker/">
 <link rel="stylesheet" href="../assets/style.css?v=9">
 <style>
@@ -33,6 +33,9 @@
 .win div{background:#fff;border-radius:18px;padding:18px 26px;font-size:24px;font-weight:800;color:#15803d;box-shadow:0 10px 40px rgba(23,32,51,.25);text-align:center;animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.win div{animation:none}}
+.timer{text-align:center;font-weight:700;color:#25324a;margin:10px 0 0;font-size:16px}.timer span{color:#5b6b85;font-weight:600;font-size:14px}
+.pp .cert{border:3mm double #1d4ed8;border-radius:6mm;padding:18mm 12mm;margin-top:10mm}.pp .cert h3{font-size:30pt;margin-bottom:6mm}.pp .cert .who{font-size:24pt;border-bottom:.4mm solid #172033;display:inline-block;min-width:120mm;padding:0 4mm 2mm;margin:8mm 0}.pp .cert p{font-size:14pt;margin:3mm 0}
+.pp .bk{font-size:9pt;color:#5b6b85}
 .chk{display:flex;align-items:center;gap:8px;font-size:15px;margin:6px 0}
 .chk input{width:20px;height:20px}
 #printArea{display:none}
@@ -73,11 +76,13 @@
       <div class="opts">
         <div class="field"><label class="t">Level</label><div class="seg" id="level"><button type="button" data-v="0">Easy</button><button type="button" data-v="1" class="on">Medium</button><button type="button" data-v="2">Hard</button><button type="button" data-v="3">Very hard</button><button type="button" data-v="4">Expert</button></div></div>
         <div class="field"><label class="t">Theme</label><div class="th" id="theme"></div></div>
-        <div class="field"><label class="t">Shape</label><div class="seg" id="shape"><button type="button" class="on" data-v="square">⬛ Square</button><button type="button" data-v="circle">⚪ Circle</button><button type="button" data-v="heart">❤️ Heart</button><button type="button" data-v="star">⭐ Star</button><button type="button" data-v="tree">🎄 Tree</button><button type="button" data-v="round">🎯 Round</button></div></div>
+        <div class="field"><label class="t">Shape</label><div class="seg" id="shape"><button type="button" class="on" data-v="square">⬛ Square</button><button type="button" data-v="circle">⚪ Circle</button><button type="button" data-v="heart">❤️ Heart</button><button type="button" data-v="star">⭐ Star</button><button type="button" data-v="tree">🎄 Tree</button><button type="button" data-v="round">🎯 Round</button><button type="button" data-v="letter">🔤 Letter or number</button></div><div id="chWrap" hidden style="margin-top:8px"><label class="t" for="ch">Pick a letter or number</label><select id="ch" style="font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid #dde5f2;border-radius:10px"></select></div></div>
         <div class="field"><label class="t">Print</label>
           <div class="seg" id="ink"><button type="button" class="on" data-v="c">Colour</button><button type="button" data-v="bw">Black and white</button></div>
           <div class="seg" id="per" style="margin:6px 0"><button type="button" class="on" data-v="1">1 maze a page</button><button type="button" data-v="2">2</button><button type="button" data-v="4">4</button></div>
           <label class="chk"><input type="checkbox" id="ans" checked> Include the answer page</label>
+          <label class="t" style="margin-top:10px">Booklet (many mazes)</label><div class="seg" id="book"><button type="button" class="on" data-v="0">Off</button><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button><button type="button" data-v="50">50</button></div>
+          <label class="chk"><input type="checkbox" id="mix"> Get harder: start easy, end at the level above</label>
           <div class="seg" id="paper" style="margin-top:6px"><button type="button" class="on" data-v="letter">Letter</button><button type="button" data-v="a4">A4</button></div>
         </div>
         <button class="btn" type="button" id="print" style="width:100%">🖨️ Print or save as PDF</button>
@@ -86,7 +91,8 @@
         <h2 id="title"></h2>
         <p class="hint" id="hint">Drag from the start, use the arrow keys, or swipe.</p>
         <div class="stage" id="stage"><div id="svgbox"></div><div class="win" id="win" hidden><div id="wintxt"></div></div></div>
-        <div class="bar"><button class="btn" type="button" id="new">🔄 New maze</button><button class="btn ghost" type="button" id="solve">💡 Show the answer</button><button class="btn ghost" type="button" id="reset">↺ Start again</button></div>
+        <div class="bar"><button class="btn" type="button" id="new">🔄 New maze</button><button class="btn ghost" type="button" id="solve">💡 Show the answer</button><button class="btn ghost" type="button" id="reset">↺ Start again</button><button class="btn ghost" type="button" id="daily">📅 Today's maze</button><button class="btn ghost" type="button" id="cert">🏅 Certificate</button></div>
+        <p class="timer" id="timer">⏱️ 0:00 <span id="best"></span></p>
       </div>
     </div>
   </div>
@@ -94,7 +100,9 @@
   <p class="note">🔒 Made in your browser. Free to print for home, school and classes.</p>
   <div class="guide">
     <h2>How to play</h2>
-    <ol><li>Pick a level: Easy, Medium, Hard, Very hard or Expert.</li><li>Pick a theme, like the mouse looking for cheese, and a shape: square, circle, heart, star, tree or round.</li><li>Drag the character with your finger or mouse, use the arrow keys, or swipe to move one step at a time.</li><li>Reach the goal to win. Stuck? Tap <b>Show the answer</b>.</li><li>Tap <b>New maze</b> for a different one. Every maze is new.</li></ol>
+    <ol><li>Pick a level: Easy, Medium, Hard, Very hard or Expert.</li><li>Pick a theme, like the mouse looking for cheese, and a shape: square, circle, heart, star, tree or round.</li><li>Drag the character with your finger or mouse, use the arrow keys, or swipe to move one step at a time.</li><li>Reach the goal to win. Stuck? Tap <b>Show the answer</b>.</li><li>Tap <b>New maze</b> for a different one. Every maze is new.</li><li>Tap <b>Today's maze</b> for the maze of the day: everyone gets the same one, so you can race your friends.</li><li>The timer starts with your first move. Your best time for each level is kept only on your own device.</li><li>Finished? Tap <b>Certificate</b> to print a Maze Master certificate.</li></ol>
+    <h2>For teachers: the booklet maker</h2>
+    <ul><li>Pick a level, then a <b>Booklet</b> size: 10, 20, 30 or 50 mazes. Every maze is different.</li><li>Tick <b>Get harder</b> to start with easy mazes and end at the level you picked.</li><li>Choose 1, 2 or 4 mazes a page. The booklet has a cover, and the answers print at the back.</li><li>Use the <b>Letter or number</b> shape for alphabet and number practice: a maze shaped like A, B, C or 1, 2, 3.</li></ul>
     <h2>Levels</h2>
     <ul><li><b>Easy:</b> 8 by 8 squares, ages 4 to 5.</li><li><b>Medium:</b> 13 by 13, ages 6 to 7.</li><li><b>Hard:</b> 20 by 20, ages 8 to 10.</li><li><b>Very hard:</b> 30 by 30, for big kids.</li><li><b>Expert:</b> 42 by 42, a real challenge for adults too (best printed).</li></ul>
     <h2>Common questions</h2>
@@ -124,11 +132,14 @@ var THEMES=[
  {k:"car",n:"Car",a:"🚗",b:"🏁",t:"Drive the car to the finish line!",w:["#ef4444","#f97316"],bg:"#fef2f2",p:"#dc2626"},
  {k:"rainbow",n:"Rainbow",a:"🐢",b:"🍓",t:"Help the turtle reach the strawberry!",w:["#ef4444","#f97316","#eab308","#22c55e","#3b82f6","#8b5cf6"],bg:"#fff",p:"#db2777"},
  {k:"santa",n:"Winter",a:"🎅",b:"🎁",t:"Help Santa find the gift!",w:["#dc2626","#16a34a"],bg:"#f0fdf4",p:"#dc2626"}];
-var S={lv:1,th:0,sh:"square",ink:"c",paper:"letter",seed:0,per:1},M=null,pos=0,trail=[],showSol=false,won=false;
+var S={lv:1,th:0,sh:"square",ink:"c",paper:"letter",seed:0,per:1,ch:"A",book:0},M=null,pos=0,trail=[],showSol=false,won=false;
 /* seeded random */
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 /* shapes: is cell centre (x,y in 0..1) inside? */
+var maskCache={};
+function letterMask(ch){if(maskCache[ch])return maskCache[ch];var Z=300,cv=document.createElement("canvas");cv.width=cv.height=Z;var g=cv.getContext("2d");g.fillStyle="#000";g.textAlign="center";g.textBaseline="alphabetic";var fs=Z*1.05;g.font="900 "+fs+"px 'Arial Black',Arial,sans-serif";var m=g.measureText(ch),w=m.width,asc=m.actualBoundingBoxAscent||fs*0.72,des=m.actualBoundingBoxDescent||0,h=asc+des;var k=Math.min(Z*0.96/w,Z*0.96/h);fs*=k;g.font="900 "+fs+"px 'Arial Black',Arial,sans-serif";m=g.measureText(ch);asc=m.actualBoundingBoxAscent||fs*0.72;des=m.actualBoundingBoxDescent||0;g.fillText(ch,Z/2,Z/2+(asc-des)/2);var d=g.getImageData(0,0,Z,Z).data;maskCache[ch]={Z:Z,d:d};return maskCache[ch];}
 function inside(sh,x,y){
+  if(sh==="letter"){var mk=letterMask(S.ch),px=Math.min(mk.Z-1,Math.floor(x*mk.Z)),py=Math.min(mk.Z-1,Math.floor(y*mk.Z));return mk.d[(py*mk.Z+px)*4+3]>110;}
   var X=x*2-1,Y=1-y*2;
   if(sh==="circle")return X*X+Y*Y<=1.0;
   if(sh==="heart"){var a=X*1.2,b=(Y+0.25)*1.25;var v=Math.pow(a*a+b*b-1,3)-a*a*b*b*b;return v<=0;}
@@ -138,7 +149,7 @@ function inside(sh,x,y){
   return true;}
 function build(){if(S.sh==="round"){buildRound();return;}
 
-  var n=Math.round(LEVELS[S.lv]*({square:1,circle:1.15,heart:1.25,star:1.6,tree:1.3}[S.sh]||1)),R=rng(S.seed),cells=[],id={},cs=n,rs=n;
+  var n=Math.max(S.sh==="letter"?14:0,Math.round(LEVELS[S.lv]*({square:1,circle:1.15,heart:1.25,star:1.6,tree:1.3,letter:1.6}[S.sh]||1))),R=rng(S.seed),cells=[],id={},cs=n,rs=n;
   for(var r=0;r<rs;r++)for(var c=0;c<cs;c++){if(inside(S.sh,(c+0.5)/cs,(r+0.5)/rs)){id[r*cs+c]=cells.length;cells.push([r,c]);}}
   function nb(i){var r=cells[i][0],c=cells[i][1],o=[];[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(function(p){if(p[0]>=0&&p[1]>=0&&p[0]<rs&&p[1]<cs){var k=id[p[0]*cs+p[1]];if(k!==undefined)o.push(k);}});return o;}
   /* keep the largest connected part */
@@ -213,10 +224,20 @@ function svg(opt){if(M.type==="round")return svgRound(opt);
   if(opt&&opt.play){var pp=ctr(pos);o.push('<text id="me" x="'+pp[0]+'" y="'+(pp[1]+es*0.35)+'" font-size="'+es+'" text-anchor="middle">'+th.a+'</text>');}
   else o.push('<text x="'+s[0]+'" y="'+(s[1]+es*0.35)+'" font-size="'+es+'" text-anchor="middle">'+th.a+'</text>');
   o.push('</svg>');return o.join('');}
+var t0=0,tick=null,daily=false;
+function fmt(ms){var x=Math.round(ms/1000);return Math.floor(x/60)+":"+("0"+x%60).slice(-2);}
+function bestKey(){return "fns-maze-best-"+S.lv+"-"+(S.sh==="letter"?"letter":S.sh);}
+function getBest(){try{return +localStorage.getItem(bestKey())||0;}catch(e){return 0;}}
+function showBest(){var b=getBest();$("best").textContent=b?"· Best: "+fmt(b):"";}
+function stopT(){if(tick){clearInterval(tick);tick=null;}}
+function resetT(){stopT();t0=0;$("timer").firstChild.nodeValue="⏱️ 0:00 ";showBest();}
+function startT(){if(t0)return;t0=Date.now();tick=setInterval(function(){$("timer").firstChild.nodeValue="⏱️ "+fmt(Date.now()-t0)+" ";},500);}
 function draw(){var th=THEMES[S.th];$("hint").textContent=M.type==="round"?"Find the way to the middle. Drag, or use the arrow keys: left and right go around, up goes in, down goes out.":"Drag from the start, use the arrow keys, or swipe.";$("title").textContent=th.t;$("svgbox").innerHTML=svg({play:true,sol:showSol});$("solve").textContent=showSol?"🙈 Hide the answer":"💡 Show the answer";}
-function move(to){if(won)return;var t=trail.indexOf(to);if(t>=0&&t===trail.length-2){trail.pop();pos=to;draw();return;}
+function move(to){if(won)return;startT();var t=trail.indexOf(to);if(t>=0&&t===trail.length-2){trail.pop();pos=to;draw();return;}
   if(!open(pos,to))return;if(t>=0){trail=trail.slice(0,t+1);}else trail.push(to);pos=to;draw();
-  if(pos===M.goal){won=true;$("wintxt").innerHTML="🎉 You did it!<br><span style='font-size:16px;color:#25324a'>"+LNAME[S.lv]+" maze in "+(trail.length-1)+" steps</span>";$("win").hidden=false;}}
+  if(pos===M.goal){won=true;stopT();var ms=t0?Date.now()-t0:0,b=getBest(),nb=ms&&(!b||ms<b);if(nb){try{localStorage.setItem(bestKey(),String(ms));}catch(e){}}lastWin={lv:S.lv,ms:ms};$("timer").firstChild.nodeValue="⏱️ "+fmt(ms)+" ";showBest();
+    $("wintxt").innerHTML="🎉 You did it!<br><span style='font-size:16px;color:#25324a'>"+LNAME[S.lv]+" maze in "+fmt(ms)+(nb&&b?" · new best!":"")+"</span>";$("win").hidden=false;}}
+var lastWin=null;
 function step(dr,dc){if(M.type==="round"){var p=M.cells[pos],i=p[0],j=p[1],t=-1;if(dc){if(i===0)return;t=M.idx(i,j+dc);}else if(dr<0){if(i===0)return;t=i===1?0:M.idx(i-1,Math.floor(j*M.rings[i-1]/M.rings[i]));}else{var ch=M.nb(pos).filter(function(k){return M.cells[k][0]===i+1;});var oc=ch.filter(function(k){return open(pos,k);});t=oc.filter(function(k){return trail.indexOf(k)<0;})[0];if(t===undefined)t=oc[0];if(t===undefined)t=ch[0];if(t===undefined)return;}move(t);return;}var p=M.cells[pos],k=M.id[(p[0]+dr)*M.n+p[1]+dc];if(dc&&(p[1]+dc<0||p[1]+dc>=M.n))return;if(k!==undefined)move(k);}
 function cellAt(ev){var sv=$("svgbox").firstChild,b=sv.getBoundingClientRect();if(M.type==="round"){var x=(ev.clientX-b.left)/b.width*M.W-M.c,y=(ev.clientY-b.top)/b.height*M.W-M.c,r=Math.sqrt(x*x+y*y)/M.u,i=Math.floor(r);if(i>M.NR)return -1;if(i===0)return 0;var a=Math.atan2(y,x)+Math.PI/2;a=(a%(2*Math.PI)+2*Math.PI)%(2*Math.PI);return M.idx(i,Math.floor(a/(2*Math.PI)*M.rings[i]));}var n=M.n,u=24,W=n*u+48,x=(ev.clientX-b.left)/b.width*W-24,y=(ev.clientY-b.top)/b.height*W-24;var c=Math.floor(x/u),r=Math.floor(y/u);if(c<0||r<0||c>=n||r>=n)return -1;var k=M.id[r*n+c];return k===undefined?-1:k;}
 var drag=false,sx=0,sy=0;
@@ -224,25 +245,44 @@ $("stage").addEventListener("pointerdown",function(e){var k=cellAt(e);sx=e.clien
 $("stage").addEventListener("pointermove",function(e){if(!drag)return;var k=cellAt(e);if(k<0||k===pos)return;if(M.nb(pos).indexOf(k)>=0)move(k);e.preventDefault();});
 $("stage").addEventListener("pointerup",function(e){if(!drag){var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>30){if(Math.abs(dx)>Math.abs(dy))step(0,dx>0?1:-1);else step(dy>0?1:-1,0);}}drag=false;});
 document.addEventListener("keydown",function(e){var m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!m)return;var a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))return;var b=$("stage").getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;e.preventDefault();step(m[0],m[1]);});
-function make(newSeed){if(newSeed||!S.seed)S.seed=Math.floor(Math.random()*1e9)+1;showSol=false;$("win").hidden=true;build();draw();
-  try{history.replaceState(null,"","?l="+S.lv+"&t="+THEMES[S.th].k+"&s="+S.sh+"&n="+S.seed);}catch(e){}}
+function make(newSeed){if(newSeed||!S.seed){S.seed=Math.floor(Math.random()*1e9)+1;daily=false;}showSol=false;$("win").hidden=true;$("chWrap").hidden=S.sh!=="letter";build();draw();resetT();
+  try{history.replaceState(null,"","?l="+S.lv+"&t="+THEMES[S.th].k+"&s="+S.sh+(S.sh==="letter"?"&c="+encodeURIComponent(S.ch):"")+"&n="+S.seed);}catch(e){}}
+function todaySeed(){var d=new Date(),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),h=2166136261;String(k).split("").forEach(function(c){h=Math.imul(h^c.charCodeAt(0),16777619);});return (h>>>0)%999999999+1;}
+var CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("");
+$("ch").innerHTML=CH.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join("");
+$("ch").onchange=function(){S.ch=this.value;make(true);};
 $("theme").innerHTML=THEMES.map(function(t,i){return '<button type="button" data-v="'+i+'"'+(i===S.th?' class="on"':'')+'><span>'+t.a+t.b+'</span>'+t.n+'</button>';}).join("");
 function segs(id,cb){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call($(id).children,function(x){x.classList.toggle("on",x===b);});cb(b.getAttribute("data-v"));});}
 segs("level",function(v){S.lv=+v;make(true);});segs("theme",function(v){S.th=+v;$("win").hidden=true;draw();make(false);});segs("shape",function(v){S.sh=v;make(true);});
-segs("ink",function(v){S.ink=v;});segs("per",function(v){S.per=+v;});segs("paper",function(v){S.paper=v;});
+segs("ink",function(v){S.ink=v;});segs("book",function(v){S.book=+v;});segs("per",function(v){S.per=+v;});segs("paper",function(v){S.paper=v;});
 $("new").onclick=function(){make(true);};
 $("solve").onclick=function(){showSol=!showSol;draw();};
-$("reset").onclick=function(){pos=M.start;trail=[pos];won=false;$("win").hidden=true;draw();};
+$("reset").onclick=function(){pos=M.start;trail=[pos];won=false;$("win").hidden=true;draw();resetT();};
+$("daily").onclick=function(){S.seed=todaySeed();make(false);daily=true;$("title").textContent="📅 Today's maze: "+THEMES[S.th].t;};
+$("cert").onclick=function(){var nm="";try{nm=(prompt("Name for the certificate (it is only printed, not saved):","")||"").slice(0,40);}catch(e){}
+  var lv=lastWin?LNAME[lastWin.lv]:LNAME[S.lv],tm=lastWin&&lastWin.ms?" in "+fmt(lastWin.ms):"",d=new Date().toLocaleDateString("en-CA",{year:"numeric",month:"long",day:"numeric"});
+  function e(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  $("printArea").innerHTML='<div class="pp"><div class="cert"><div style="font-size:40pt">🏅</div><h3>Maze Master</h3><p>This certificate goes to</p><div class="who">'+(nm?e(nm):"&nbsp;")+'</div><p>for solving a <b>'+lv+'</b> maze'+e(tm)+'.</p><p style="margin-top:10mm">'+THEMES[S.th].a+' Well done! '+THEMES[S.th].b+'</p><p class="bk" style="margin-top:12mm">'+d+' · freenetsave.com maze maker</p></div></div>';
+  $("pageSize").textContent="@page{size:"+(S.paper==="a4"?"A4":"letter")+" portrait;margin:10mm}";window.print();};
 $("print").onclick=function(){var th=THEMES[S.th],bw=S.ink==="bw",o=[],per=S.per,keep={M:M,pos:pos,trail:trail,won:won,seed:S.seed},mz=[],an=[];
-  for(var q=0;q<per;q++){S.seed=q===0?keep.seed:Math.floor(Math.random()*1e9)+1;build();mz.push(svg({bw:bw,idp:"m"+q}));an.push(svg({bw:bw,sol:true,idp:"a"+q}));}
-  S.seed=keep.seed;M=keep.M;pos=keep.pos;trail=keep.trail;won=keep.won;
+  var count=S.book||per,lvs=[],keepLv=S.lv,mix=S.book&&$("mix").checked;
+  for(var q=0;q<count;q++){S.lv=mix?Math.min(keepLv,Math.floor(q*(keepLv+1)/count)):keepLv;lvs.push(S.lv);S.seed=q===0&&!S.book?keep.seed:Math.floor(Math.random()*1e9)+1;build();mz.push(svg({bw:bw,idp:"m"+q}));an.push(svg({bw:bw,sol:true,idp:"a"+q}));}
+  S.lv=keepLv;S.seed=keep.seed;M=keep.M;pos=keep.pos;trail=keep.trail;won=keep.won;
+  if(S.book){function lb(i){return "Maze "+(i+1)+(mix?" · "+LNAME[lvs[i]]:"");}
+    var pages=[],apages=[];for(var p0=0;p0<count;p0+=per){var idx=[];for(var i=p0;i<Math.min(count,p0+per);i++)idx.push(i);
+      var cells=function(list,pre){return per===1?'<p class="bk" style="text-align:left;margin:0 0 2mm">'+pre+lb(idx[0])+'</p>'+list[idx[0]]:'<div class="g">'+idx.map(function(i){return '<div class="cell"><b>'+pre+lb(i)+'</b>'+list[i]+'</div>';}).join('')+'</div>';};
+      pages.push('<div class="pp n'+per+'"><div class="nm"><span>'+th.a+' Maze booklet · Name: ________________</span><span>Page '+(pages.length+1)+'</span></div>'+cells(mz,"")+'</div>');
+      apages.push('<div class="pp n'+per+'"><div class="nm"><span>Answers</span><span>freenetsave.com maze maker</span></div>'+cells(an,"Answer: ")+'</div>');}
+    o.push('<div class="pp"><div class="cert" style="margin-top:30mm"><div style="font-size:54pt">'+th.a+' 🧩 '+th.b+'</div><h3>My Maze Booklet</h3><p>'+count+' mazes'+(mix?' · from Easy to '+LNAME[keepLv]:' · '+LNAME[keepLv])+'</p><div class="who">&nbsp;</div><p>Name</p><p class="bk" style="margin-top:12mm">freenetsave.com maze maker</p></div></div>');
+    o=o.concat(pages);if($("ans").checked)o=o.concat(apages);
+    $("printArea").innerHTML=o.join("");$("pageSize").textContent="@page{size:"+(S.paper==="a4"?"A4":"letter")+" portrait;margin:10mm}";window.print();return;}
   function lay(list,lab){if(per===1)return list[0];return '<div class="g">'+list.map(function(x,i){return '<div class="cell"><b>'+lab+' '+(i+1)+'</b>'+x+'</div>';}).join('')+'</div>';}
   var head='<h3>'+th.t+'</h3><div class="nm"><span>Name: ______________________</span><span>'+LNAME[S.lv]+(per>1?' mazes':' maze')+'</span></div>';
   o.push('<div class="pp n'+per+'">'+head+lay(mz,"Maze")+'<p class="ft">Start at '+th.a+' and find the way to '+th.b+' · freenetsave.com maze maker</p></div>');
   if($("ans").checked)o.push('<div class="pp n'+per+'"><h3>Answers</h3><div class="nm"><span>'+th.t+'</span><span>'+LNAME[S.lv]+(per>1?' mazes':' maze')+'</span></div>'+lay(an,"Answer")+'<p class="ft">freenetsave.com maze maker</p></div>');
   $("printArea").innerHTML=o.join("");$("pageSize").textContent="@page{size:"+(S.paper==="a4"?"A4":"letter")+" portrait;margin:10mm}";window.print();};
 /* read link */
-try{var q=new URLSearchParams(location.search);if(q.get("l")!==null&&LEVELS[+q.get("l")])S.lv=+q.get("l");THEMES.forEach(function(t,i){if(t.k===q.get("t"))S.th=i;});if(["square","circle","heart","star","tree","round"].indexOf(q.get("s"))>=0)S.sh=q.get("s");if(+q.get("n"))S.seed=+q.get("n");
+try{var q=new URLSearchParams(location.search);if(q.get("l")!==null&&LEVELS[+q.get("l")])S.lv=+q.get("l");THEMES.forEach(function(t,i){if(t.k===q.get("t"))S.th=i;});if(["square","circle","heart","star","tree","round","letter"].indexOf(q.get("s"))>=0)S.sh=q.get("s");if(q.get("c")&&/^[A-Z0-9]$/.test(q.get("c")))S.ch=q.get("c");$("ch").value=S.ch;if(+q.get("n"))S.seed=+q.get("n");
   [["level",String(S.lv)],["theme",String(S.th)],["shape",S.sh]].forEach(function(a){[].forEach.call($(a[0]).children,function(x){x.classList.toggle("on",x.getAttribute("data-v")===a[1]);});});}catch(e){}
 window.__maze=function(){return M;};
 make(false);
