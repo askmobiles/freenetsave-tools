@@ -26,8 +26,8 @@
 .board .hint{margin:0 0 10px;text-align:center;color:#5b6b85;font-size:15px}
 .stage{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;margin:0 auto;max-width:640px}
 .stage svg{display:block;width:100%;height:auto;background:#fff;border-radius:12px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
-.bar .btn{width:auto;flex:0 1 auto}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.tbar .btn{width:auto;flex:0 1 auto}
 .btn.ghost{background:#fff;color:#1d4ed8;border:1.5px solid #c7d6f2}
 .win{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .win div{background:#fff;border-radius:18px;padding:18px 26px;font-size:24px;font-weight:800;color:#15803d;box-shadow:0 10px 40px rgba(23,32,51,.25);text-align:center;animation:pop .35s ease-out}
@@ -91,7 +91,7 @@
         <h2 id="title"></h2>
         <p class="hint" id="hint">Drag from the start, use the arrow keys, or swipe.</p>
         <div class="stage" id="stage"><div id="svgbox"></div><div class="win" id="win" hidden><div id="wintxt"></div></div></div>
-        <div class="bar"><button class="btn" type="button" id="new">🔄 New maze</button><button class="btn ghost" type="button" id="solve">💡 Show the answer</button><button class="btn ghost" type="button" id="reset">↺ Start again</button><button class="btn ghost" type="button" id="daily">📅 Today's maze</button><button class="btn ghost" type="button" id="cert">🏅 Certificate</button></div>
+        <div class="tbar"><button class="btn" type="button" id="new">🔄 New maze</button><button class="btn ghost" type="button" id="solve">💡 Show the answer</button><button class="btn ghost" type="button" id="reset">↺ Start again</button><button class="btn ghost" type="button" id="daily">📅 Today's maze</button><button class="btn ghost" type="button" id="cert">🏅 Certificate</button></div>
         <p class="timer" id="timer">⏱️ 0:00 <span id="best"></span></p>
       </div>
     </div>
