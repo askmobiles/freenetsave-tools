@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot to Dot Maker: Free Printable Connect the Dots for Kids</title>
+<meta name="description" content="Make free connect-the-dots pictures: star, heart, fish, rocket, cat, butterfly and more. Pick 10 to 70 dots, count by 1s, 2s, 5s or 10s, or use letters. Play on screen or print with the answer.">
+<link rel="canonical" href="https://tools.freenetsave.com/dot-to-dot/">
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<style>
+.dd{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.dd{grid-template-columns:1fr}.board{order:-1}}
+.opts .field{margin-bottom:14px}
+.opts label.t{display:block;font-weight:700;font-size:15px;margin-bottom:6px;color:#25324a}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:14.5px;padding:8px 12px;border:1.5px solid #dde5f2;border-radius:10px;background:#fff;cursor:pointer;font-weight:650;color:#172033}
+.seg button.on{border-color:#1d4ed8;background:#eef4ff;color:#1d4ed8}
+.pics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+@media (min-width:861px){.pics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pics button{font:inherit;background:#fff;border:1.5px solid #dde5f2;border-radius:12px;padding:6px 2px;cursor:pointer;font-size:24px;line-height:1.2}
+.pics button.on{border-color:#1d4ed8;box-shadow:0 0 0 2px #1d4ed8;background:#eef4ff}
+.board{background:#f6f8fc;border-radius:16px;padding:14px}
+.board h2{margin:0 0 4px;font-size:22px;text-align:center}
+.board .hint{margin:0 0 10px;text-align:center;color:#5b6b85;font-size:15px}
+.stage{position:relative;margin:0 auto;max-width:600px;touch-action:manipulation}
+.stage svg{display:block;width:100%;height:auto;background:#fff;border-radius:12px}
+.stage .dot{cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.bar .btn{width:auto;flex:0 1 auto}
+.btn.ghost{background:#fff;color:#1d4ed8;border:1.5px solid #c7d6f2}
+.win{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.win div{background:#fff;border-radius:18px;padding:18px 26px;font-size:24px;font-weight:800;color:#15803d;box-shadow:0 10px 40px rgba(23,32,51,.25);text-align:center;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.win div{animation:none}}
+[hidden]{display:none !important}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;margin:6px 0}
+.chk input{width:20px;height:20px}
+#printArea{display:none}
+@media print{
+  body>*:not(.wrap){display:none !important}
+  .wrap{padding:0 !important;margin:0 !important;max-width:none !important}
+  .wrap>*:not(#printArea){display:none !important}
+  #printArea{display:block;width:100%}
+  .pp{page-break-after:always;break-after:page;font-family:Arial,Helvetica,sans-serif;color:#172033;text-align:center}
+  .pp:last-child{page-break-after:auto;break-after:auto}
+}
+.pp h3{margin:0 0 2mm;font-size:20pt}
+.pp .nm{display:flex;justify-content:space-between;font-size:11pt;margin:0 0 4mm}
+.pp svg{width:100%;max-height:215mm;height:auto}
+.pp .ft{font-size:9pt;color:#5b6b85;margin:2mm 0 0}
+.guide{max-width:1240px;margin:26px auto 0;padding:0 4px;color:#25324a;font-size:16.5px;line-height:1.6}
+.guide h2{font-size:22px;margin:26px 0 10px;color:#172033}
+.guide ol,.guide ul{padding-left:22px;margin:0 0 10px}
+.guide li{margin:4px 0}
+.guide details{background:#fff;border:1px solid #dde5f2;border-radius:12px;padding:12px 16px;margin:8px 0}
+.guide summary{font-weight:700;cursor:pointer}
+.guide .rel{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.guide .rel a{display:inline-block;background:#eef4ff;color:#1d4ed8;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:650;font-size:15px}
+.embedded .guide{display:none}
+</style>
+<style id="pageSize">@page{size:letter portrait;margin:10mm}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Dot to Dot Maker","url":"https://tools.freenetsave.com/dot-to-dot/","applicationCategory":"EducationalApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"description":"Make free printable connect-the-dots pictures for kids, from 10 to 70 dots, counting by 1s, 2s, 5s, 10s or letters."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many dots should a young child start with?","acceptedAnswer":{"@type":"Answer","text":"Start with Easy (10 dots) for ages 3 to 5. Medium has 20 dots, Hard has 40 and Expert has 70."}},{"@type":"Question","name":"Can it help with skip counting?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose count by 2s, 5s or 10s and the dots are numbered that way, so kids practise skip counting while they draw."}},{"@type":"Question","name":"Can I print the answer?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tick Include the answer page. The finished picture prints on page 2."}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="hide-embed">
+    <h1>Dot to Dot Maker</h1>
+    <p class="sub">Pick a picture and how many dots. Join the dots here, or print it with the answer.</p>
+  </div>
+  <div class="card">
+    <div class="dd">
+      <div class="opts">
+        <div class="field"><label class="t">Picture</label><div class="pics" id="pics"></div></div>
+        <div class="field"><label class="t">Dots</label><div class="seg" id="level"><button type="button" data-v="10" class="on">Easy · 10</button><button type="button" data-v="20">Medium · 20</button><button type="button" data-v="40">Hard · 40</button><button type="button" data-v="70">Expert · 70</button></div></div>
+        <div class="field"><label class="t">Count by</label><div class="seg" id="count"><button type="button" data-v="1" class="on">1s</button><button type="button" data-v="2">2s</button><button type="button" data-v="5">5s</button><button type="button" data-v="10">10s</button><button type="button" data-v="abc">A B C</button></div></div>
+        <div class="field"><label class="t">Paper size</label><div class="seg" id="paper"><button type="button" class="on" data-v="letter">Letter</button><button type="button" data-v="a4">A4</button></div></div>
+        <label class="chk"><input type="checkbox" id="hide" checked> Hide the picture name (a surprise!)</label>
+        <label class="chk"><input type="checkbox" id="ans" checked> Include the answer page</label>
+        <button class="btn" type="button" id="print" style="width:100%;margin-top:8px">🖨️ Print or save as PDF</button>
+      </div>
+      <div class="board">
+        <h2 id="title"></h2>
+        <p class="hint" id="hint">Tap the dots in order to draw the picture.</p>
+        <div class="stage"><div id="svgbox"></div><div class="win" id="win" hidden><div id="wintxt"></div></div></div>
+        <div class="bar"><button class="btn" type="button" id="rand">🎲 Surprise me</button><button class="btn ghost" type="button" id="solve">💡 Show the picture</button><button class="btn ghost" type="button" id="reset">↺ Start again</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="printArea"></div>
+  <p class="note">🔒 Made in your browser. Free to print for home, school and classes.</p>
+  <div class="guide">
+    <h2>How to use it</h2>
+    <ol><li>Pick a picture, or tap <b>Surprise me</b>.</li><li>Pick how many dots: Easy has 10, Expert has 70.</li><li>Pick how to count: 1s, 2s, 5s, 10s, or the letters A to Z.</li><li>Tap the dots in order on the screen, or print the page and use a pencil.</li><li>Colour in your picture when you are done!</li></ol>
+    <h2>Which level is right?</h2>
+    <ul><li><b>Easy (10 dots):</b> ages 3 to 5, learning numbers 1 to 10.</li><li><b>Medium (20 dots):</b> ages 5 to 6.</li><li><b>Hard (40 dots):</b> ages 6 to 8.</li><li><b>Expert (70 dots):</b> ages 8 and up.</li><li><b>Count by 2s, 5s or 10s:</b> great skip counting practice for Grades 1 to 3.</li></ul>
+    <h2>Common questions</h2>
+    <details><summary>Why does A B C stop at 26 dots?</summary><p>There are 26 letters, so letters work with Easy and Medium. For more dots, pick numbers.</p></details>
+    <details><summary>Where do the pictures come from?</summary><p>We drew all the pictures ourselves. You are free to print them for home, school and classes.</p></details>
+    <details><summary>How do I save it as a PDF?</summary><p>Press Print, then choose <b>Save as PDF</b> (or Microsoft Print to PDF) as the printer.</p></details>
+    <h2>More free tools</h2>
+    <ul class="rel"><li><a href="https://tools.freenetsave.com/kids/">Kids activities</a></li><li><a href="https://tools.freenetsave.com/maze-maker/">Maze maker</a></li><li><a href="https://tools.freenetsave.com/origami/">Origami maker</a></li><li><a href="https://tools.freenetsave.com/word-search/">Word search maker</a></li><li><a href="https://math.freenetsave.com/">Math practice</a></li></ul>
+  </div>
+</div>
+<script src="../assets/embed.js?v=14"></script>
+<script>
+(function(){
+var P=[
+["star","⭐","Star","M50 6 L61 38 L95 38 L68 58 L78 92 L50 72 L22 92 L32 58 L5 38 L39 38 Z"],
+["heart","❤️","Heart","M50 88 C20 66 5 48 12 30 C19 13 42 12 50 30 C58 12 81 13 88 30 C95 48 80 66 50 88 Z"],
+["fish","🐟","Fish","M8 50 C22 26 58 22 74 44 L93 28 L88 50 L93 72 L74 56 C58 78 22 74 8 50 Z"],
+["house","🏠","House","M14 92 L14 46 L50 14 L86 46 L86 92 L60 92 L60 66 L40 66 L40 92 Z"],
+["rocket","🚀","Rocket","M50 4 C66 20 69 42 66 64 L82 80 L82 94 L62 84 L38 84 L18 94 L18 80 L34 64 C31 42 34 20 50 4 Z"],
+["cat","🐱","Cat","M22 90 C10 72 12 46 20 36 L17 8 L38 24 C46 21 54 21 62 24 L83 8 L80 36 C88 46 90 72 78 90 Z"],
+["butterfly","🦋","Butterfly","M50 32 C40 6 6 6 8 30 C10 47 34 49 47 50 C34 52 12 62 18 80 C24 95 45 82 50 62 C55 82 76 95 82 80 C88 62 66 52 53 50 C66 49 90 47 92 30 C94 6 60 6 50 32 Z"],
+["boat","⛵","Sailboat","M26 90 L12 70 L47 70 L47 6 L82 62 L53 62 L53 70 L88 70 L74 90 Z"],
+["tree","🎄","Tree","M50 4 L70 34 L60 34 L79 60 L66 60 L86 86 L56 86 L56 97 L44 97 L44 86 L14 86 L34 60 L21 60 L40 34 L30 34 Z"],
+["crown","👑","Crown","M10 84 L10 28 L30 54 L50 16 L70 54 L90 28 L90 84 Z"],
+["moon","🌙","Moon","M60 6 C30 10 11 34 14 58 C17 83 45 97 71 89 C83 85 91 77 95 66 C70 78 42 68 38 45 C35 28 45 13 60 6 Z"],
+["car","🚗","Car","M6 72 L6 56 L21 52 L32 34 L68 34 L80 52 L94 56 L94 72 L81 72 C81 60 66 60 66 72 L34 72 C34 60 19 60 19 72 Z"],
+["turtle","🐢","Turtle","M12 66 C15 41 33 28 51 28 C70 28 84 40 86 58 L95 55 C99 61 96 67 88 67 L80 69 L84 80 L73 80 L69 71 L35 71 L30 80 L19 80 L23 69 Z"],
+["bird","🐦","Bird","M8 56 C18 40 34 35 48 40 L63 22 L60 42 C71 40 81 37 94 33 C87 48 73 59 58 63 L50 78 L45 64 C29 67 17 63 8 56 Z"],
+["apple","🍎","Apple","M50 28 C40 17 13 20 13 50 C13 77 35 94 50 86 C65 94 87 77 87 50 C87 20 60 17 50 28 C49 18 53 9 61 4"],
+["umbrella","☂️","Umbrella","M7 52 C9 22 30 7 50 7 C70 7 91 22 93 52 C86 45 76 45 71 52 C65 45 56 45 51 52 L51 86 C51 96 37 96 37 86"]
+];
+function $(i){return document.getElementById(i);}
+var cur=0,N=10,cnt="1",paper="letter",pts=[],done=0,solved=false;
+var tmp=document.createElementNS("http://www.w3.org/2000/svg","path");
+var hold=document.createElementNS("http://www.w3.org/2000/svg","svg");hold.setAttribute("width","0");hold.setAttribute("height","0");hold.style.position="absolute";hold.appendChild(tmp);document.body.appendChild(hold);
+function sample(d,n){
+  tmp.setAttribute("d",d);var L=tmp.getTotalLength(),M=800,ds=[],i;
+  for(i=0;i<=M;i++){var q=tmp.getPointAtLength(L*i/M);ds.push([q.x,q.y,L*i/M]);}
+  var closed=/z\s*$/i.test(d),ang=[0],corn=[0];
+  for(i=1;i<M;i++){var a=ds[i-5<0?0:i-5],b=ds[i],c=ds[i+5>M?M:i+5];
+    var a1=Math.atan2(b[1]-a[1],b[0]-a[0]),a2=Math.atan2(c[1]-b[1],c[0]-b[0]),t=Math.abs(a2-a1);if(t>Math.PI)t=2*Math.PI-t;ang.push(t);}
+  ang.push(0);
+  for(i=1;i<M;i++){if(ang[i]<0.6)continue;var mx=true;for(var k=Math.max(1,i-12);k<=Math.min(M-1,i+12);k++)if(ang[k]>ang[i]||(ang[k]===ang[i]&&k<i)){mx=false;break;}
+    if(!mx)continue;var lp=ds[corn[corn.length-1]];if(Math.hypot(ds[i][0]-lp[0],ds[i][1]-lp[1])<4)continue;
+    if(closed&&Math.hypot(ds[i][0]-ds[0][0],ds[i][1]-ds[0][1])<4)continue;corn.push(i);}
+  if(!closed)corn.push(M);
+  // keep corners (up to n), then fill the rest by arc length
+  if(corn.length>n)corn=corn.filter(function(_,k){return k%Math.ceil(corn.length/n)===0;});
+  var ends=corn.slice();ends.push(closed?M:corn[corn.length-1]);
+  var segs=[],tot=0;for(i=0;i<corn.length;i++){var s0=corn[i],s1=i+1<corn.length?corn[i+1]:(closed?M:null);if(s1===null)break;var len=ds[s1][2]-ds[s0][2];segs.push([s0,s1,len]);tot+=len;}
+  var extra=n-corn.length,alloc=segs.map(function(s){return s[2]/tot*extra;}),got=alloc.map(Math.floor),left=extra-got.reduce(function(a,b){return a+b;},0);
+  var ord=alloc.map(function(v,k){return[v-got[k],k];}).sort(function(a,b){return b[0]-a[0];});for(i=0;i<left;i++)got[ord[i][1]]++;
+  var out=[];
+  segs.forEach(function(s,k){out.push(ds[s[0]]);for(var j=1;j<=got[k];j++){var at=ds[s[0]][2]+s[2]*j/(got[k]+1);var q=tmp.getPointAtLength(at);out.push([q.x,q.y]);}});
+  if(!closed)out.push(ds[M]);
+  return {p:out.slice(0,n).map(function(v){return[+v[0].toFixed(1),+v[1].toFixed(1)];}),closed:closed};}
+function label(i){if(cnt==="abc")return String.fromCharCode(65+i);var st=+cnt;return String(st===1?i+1:st*(i+1));}
+var S;
+function build(){
+  if(cnt==="abc"&&N>26){cnt="1";[].forEach.call($("count").children,function(x){x.classList.toggle("on",x.getAttribute("data-v")==="1");});}
+  S=sample(P[cur][3],N);pts=S.p;done=0;solved=false;draw();}
+function svg(mode,forPrint){
+  var r=N>40?1.1:N>20?1.35:1.6,fs=N>40?2.6:N>20?3.1:3.8,cx=0,cy=0,o=[];
+  pts.forEach(function(p){cx+=p[0];cy+=p[1];});cx/=pts.length;cy/=pts.length;
+  o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 112" font-family="Arial,Helvetica,sans-serif">');
+  var upto=mode==="ans"?pts.length:done;
+  if(upto>1||mode==="ans"){var d="M"+pts[0].join(" ");for(var i=1;i<upto;i++)d+=" L"+pts[i].join(" ");if(mode==="ans"&&S.closed)d+=" Z";if(mode!=="ans"&&upto===pts.length&&S.closed)d+=" L"+pts[0].join(" ");
+    o.push('<path d="'+d+'" fill="'+(mode==="ans"||(upto===pts.length&&S.closed)?"#fde68a":"none")+'" stroke="#1d4ed8" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>');}
+  pts.forEach(function(p,i){
+    var prev=pts[(i-1+pts.length)%pts.length],next=pts[(i+1)%pts.length];
+    var nx=-(next[1]-prev[1]),ny=next[0]-prev[0],l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
+    if((p[0]-cx)*nx+(p[1]-cy)*ny<0){nx=-nx;ny=-ny;}
+    var lx=p[0]+nx*(r+fs*0.75),ly=p[1]+ny*(r+fs*0.75)+fs*0.35;
+    var on=mode==="play"&&i<done,nextOne=mode==="play"&&i===done;
+    o.push('<g class="dot" data-i="'+i+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(forPrint?r*0.8:r*2.6)+'" fill="transparent"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+(on?"#1d4ed8":nextOne?"#f97316":"#172033")+'"/>'+(i===0?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r+1)+'" fill="none" stroke="#15803d" stroke-width="0.5"/>':'')+'<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="'+fs+'" text-anchor="middle" fill="'+(i===0?"#15803d":"#172033")+'" font-weight="'+(i===0?700:400)+'">'+label(i)+'</text></g>');});
+  o.push('</svg>');return o.join("");}
+function draw(){
+  var hide=$("hide").checked&&!solved&&done<pts.length;
+  $("title").textContent=hide?"What will it be? 🤔":P[cur][1]+" "+P[cur][2];
+  $("svgbox").innerHTML=svg(solved?"ans":"play");
+  $("win").hidden=!(done===pts.length&&!solved);
+  if(done===pts.length)$("wintxt").textContent="🎉 It's a "+P[cur][2].toLowerCase()+"!";
+  $("hint").textContent=done===0?"Start at the green "+label(0)+", then tap the dots in order.":done<pts.length?"Next: "+label(done):"Well done! Print it and colour it in.";
+  [].forEach.call($("pics").children,function(b,i){b.classList.toggle("on",i===cur);});}
+$("svgbox").addEventListener("click",function(e){var g=e.target.closest(".dot");if(!g||solved)return;var i=+g.getAttribute("data-i");if(i===done&&done<pts.length){done++;draw();}else if(i!==done){$("hint").textContent="Find "+label(done)+" next (the orange dot).";}});
+$("pics").innerHTML=P.map(function(p,i){return'<button type="button" data-i="'+i+'" aria-label="'+p[2]+'">'+p[1]+'</button>';}).join("");
+$("pics").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=+b.getAttribute("data-i");build();save();});
+function segs(id,cb){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(id==="count"&&b.getAttribute("data-v")==="abc"&&N>26){$("hint").textContent="A B C works with Easy or Medium (26 letters).";return;}[].forEach.call($(id).children,function(x){x.classList.toggle("on",x===b);});cb(b.getAttribute("data-v"));});}
+segs("level",function(v){N=+v;build();save();});segs("count",function(v){cnt=v;draw();save();});segs("paper",function(v){paper=v;});
+$("hide").onchange=draw;
+$("rand").onclick=function(){var k;do{k=Math.floor(Math.random()*P.length);}while(k===cur&&P.length>1);cur=k;$("hide").checked=true;build();save();};
+$("solve").onclick=function(){solved=!solved;$("solve").textContent=solved?"✏️ Back to the dots":"💡 Show the picture";draw();};
+$("reset").onclick=function(){done=0;solved=false;$("solve").textContent="💡 Show the picture";draw();};
+function save(){try{history.replaceState(null,"","?p="+P[cur][0]+"&n="+N+"&c="+cnt);}catch(e){}}
+$("print").onclick=function(){
+  var hide=$("hide").checked,t=hide?"Connect the dots: what is it?":"Connect the dots: "+P[cur][2],out=[];
+  out.push('<div class="pp"><h3>'+t+'</h3><div class="nm"><span>Name: ______________________</span><span>Start at '+label(0)+' · end at '+label(pts.length-1)+'</span></div>'+svg("print",1)+'<p class="ft">Join the dots in order, then colour it in · freenetsave.com</p></div>');
+  if($("ans").checked)out.push('<div class="pp"><h3>Answer: '+P[cur][1]+' '+P[cur][2]+'</h3>'+svg("ans",1)+'<p class="ft">freenetsave.com</p></div>');
+  $("printArea").innerHTML=out.join("");
+  $("pageSize").textContent="@page{size:"+(paper==="a4"?"A4":"letter")+" portrait;margin:10mm}";
+  window.print();};
+var q=location.search;function qp(k){var m=q.match(new RegExp("[?&]"+k+"=([a-z0-9]+)"));return m?m[1]:null;}
+var qi=P.map(function(p){return p[0];}).indexOf(qp("p"));if(qi>=0)cur=qi;
+var qn=+qp("n");if([10,20,40,70].indexOf(qn)>=0)N=qn;
+var qc=qp("c");if(["1","2","5","10","abc"].indexOf(qc)>=0)cnt=qc;
+[].forEach.call($("level").children,function(x){x.classList.toggle("on",+x.getAttribute("data-v")===N);});
+[].forEach.call($("count").children,function(x){x.classList.toggle("on",x.getAttribute("data-v")===cnt);});
+build();
+window.__dots=function(){return{pts:pts,N:N,done:done};};
+})();
+</script>
+</body>
+</html>
