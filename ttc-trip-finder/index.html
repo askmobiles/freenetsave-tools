@@ -9,40 +9,74 @@
 <link rel="stylesheet" href="../assets/style.css?v=9">
 <style>
   [hidden]{display:none !important}
-  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .btnrow .btn{width:auto;flex:1;min-width:130px}
-  .btn.line{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
-  .lead{color:var(--muted);font-size:15px;margin:0 0 12px}
-  .pick{position:relative}
-  .sug{position:absolute;left:0;right:0;top:100%;z-index:20;background:#fff;border:1.5px solid var(--brand);border-radius:10px;margin-top:4px;max-height:260px;overflow-y:auto;box-shadow:0 8px 24px rgba(23,32,51,.14)}
-  .sug button{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;padding:10px 12px;border:0;border-bottom:1px solid #eef2f8;background:#fff;color:inherit;cursor:pointer}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .tf{max-width:760px;margin:0 auto}
+  .sbox{background:linear-gradient(160deg,#1d4ed8,#1e3a8a);border-radius:20px;padding:18px 16px 16px;color:#fff;box-shadow:0 10px 30px rgba(29,78,216,.25)}
+  .sbox .lead{color:#dce7ff;font-size:14.5px;margin:0 0 12px}
+  .ft{position:relative;background:#fff;border-radius:14px;padding:4px 56px 4px 0;color:#172033}
+  .pick{position:relative;display:flex;align-items:center}
+  .pick .dot{flex:0 0 40px;display:flex;justify-content:center}
+  .pick .dot i{width:12px;height:12px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px #dcfce7}
+  .pick.to .dot i{background:#ef4444;box-shadow:0 0 0 4px #fee2e2;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+  .pick label{position:absolute;left:40px;top:6px;font-size:11.5px;font-weight:700;color:#5b6b85;letter-spacing:.02em}
+  .pick input{flex:1;min-width:0;border:0 !important;outline:0;box-shadow:none !important;background:transparent;font:inherit;font-size:17px;font-weight:600;padding:24px 6px 10px 0 !important;color:#172033;width:100%}
+  .pick input::placeholder{color:#9aa8bf;font-weight:500}
+  .ft .sep{height:1px;background:#e6ecf5;margin-left:40px}
+  .ft:before{content:"";position:absolute;left:19.5px;top:42px;bottom:42px;border-left:2px dotted #b7c4d9}
+  .swap{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1.5px solid #dde5f2;background:#fff;color:#1d4ed8;font-size:20px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .swap:hover{background:#eef4ff}
+  .sug{position:absolute;left:0;right:-50px;top:100%;z-index:30;background:#fff;border:1.5px solid #1d4ed8;border-radius:12px;margin-top:4px;max-height:280px;overflow-y:auto;box-shadow:0 12px 30px rgba(23,32,51,.2)}
+  .sug button{display:block;width:100%;text-align:left;font:inherit;font-size:16px;padding:12px 14px;border:0;border-bottom:1px solid #eef2f8;background:#fff;color:#172033;cursor:pointer}
   .sug button:hover,.sug button:focus{background:#eef4ff;outline:0}
-  .sug small{color:var(--muted)}
-  .swap{align-self:flex-end;justify-self:start;flex:0 0 auto;width:auto;font:inherit;font-weight:700;border:1.5px solid #cfd8e6;background:#fff;border-radius:10px;padding:11px 12px;cursor:pointer;white-space:nowrap}
-  .trip{border:1.5px solid #dde5f2;border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
-  .trip .hd{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
-  .trip .tm{font-size:21px;font-weight:800}
-  .trip .du{color:var(--muted);font-weight:600}
-  .trip .tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 9px;background:#e8f6ec;color:#17603a}
-  .trip .tag.ch{background:#fff1d6;color:#7a4b00}
-  .leg{margin:8px 0 0;padding-left:12px;border-left:4px solid #9bb7e8;font-size:15px}
-  .leg.train{border-left-color:#3b7a57}
-  .leg b{font-weight:700}
-  .wait{margin:8px 0 0;font-size:14.5px;color:#7a4b00;font-weight:600}
-  .msg{padding:12px 14px;border-radius:10px;background:#fff7e0;border:1px solid #f0d58a;margin-top:12px;font-size:15px}
-  .legal{font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.5}
-  .saved{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
-  .saved b{font-size:14px;color:var(--muted);width:100%}
-  .chip{display:inline-flex;align-items:center;border:1.5px solid #cfd8e6;border-radius:999px;background:#f4f8ff;overflow:hidden}
-  .chip button{font:inherit;font-size:14.5px;font-weight:600;border:0;background:none;color:inherit;padding:8px 12px;cursor:pointer}
-  .chip button.x{padding:8px 11px 8px 4px;color:var(--muted)}
-  .chip button:hover{background:#e3edff}
-  .linkbtn{font:inherit;font-size:14px;border:0;background:none;color:var(--brand);text-decoration:underline;cursor:pointer;padding:6px 4px}
-  h2.sm{font-size:19px;margin:20px 0 4px}
-  .leg.sub{border-left-color:#c9b400}.leg.car{border-left-color:#d6262b}.leg.walk{border-left-color:#b9c3d3;border-left-style:dashed;color:#3d4a60}
-  .rt{display:inline-block;min-width:30px;text-align:center;font-weight:800;font-size:13px;border-radius:6px;padding:1px 6px;margin-right:6px;color:#fff;background:#d6262b}
-  .sum{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;font-size:13px;color:var(--muted)}
-  @media (max-width:560px){.trip .tm{font-size:19px}}
+  .sug small{color:#5b6b85}
+  .when{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:10px}
+  .when .w{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:6px 10px}
+  .when label{display:block;font-size:11.5px;font-weight:700;color:#c7d6ff}
+  .when input{width:100%;border:0 !important;background:transparent !important;color:#fff;font:inherit;font-size:16px;font-weight:700;padding:2px 0 !important;box-shadow:none !important;color-scheme:dark;min-width:0}
+  .nowb{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;border-radius:12px;font:inherit;font-weight:700;font-size:14.5px;padding:0 14px;cursor:pointer}
+  .gob{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;background:#f97316;color:#fff;font:inherit;font-size:18px;font-weight:800;padding:15px;cursor:pointer;box-shadow:0 6px 16px rgba(249,115,22,.35)}
+  .gob:hover{background:#ea580c}
+  .saved{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none}
+  .saved b{display:none}
+  .chip{flex:0 0 auto;display:inline-flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff}
+  .chip button{font:inherit;font-size:14px;font-weight:650;border:0;background:none;color:inherit;padding:8px 6px 8px 12px;cursor:pointer;white-space:nowrap}
+  .chip button.x{padding:8px 10px 8px 4px;opacity:.75}
+  .linkbtn{flex:0 0 auto;font:inherit;font-size:13.5px;border:0;background:none;color:#c7d6ff;text-decoration:underline;cursor:pointer;padding:6px 4px;white-space:nowrap}
+  #out{margin-top:16px}
+  h2.sm{font-size:19px;margin:6px 0 2px;color:#172033}
+  .rlead{color:#5b6b85;font-size:14.5px;margin:0 0 6px}
+  .trip{background:#fff;border:1px solid #e2e8f2;border-radius:16px;padding:14px 14px 12px;margin:10px 0;box-shadow:0 2px 8px rgba(23,32,51,.05)}
+  .trip .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .trip .tm{font-size:21px;font-weight:800;color:#172033;letter-spacing:-.01em}
+  .trip .tm span{color:#9aa8bf;font-weight:600;margin:0 4px}
+  .trip .du{margin-left:auto;font-weight:800;color:#1d4ed8;font-size:15px}
+  .trip .tag{font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 9px;background:#dcfce7;color:#166534}
+  .trip .tag.ch{background:#ffedd5;color:#9a3412}
+  .legs{margin-top:10px;position:relative}
+  .leg{position:relative;padding:0 0 10px 30px;font-size:15px;color:#25324a}
+  .leg:before{content:"";position:absolute;left:9px;top:8px;bottom:0;width:4px;border-radius:4px;background:#3b82f6}
+  .leg.train:before{background:#16a34a}
+  .leg .st{position:relative;display:flex;gap:8px;align-items:baseline;margin:2px 0}
+  .leg .st:before{content:"";position:absolute;left:-26px;top:5px;width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid #3b82f6}
+  .leg.train .st:before{border-color:#16a34a}
+  .leg .st b{min-width:72px;font-weight:800;color:#172033;font-size:14.5px}
+  .leg .rt{display:inline-flex;align-items:center;gap:6px;margin:4px 0;font-size:13.5px;color:#5b6b85}
+  .leg .rt em{font-style:normal;font-weight:800;font-size:12.5px;color:#fff;background:#3b82f6;border-radius:6px;padding:2px 7px}
+  .leg.train .rt em{background:#16a34a}
+  .wait{margin:0 0 10px 30px;font-size:14px;color:#9a3412;font-weight:700;background:#fff7ed;border-radius:10px;padding:7px 10px}
+  .msg{padding:14px;border-radius:14px;background:#fff7e0;border:1px solid #f0d58a;font-size:15px}
+  .more{display:block;width:100%;border:1.5px solid #1d4ed8;background:#fff;color:#1d4ed8;border-radius:14px;font:inherit;font-weight:800;font-size:16px;padding:12px;cursor:pointer;margin-top:6px}
+  .more[disabled]{border-color:#16a34a;color:#16a34a;cursor:default}
+  .about{margin-top:18px;background:#f6f8fc;border-radius:14px;padding:12px 14px;font-size:13.5px;color:#5b6b85;line-height:1.5}
+  .about summary{font-weight:700;color:#25324a;cursor:pointer;font-size:14.5px}
+  .about p{margin:8px 0 0}
+  .cover{font-size:13px;color:#5b6b85;margin:10px 2px 0;text-align:center}
+  .rtc{display:inline-block;white-space:nowrap;min-width:30px;text-align:center;font-weight:800;font-size:12.5px;border-radius:6px;padding:2px 7px;margin-right:6px;color:#fff;background:#d6262b}
+  .leg.sub:before{background:#c9b400}.leg.sub .st:before{border-color:#c9b400}
+  .leg.car:before{background:#d6262b}.leg.car .st:before{border-color:#d6262b}
+  .leg.walk{color:#3d4a60;padding-bottom:12px}.leg.walk:before{background:none;border-left:3px dotted #9aa8bf;width:0;left:10px}
+  .sum{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:8px;font-size:13px;color:#5b6b85}
+  @media (max-width:420px){.trip .tm{font-size:19px}.when{grid-template-columns:1fr 1fr}.nowb{grid-column:1/-1;padding:9px}}
 </style>
 </head>
 <body>
@@ -51,31 +85,32 @@
     <h1>TTC Trip Finder</h1>
     <p class="sub">Scheduled subway, streetcar and bus trips in Toronto, with changes and short walks. Unofficial.</p>
   </div>
-  <div class="card">
+  <div class="tf">
+  <div class="sbox">
     <div class="saved" id="saved" hidden></div>
-    <p class="lead">Type a station, stop or street corner and choose it from the list. Leave "To" empty to see the next departures from one stop.</p>
-    <div class="row">
-      <div class="field pick"><label for="from">From</label><input id="from" type="text" autocomplete="off" placeholder="e.g. Union Station or Finch Ave at Yonge"><div class="sug" id="sfrom" hidden></div></div>
-      <div class="field pick"><label for="to">To</label><input id="to" type="text" autocomplete="off" placeholder="e.g. Kennedy Station"><div class="sug" id="sto" hidden></div></div>
-      <button type="button" class="swap" id="swap" aria-label="Swap From and To">⇅ Swap</button>
+    <p class="lead">Type a station, stop or street corner, then pick it from the list. Leave "To" empty to see the next departures.</p>
+    <div class="ft">
+      <div class="pick"><span class="dot"><i></i></span><label for="from">FROM</label><input id="from" type="text" autocomplete="off" placeholder="e.g. Union Station or Finch Ave at Yonge"><div class="sug" id="sfrom" hidden></div></div>
+      <div class="sep"></div>
+      <div class="pick to"><span class="dot"><i></i></span><label for="to">TO</label><input id="to" type="text" autocomplete="off" placeholder="e.g. Kennedy Station"><div class="sug" id="sto" hidden></div></div>
+      <button type="button" class="swap" id="swap" aria-label="Swap From and To">⇅</button>
     </div>
-    <div class="row">
-      <div class="field"><label for="d">Date</label><input id="d" type="date"></div>
-      <div class="field"><label for="t">Leave at or after</label><input id="t" type="time"></div>
+    <div class="when">
+      <div class="w"><label for="d">DATE</label><input id="d" type="date"></div>
+      <div class="w"><label for="t">LEAVE AFTER</label><input id="t" type="time"></div>
+      <button type="button" class="nowb" id="now">🕒 Now</button>
     </div>
-    <div class="btnrow">
-      <button type="button" class="btn" id="go">Find trips</button>
-      <button type="button" class="btn line" id="now">Use the time now</button>
-    </div>
-    <div id="out" aria-live="polite"></div>
-    <div class="btnrow" id="saverow" hidden><button type="button" class="btn line" id="save">☆ Save this route on this device</button></div>
-    <div class="btnrow" id="morerow" hidden><button type="button" class="btn line" id="more">Show later trips</button></div>
-    <p class="legal" id="cover"></p>
-    <p class="legal"><b>Scheduled times only.</b> This page does not know about delays, diversions, closures or shuttle buses. Walking times are estimates. Check TTC service updates before you travel. This page is not made, approved or endorsed by the TTC.<br>
-    Contains information licensed under the Open Government Licence – Toronto.</p>
-    <p class="legal">For GO trains and GO buses, use the <a href="../train-bus-trip-finder/">regional train and bus trip finder</a>.</p>
+    <button type="button" class="gob" id="go">Find trips</button>
   </div>
-  <p class="note">🔒 Works in your browser. Nothing you type is sent anywhere. Routes you save stay only on this device until you clear them.<br>
+  <p class="cover" id="cover"></p>
+  <div id="out" aria-live="polite"></div>
+  <div id="saverow" hidden><button type="button" class="more" id="save">☆ Save this route on this device</button></div>
+  <div id="morerow" hidden><button type="button" class="more" id="more">Show later trips</button></div>
+  <p class="cover">For GO trains and GO buses, use the <a href="../train-bus-trip-finder/">regional train and bus trip finder</a>.</p>
+  <details class="about"><summary>About these times</summary><p><b>Scheduled times only.</b> This page does not know about delays, diversions, closures or shuttle buses. Walking times are estimates. Check TTC service updates before you travel. This page is not made, approved or endorsed by the TTC.<br>
+    Contains information licensed under the Open Government Licence – Toronto.</p></details>
+</div>
+  <p class="note" style="text-align:center">🔒 Works in your browser. Nothing you type is sent anywhere. Routes you save stay only on this device until you clear them.<br>
     <a href="https://freenetsave.com/" target="_top">freenetsave.com</a> · free online tools</p>
 </div>
 <script src="../assets/embed.js?v=14"></script>
@@ -142,22 +177,22 @@ function csa(A,B,t0,T,dep,arr,fr,to,tr,ix,ord){var N=D.places.length,K=5,R=[],be
   return {legs:legs,dep:legs[0].dep,arr:legs[legs.length-1].arr,ch:rides.length-1,walk:legs.reduce(function(s,l){return s+(l.walk?l.w:0);},0),firstRide:rides[0].dep};}
 function rname(ri){var r=D.routes[ri];return (r[2]===1||/^Line /.test(r[1]))?r[1]:(r[2]===0?"Streetcar ":"Bus ")+r[0]+" "+r[1];}
 function head(p){var h=D.patterns[p][1],m=h.match(/towards\s+(.*)$/i);return m?m[1]:h;}
-function chip(ri){var r=D.routes[ri];return '<span class="rt" style="background:#'+(r[3]||"d6262b")+';color:#'+(/^(D5C82B|FFFFFF|FFD700)$/i.test(r[3])?"172033":"fff")+'">'+esc((r[2]===1||/^Line /.test(r[1]))?r[1].replace(/^Line (\d+).*/,"Line $1"):r[0])+'</span>';}
+function chip(ri){var r=D.routes[ri];return '<span class="rtc" style="background:#'+(r[3]||"d6262b")+';color:#'+(/^(D5C82B|FFFFFF|FFD700)$/i.test(r[3])?"172033":"fff")+'">'+esc((r[2]===1||/^Line /.test(r[1]))?r[1].replace(/^Line (\d+).*/,"Line $1"):r[0])+'</span>';}
 function legHtml(l){if(l.walk)return '<div class="leg walk">🚶 Walk about '+l.w+' min to <b>'+esc(D.places[l.b][0])+'</b></div>';
-  var ri=D.patterns[l.p][0],ty=D.routes[ri][2];return '<div class="leg'+(ty===1?" sub":ty===0?" car":"")+'">'+chip(ri)+'<b>'+esc(rname(ri))+'</b> toward '+esc(head(l.p))+'<br>'+hm(l.dep)+' board at '+esc(D.places[l.a][0])+'<br>'+hm(l.arr)+' get off at '+esc(D.places[l.b][0])+' <small style="color:var(--muted)">· '+(l.stops-1>0?(l.stops-1)+' stop'+(l.stops>2?"s":"")+" in between":"next stop")+'</small></div>';}
-function card(o){if(o.list)return '<div class="trip"><div class="hd"><span class="tm">'+hm(o.dep)+'</span><span class="du">'+chip(o.ri)+esc(rname(o.ri))+'</span></div><div class="leg">toward <b>'+esc(head(o.p))+'</b> · last stop '+esc(D.places[o.end][0])+' at '+hm(o.arr)+'</div></div>';
-  var rides=o.legs.filter(function(l){return !l.walk;}),h='<div class="trip"><div class="hd"><span class="tm">'+hm(o.dep)+' → '+hm(o.arr)+'</span><span class="du">'+dur(o.arr-o.dep)+'</span><span class="tag'+(o.ch?" ch":"")+'">'+(rides.length?(o.ch?o.ch+" change"+(o.ch>1?"s":""):"Direct"):"Walk only")+'</span></div>';
+  var ri=D.patterns[l.p][0],ty=D.routes[ri][2];return '<div class="leg'+(ty===1?" sub":ty===0?" car":"")+'"><div class="st"><b>'+hm(l.dep)+'</b><span>'+esc(D.places[l.a][0])+'</span></div><div class="rt">'+chip(ri)+esc(rname(ri))+' · to '+esc(head(l.p))+' · '+(l.stops-1>0?(l.stops-1)+' stop'+(l.stops>2?"s":""):"next stop")+'</div><div class="st"><b>'+hm(l.arr)+'</b><span>'+esc(D.places[l.b][0])+'</span></div></div>';}
+function card(o){if(o.list)return '<div class="trip"><div class="hd"><span class="tm">'+hm(o.dep)+'</span><span class="du">'+chip(o.ri)+esc(rname(o.ri))+'</span></div><div class="rlead" style="margin-top:6px">toward <b>'+esc(head(o.p))+'</b> · last stop '+esc(D.places[o.end][0])+' at '+hm(o.arr)+'</div></div>';
+  var rides=o.legs.filter(function(l){return !l.walk;}),h='<div class="trip"><div class="hd"><span class="tm">'+hm(o.dep)+'<span>→</span>'+hm(o.arr)+'</span><span class="tag'+(o.ch?" ch":"")+'">'+(rides.length?(o.ch?o.ch+" change"+(o.ch>1?"s":""):"Direct"):"Walk only")+'</span><span class="du">'+dur(o.arr-o.dep)+'</span></div><div class="legs">';
   h+='<div class="sum">'+rides.map(function(l){return chip(D.patterns[l.p][0]);}).join("→ ")+(o.walk?' · 🚶 '+o.walk+' min walking':'')+'</div>';
   var prev=null;o.legs.forEach(function(l){if(!l.walk&&prev&&!prev.walk){var w=l.dep-prev.arr;h+='<div class="wait">Change at '+esc(D.places[l.a][0])+' · wait '+dur(w)+(w<3?" (short, be ready)":"")+'</div>';}
     else if(!l.walk&&prev&&prev.walk&&o.legs.indexOf(prev)>0){var w2=l.dep-prev.arr;if(w2>0)h+='<div class="wait">Wait '+dur(w2)+' at '+esc(D.places[l.a][0])+'</div>';}
-    h+=legHtml(l);prev=l;});return h+'</div>';}
+    h+=legHtml(l);prev=l;});return h+'</div></div>';}
 function departures(A,date,t0){var T=dayTrips(date,t0,t0+90),out=[];T.forEach(function(t){var pl=D.patterns[t.p][2];for(var j=0;j<pl.length-1;j++)if(pl[j]===A){var d=t.st+t.c[j];if(d>=t0&&d<=t0+90)out.push({list:true,dep:d,arr:t.st+t.c[pl.length-1],p:t.p,ri:D.patterns[t.p][0],end:pl[pl.length-1]});}});out.sort(function(a,b){return a.dep-b.dep;});return out;}
 
 function getS(){try{var v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}}
 function putS(v){try{if(v.length)localStorage.setItem(KEY,JSON.stringify(v));else localStorage.removeItem(KEY);return true;}catch(e){return false;}}
 function idx(nm){if(!nm)return -1;for(var i=0;i<D.places.length;i++)if(D.places[i][0]===nm)return i;return -2;}
 function drawS(){var v=getS(),box=E("saved");if(!v.length){box.hidden=true;box.innerHTML="";return;}
-  box.innerHTML="<b>Your saved routes (up to 4, kept only on this device)</b>"+v.map(function(r,i){return '<span class="chip"><button type="button" data-go="'+i+'">'+esc(r[0])+(r[1]?" → "+esc(r[1]):" · departures")+'</button><button type="button" class="x" data-rm="'+i+'" aria-label="Remove this saved route">✕</button></span>';}).join("")+'<button type="button" class="linkbtn" id="clr">Clear all</button>';box.hidden=false;}
+  box.innerHTML="<b>Saved</b>"+v.map(function(r,i){return '<span class="chip"><button type="button" data-go="'+i+'">'+esc(r[0])+(r[1]?" → "+esc(r[1]):" · departures")+'</button><button type="button" class="x" data-rm="'+i+'" aria-label="Remove this saved route">✕</button></span>';}).join("")+'<button type="button" class="linkbtn" id="clr">Clear all</button>';box.hidden=false;}
 function saveBtn(){var b=E("save");if(!last){E("saverow").hidden=true;return;}var has=getS().some(function(r){return r[0]===last[0]&&r[1]===last[1];});E("saverow").hidden=false;b.textContent=has?"★ Saved on this device":"☆ Save this route on this device";b.disabled=has;}
 function render(){E("out").innerHTML=E("out").dataset.head+all.slice(0,shown).map(card).join("");E("morerow").hidden=shown>=all.length;}
 function say(m){last=null;saveBtn();E("out").dataset.head="";E("out").innerHTML='<div class="msg">'+m+'</div>';E("morerow").hidden=true;}
@@ -172,8 +207,8 @@ function find(){if(!D){say("The schedule is still loading. Try again in a moment
   var q=t.split(":"),t0=q[0]*60+ +q[1];E("out").innerHTML='<div class="msg">Finding trips…</div>';
   setTimeout(function(){all=B<0?departures(A,date,t0):search(A,B,date,t0);
     if(!all.length){say(B<0?"No departures from <b>"+esc(D.places[A][0])+"</b> in the 90 minutes after "+hm(t0)+".":"No trip found in the 4 hours after "+hm(t0)+". Try a different time, or a nearby station or main street stop.");return;}
-    E("out").dataset.head='<h2 class="sm">'+(B<0?"Next departures from "+esc(D.places[A][0]):esc(D.places[A][0])+" to "+esc(D.places[B][0]))+'</h2><p class="lead">'+niceDate(date)+", from "+hm(t0)+" · "+all.length+(B<0?" departure":" choice")+(all.length>1?"s":"")+" found</p>";
-    shown=B<0?12:MAXT;render();last=[D.places[A][0],B<0?"":D.places[B][0]];saveBtn();},20);}
+    E("out").dataset.head='<h2 class="sm">'+(B<0?"Next departures from "+esc(D.places[A][0]):esc(D.places[A][0])+" to "+esc(D.places[B][0]))+'</h2><p class="rlead">'+niceDate(date)+", from "+hm(t0)+" · "+all.length+(B<0?" departure":" choice")+(all.length>1?"s":"")+" found</p>";
+    shown=B<0?12:MAXT;render();last=[D.places[A][0],B<0?"":D.places[B][0]];saveBtn();if(window.innerWidth<860){try{E("out").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}}},20);}
 E("go").addEventListener("click",find);
 E("more").addEventListener("click",function(){shown+=MAXT;render();});
 E("now").addEventListener("click",function(){setNow();if(resolve("from")>=0)find();});
@@ -189,7 +224,7 @@ setNow();wire("from");wire("to");
 fetch((function(){var t=new Date(),k=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate(),F=[[20261220,"data-20261220.json"]],u="data.json";F.forEach(function(x){if(k>=x[0])u=x[1];});return u;})(),{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
   j.places.forEach(function(p){p.k=norm(p[0]);p.st=/Station$/.test(p[0]);});
   SV=j.trips.map(function(f){var n=f.length/3,S={n:n,pat:new Int32Array(n),start:new Int32Array(n),prof:new Int32Array(n)},m=0;for(var i=0;i<n;i++){S.pat[i]=f[3*i];m+=f[3*i+1];S.start[i]=m;S.prof[i]=f[3*i+2];}return S;});
-  D=j;E("cover").innerHTML="Schedule in this tool: <b>"+niceDate(j.first)+"</b> to <b>"+niceDate(j.last)+"</b>.";drawS();
+  D=j;E("cover").innerHTML="Times from "+niceDate(j.first)+" to "+niceDate(j.last)+" · scheduled, not live";drawS();
 }).catch(function(){say("The schedule file could not be loaded. Check your connection and reload the page.");});
 })();
 </script>
