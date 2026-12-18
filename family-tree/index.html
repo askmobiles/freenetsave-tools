@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Family Tree Maker — free, with relationship names in English, Tamil and Hindi</title>
-<meta name="description" content="Make a family tree for free. Add parents, children, brothers, sisters and in-laws, then see what any two people call each other in English, Tamil and Hindi. Nothing is uploaded.">
-<meta name="robots" content="noindex">
+<title>Family Tree Maker — free, with relationship names in 15 languages</title>
+<meta name="description" content="Make a family tree for free. Add parents, children, brothers, sisters and in-laws, then see what any two people call each other in Tamil, Hindi, Telugu, Malayalam, Sinhala, Punjabi, Gujarati, Urdu, Bengali, Chinese, Arabic, Tagalog, French and Spanish. Nothing is uploaded.">
 <link rel="canonical" href="https://tools.freenetsave.com/family-tree/">
 <link rel="stylesheet" href="../assets/style.css?v=9">
 <style>
@@ -43,6 +42,7 @@
 .ft-res td{padding:6px 4px;border-top:1px solid #dbe4f5;vertical-align:top}
 .ft-res td:first-child{color:#56627a;width:72px}
 .ft-res .path{font-size:14px;color:#46536b;margin:8px 0 0}
+.ft-lang{display:flex;flex-wrap:wrap;gap:6px}.ft-lang button{border:1px solid #cfd8ea;background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:#25324a}.ft-lang button.on{background:#14213d;border-color:#14213d;color:#fff}
 .ft-hint{font-size:13px;color:#56627a;margin:8px 0 0}
 .ft-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
 .ft-steps div{background:#fff;border:1px solid #e3e8f1;border-radius:14px;padding:14px}
@@ -57,7 +57,7 @@
   <div class="hide-embed ft-top">
     <img src="../assets/img/fox/s/fox-wave.webp" width="428" height="440" alt="">
     <div><h1>Family Tree Maker</h1>
-    <p class="sub">Draw your family, then tap any two people to see what they call each other in English, Tamil and Hindi.</p></div>
+    <p class="sub">Draw your family, then pick any two people to see what they call each other in 15 languages, like Tamil, Hindi, Telugu, Punjabi, Chinese and Spanish.</p></div>
   </div>
 
   <div class="ft-bar">
@@ -97,6 +97,7 @@
 
       <div class="ft-panel">
         <h2>How are they related?</h2>
+        <label>Show in</label><div class="ft-lang" id="rLang"></div>
         <label for="rA">Person</label><select id="rA"></select>
         <label for="rB">What is this person to them?</label><select id="rB"></select>
         <div class="ft-res" id="rOut"><p class="ft-hint" style="margin:0">Add at least two people, then pick them here.</p></div>
@@ -107,12 +108,13 @@
 
   <div class="ft-steps">
     <div><b>1. Add people</b><span>Tap a person, then add their father, mother, children, brothers or sisters.</span></div>
-    <div><b>2. Find the word</b><span>Pick two people to see the relationship name in three languages.</span></div>
+    <div><b>2. Find the word</b><span>Pick two people and up to four languages to see the relationship names.</span></div>
     <div><b>3. Keep it</b><span>Save the file to your own device, print it or download a picture.</span></div>
   </div>
   <p class="note">🔒 Your family tree stays on your device. Nothing is uploaded or saved by us. Use <b>Save to my device</b> to keep it.</p>
 </div>
 <script src="../assets/embed.js?v=14"></script>
+<script src="kin.js?v=1"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
@@ -241,63 +243,63 @@ function path(a,b){var prev={},q=[a];prev[a]=null;while(q.length){var id=q.shift
  nb.forEach(function(e){if(e[0]&&P[e[0]]&&prev[e[0]]===undefined){prev[e[0]]=[id,e[1]];q.push(e[0]);}});}
  if(prev[b]===undefined)return null;var nodes=[b],st=[],c=b;while(prev[c]){st.unshift(prev[c][1]);c=prev[c][0];nodes.unshift(c);}return {n:nodes.map(function(k){return P[k];}),s:st.join("")};}
 function older(x,y){var a=yr(x),b=yr(y);if(a===null||b===null||a===b)return 0;return a<b?1:-1;} /* 1: x older than y */
-function T(en,ta,hi){return {en:en,ta:ta,hi:hi};}
-var EN={father:"father",mother:"mother",son:"son",daughter:"daughter",husband:"husband",wife:"wife"};
+function T(en,keys){return {en:en,keys:keys};}
 function word(p,role){return {U:p.g==="m"?"father":"mother",D:p.g==="m"?"son":"daughter",S:p.g==="m"?"husband":"wife"}[role];}
 function describe(r){var out=[];for(var i=1;i<r.n.length;i++){if(r.s[i-1]==="U"&&r.s[i]==="D"){out.push(r.n[i+1].g==="m"?"brother":"sister");i++;continue;}out.push(word(r.n[i],r.s[i-1]));}return "your "+out.join("'s ");}
-function terms(r,A,B){var s=r.s,n=r.n,m=B.g==="m",am=A.g==="m";
- var age=older(B,A);
+function terms(r,A,B){var s=r.s,n=r.n,m=B.g==="m",am=A.g==="m",age=older(B,A),e=age>0?"e":age<0?"y":"";
+ function sib(){return m?(e?e+"bro":"bro"):(e?e+"sis":"sis");}
  switch(s){
- case"U":return m?T("Father","அப்பா (Appa)","पिता / पापा (Pita / Papa)"):T("Mother","அம்மா (Amma)","माँ (Maa)");
- case"D":return m?T("Son","மகன் (Magan)","बेटा (Beta)"):T("Daughter","மகள் (Magal)","बेटी (Beti)");
- case"S":return m?T("Husband","கணவர் (Kanavar)","पति (Pati)"):T("Wife","மனைவி (Manaivi)","पत्नी (Patni)");
- case"UD":if(m)return age>0?T("Elder brother","அண்ணன் (Annan)","बड़ा भाई (Bada bhai)"):age<0?T("Younger brother","தம்பி (Thambi)","छोटा भाई (Chhota bhai)"):T("Brother","அண்ணன் / தம்பி (Annan / Thambi)","भाई (Bhai)");
-  return age>0?T("Elder sister","அக்கா (Akka)","बड़ी बहन (Badi behen)"):age<0?T("Younger sister","தங்கை (Thangai)","छोटी बहन (Chhoti behen)"):T("Sister","அக்கா / தங்கை (Akka / Thangai)","बहन (Behen)");
- case"UU":var pf=n[1].g==="m";return m?T("Grandfather ("+(pf?"father's":"mother's")+" side)","தாத்தா (Thatha)",pf?"दादा (Dada)":"नाना (Nana)"):T("Grandmother ("+(pf?"father's":"mother's")+" side)","பாட்டி (Paati)",pf?"दादी (Dadi)":"नानी (Nani)");
- case"DD":var vs=n[1].g==="m";return m?T("Grandson","பேரன் (Peran)",vs?"पोता (Pota)":"नाती (Nati)"):T("Granddaughter","பேத்தி (Pethi)",vs?"पोती (Poti)":"नातिन (Natin)");
- case"UUU":return m?T("Great-grandfather","கொள்ளுத் தாத்தா (Kollu thatha)","परदादा / परनाना (Pardada / Parnana)"):T("Great-grandmother","கொள்ளுப் பாட்டி (Kollu paati)","परदादी / परनानी (Pardadi / Parnani)");
- case"DDD":return m?T("Great-grandson","கொள்ளுப் பேரன் (Kollu peran)","परपोता (Parpota)"):T("Great-granddaughter","கொள்ளுப் பேத்தி (Kollu pethi)","परपोती (Parpoti)");
- case"UUD":var fs=n[1].g==="m",a2=older(B,n[1]);
-  if(fs&&m)return a2>0?T("Uncle (father's elder brother)","பெரியப்பா (Periyappa)","ताऊ (Tau)"):a2<0?T("Uncle (father's younger brother)","சித்தப்பா (Chithappa)","चाचा (Chacha)"):T("Uncle (father's brother)","பெரியப்பா / சித்தப்பா (Periyappa / Chithappa)","ताऊ / चाचा (Tau / Chacha)");
-  if(fs)return T("Aunt (father's sister)","அத்தை (Athai)","बुआ (Bua)");
-  if(m)return T("Uncle (mother's brother)","மாமா (Mama)","मामा (Mama)");
-  return a2>0?T("Aunt (mother's elder sister)","பெரியம்மா (Periyamma)","मौसी (Mausi)"):a2<0?T("Aunt (mother's younger sister)","சித்தி (Chithi)","मौसी (Mausi)"):T("Aunt (mother's sister)","பெரியம்மா / சித்தி (Periyamma / Chithi)","मौसी (Mausi)");
- case"UUDS":var fs2=n[1].g==="m",sib=n[3],a3=older(sib,n[1]),sm=sib.g==="m";
-  if(fs2&&sm)return a3>0?T("Aunt (father's elder brother's wife)","பெரியம்மா (Periyamma)","ताई (Tai)"):a3<0?T("Aunt (father's younger brother's wife)","சித்தி (Chithi)","चाची (Chachi)"):T("Aunt (father's brother's wife)","பெரியம்மா / சித்தி (Periyamma / Chithi)","ताई / चाची (Tai / Chachi)");
-  if(fs2)return T("Uncle (father's sister's husband)","மாமா (Mama)","फूफा (Phupha)");
-  if(sm)return T("Aunt (mother's brother's wife)","அத்தை (Athai)","मामी (Mami)");
-  return a3>0?T("Uncle (mother's elder sister's husband)","பெரியப்பா (Periyappa)","मौसा (Mausa)"):a3<0?T("Uncle (mother's younger sister's husband)","சித்தப்பா (Chithappa)","मौसा (Mausa)"):T("Uncle (mother's sister's husband)","பெரியப்பா / சித்தப்பா (Periyappa / Chithappa)","मौसा (Mausa)");
- case"UDD":var bro=n[2].g==="m",same=(bro===am);
-  if(m)return T("Nephew ("+(bro?"brother's":"sister's")+" son)",same?"மகன் (Magan) — a "+(bro?"brother's":"sister's")+" son is called son":"மருமகன் (Marumagan)",bro?"भतीजा (Bhatija)":"भांजा (Bhanja)");
-  return T("Niece ("+(bro?"brother's":"sister's")+" daughter)",same?"மகள் (Magal) — a "+(bro?"brother's":"sister's")+" daughter is called daughter":"மருமகள் (Marumagal)",bro?"भतीजी (Bhatiji)":"भांजी (Bhanji)");
- case"SUDD":var bro2=n[3].g==="m",same2=(bro2===(n[1].g==="m"));
-  if(m)return T("Nephew ("+word(n[1],"S")+"'s "+(bro2?"brother's":"sister's")+" son)",same2?"மகன் (Magan)":"மருமகன் (Marumagan)",bro2?"भतीजा (Bhatija)":"भांजा (Bhanja)");
-  return T("Niece ("+word(n[1],"S")+"'s "+(bro2?"brother's":"sister's")+" daughter)",same2?"மகள் (Magal)":"மருமகள் (Marumagal)",bro2?"भतीजी (Bhatiji)":"भांजी (Bhanji)");
- case"UUDD":var p1=n[1].g==="m",p2=n[3].g==="m",parallel=(p1===p2),hk=p1?(p2?"चचेर":"फुफेर"):(p2?"ममेर":"मौसेर"),hr=p1?(p2?"Chacher":"Phupher"):(p2?"Mamer":"Mausser");
-  var hi=m?hk+"ा भाई ("+hr+"a bhai)":hk+"ी बहन ("+hr+"i behen)";
-  var en=(m?"Cousin, male":"Cousin, female")+" ("+(p1?"father's":"mother's")+" "+(p2?"brother's":"sister's")+" "+(m?"son":"daughter")+")";
-  if(parallel){var ta=m?(age>0?"அண்ணன் (Annan)":age<0?"தம்பி (Thambi)":"அண்ணன் / தம்பி (Annan / Thambi)"):(age>0?"அக்கா (Akka)":age<0?"தங்கை (Thangai)":"அக்கா / தங்கை (Akka / Thangai)");return T(en,ta+" — called like a brother or sister",hi);}
-  var tx=(p1?"அத்தை ":"மாமா ")+(m?"மகன்":"மகள்")+" ("+(p1?"Athai ":"Mama ")+(m?"magan":"magal")+")";return T(en,tx+(m?", often called மச்சான் (Machan) or அத்தான் (Athaan)":", often called மச்சினி (Machini)"),hi);
- case"SU":return m?T("Father-in-law","மாமனார் (Maamanaar)","ससुर (Sasur)"):T("Mother-in-law","மாமியார் (Maamiyaar)","सास (Saas)");
- case"DS":return m?T("Son-in-law","மருமகன் (Marumagan)","दामाद (Damaad)"):T("Daughter-in-law","மருமகள் (Marumagal)","बहू (Bahu)");
- case"DSU":return m?T("Child's father-in-law","சம்பந்தி (Sambandhi)","समधी (Samdhi)"):T("Child's mother-in-law","சம்பந்தி (Sambandhi)","समधन (Samdhan)");
- case"SUD":var a4=older(B,n[1]);
-  if(am)return m?T("Brother-in-law (wife's brother)","மச்சான் (Machan) / மைத்துனர் (Maithunar)","साला (Saala)"):T("Sister-in-law (wife's sister)","மச்சினி (Machini) / கொழுந்தியா (Kozhunthiya)","साली (Saali)");
-  if(m)return a4>0?T("Brother-in-law (husband's elder brother)","மைத்துனர் (Maithunar)","जेठ (Jeth)"):a4<0?T("Brother-in-law (husband's younger brother)","கொழுந்தன் (Kozhunthan)","देवर (Devar)"):T("Brother-in-law (husband's brother)","மைத்துனர் / கொழுந்தன் (Maithunar / Kozhunthan)","जेठ / देवर (Jeth / Devar)");
-  return T("Sister-in-law (husband's sister)","நாத்தனார் (Naathanaar)","ननद (Nanad)");
- case"UDS":var sb=n[2],a5=older(sb,A);
-  if(sb.g==="m")return a5>0?T("Sister-in-law (elder brother's wife)","அண்ணி (Anni)","भाभी (Bhabhi)"):T("Sister-in-law (brother's wife)",a5<0?"தம்பி மனைவி (Thambi manaivi)":"அண்ணி / தம்பி மனைவி (Anni / Thambi manaivi)","भाभी (Bhabhi)");
-  return a5>0?T("Brother-in-law (elder sister's husband)","அத்தான் (Athaan)","जीजा (Jija)"):T("Brother-in-law (sister's husband)",a5<0?"தங்கை கணவர் (Thangai kanavar)":"அத்தான் / தங்கை கணவர் (Athaan / Thangai kanavar)","जीजा / बहनोई (Jija / Behnoi)");
+ case"U":return T(m?"Father":"Mother",[m?"father":"mother"]);
+ case"D":return T(m?"Son":"Daughter",[m?"son":"daughter"]);
+ case"S":return T(m?"Husband":"Wife",[m?"husband":"wife"]);
+ case"UD":return T((e==="e"?"Elder ":e==="y"?"Younger ":"")+(m?"brother":"sister"),[sib()]);
+ case"UU":var pf=n[1].g==="m";return T((m?"Grandfather":"Grandmother")+" ("+(pf?"father's":"mother's")+" side)",[(m?"gf":"gm")+"_"+(pf?"p":"m")]);
+ case"DD":var vs=n[1].g==="m";return T(m?"Grandson":"Granddaughter",[(m?"gs":"gd")+"_"+(vs?"s":"d")]);
+ case"UUU":return T(m?"Great-grandfather":"Great-grandmother",[m?"ggf":"ggm"]);
+ case"DDD":return T(m?"Great-grandson":"Great-granddaughter",[m?"ggs":"ggd"]);
+ case"UUD":var fs=n[1].g==="m",a2=older(B,n[1]),x=a2>0?"e":a2<0?"y":"";
+  if(fs&&m)return T("Uncle (father's "+(x==="e"?"elder ":x==="y"?"younger ":"")+"brother)",[x?"fb"+x:"fb"]);
+  if(fs)return T("Aunt (father's sister)",["fs"]);
+  if(m)return T("Uncle (mother's brother)",["mb"]);
+  return T("Aunt (mother's "+(x==="e"?"elder ":x==="y"?"younger ":"")+"sister)",[x?"ms"+x:"ms"]);
+ case"UUDS":var fs2=n[1].g==="m",sb=n[3],a3=older(sb,n[1]),y=a3>0?"e":a3<0?"y":"",sm=sb.g==="m";
+  if(fs2&&sm)return T("Aunt (father's "+(y==="e"?"elder ":y==="y"?"younger ":"")+"brother's wife)",[y?"fb"+y+"w":"fbw"]);
+  if(fs2)return T("Uncle (father's sister's husband)",["fsh"]);
+  if(sm)return T("Aunt (mother's brother's wife)",["mbw"]);
+  return T("Uncle (mother's "+(y==="e"?"elder ":y==="y"?"younger ":"")+"sister's husband)",[y?"ms"+y+"h":"msh"]);
+ case"UDD":case"SUDD":var sp=s==="SUDD",sbl=sp?n[3]:n[2],bro=sbl.g==="m",spk=sp?n[1].g==="m":am,par=(bro===spk);
+  var who=(sp?word(n[1],"S")+"'s ":"")+(bro?"brother's":"sister's");
+  return T((m?"Nephew (":"Niece (")+who+" "+(m?"son":"daughter")+")",[(m?"neph":"niece")+(par?"_par":"_cross"),(bro?"b":"s")+(m?"s":"d")]);
+ case"UUDD":var p1=n[1].g==="m",p2=n[3].g==="m",parallel=(p1===p2),side=(p1?"f":"m")+(p2?"b":"s"),g=m?"m":"f";
+  var en="Cousin, "+(m?"male":"female")+" ("+(p1?"father's":"mother's")+" "+(p2?"brother's":"sister's")+" "+(m?"son":"daughter")+")";
+  var ks=[];if(parallel)ks.push("cous_par");else{if(e)ks.push("cous_cross_"+g+"_"+e);ks.push("cous_cross_"+g);}
+  if(e){ks.push("c_"+side+"_"+g+"_"+e);if(side!=="fb")ks.push("c_x_"+g+"_"+e);}ks.push("c_"+side+"_"+g,"cousin_"+g);return T(en,ks);
+ case"SU":var sw=n[1].g==="f";return T(m?"Father-in-law":"Mother-in-law",[(m?"fil":"mil")+(sw?"_w":"_h")]);
+ case"DS":return T(m?"Son-in-law":"Daughter-in-law",[m?"soninlaw":"dil"]);
+ case"DSU":return T(m?"Child's father-in-law":"Child's mother-in-law",[m?"cofil":"comil"]);
+ case"SUD":var a4=older(B,n[1]),z=a4>0?"e":a4<0?"y":"";
+  if(am)return T(m?"Brother-in-law (wife's brother)":"Sister-in-law (wife's sister)",[m?"wb":"ws"]);
+  if(m)return T("Brother-in-law (husband's "+(z==="e"?"elder ":z==="y"?"younger ":"")+"brother)",[z?"hb"+z:"hb"]);
+  return T("Sister-in-law (husband's sister)",["hs"]);
+ case"UDS":var sb2=n[2],a5=older(sb2,A),q=a5>0?"e":a5<0?"y":"";
+  if(sb2.g==="m")return T("Sister-in-law ("+(q==="e"?"elder ":q==="y"?"younger ":"")+"brother's wife)",[q?q+"bw":"bw"]);
+  return T("Brother-in-law ("+(q==="e"?"elder ":q==="y"?"younger ":"")+"sister's husband)",[q?q+"sh":"sh"]);
  }
  return null;}
+var LANGS=["ta","hi"];
+function langBar(){var h="";Object.keys(FTKIN.L).forEach(function(k){h+='<button type="button" data-l="'+k+'" class="'+(LANGS.indexOf(k)>=0?"on":"")+'">'+FTKIN.L[k].name+'</button>';});$("rLang").innerHTML=h;}
+function inLang(lang,t,A,B){var w=FTKIN.word(lang,t.keys);if(!w)return null;var v=w.v;
+ if(v==="=SIB"){var e=older(B,A),k=B.g==="m"?(e>0?"ebro":e<0?"ybro":"bro"):(e>0?"esis":e<0?"ysis":"sis");var s2=FTKIN.word(lang,[k]);return s2?s2.v+" (cousin, called like a brother or sister)":null;}
+ return v;}
 function rel(){var a=P[$("rA").value],b=P[$("rB").value],o=$("rOut");
  if(Object.keys(P).length<2||!a||!b){o.innerHTML='<p class="ft-hint" style="margin:0">Add at least two people, then pick them here.</p>';return;}
  if(a===b){o.innerHTML='<p class="ft-hint" style="margin:0">Pick two different people.</p>';return;}
  var r=path(a.id,b.id);if(!r){o.innerHTML='<p class="big">Not connected yet</p><p class="ft-hint" style="margin:0">Link them in the tree first.</p>';return;}
  var t=terms(r,a,b),d=describe(r);var nb=esc(label(b)),na=esc(label(a));
  if(!t){o.innerHTML='<p class="big">'+nb+' is '+na+'\'s relative</p><p class="path">Path: '+esc(d.replace(/^your/,na+"'s"))+'</p><p class="ft-hint" style="margin:6px 0 0">This is a far relationship. We show the path instead of one word.</p>';return;}
- o.innerHTML='<p class="big">'+nb+' is '+na+'\'s '+esc(t.en.toLowerCase().replace(/^(\w)/,function(c){return c;}))+'</p><table><tr><td>English</td><td>'+esc(t.en)+'</td></tr><tr><td>Tamil</td><td>'+esc(t.ta)+'</td></tr><tr><td>Hindi</td><td>'+esc(t.hi)+'</td></tr></table><p class="path">How: '+esc(d.replace(/^your/,na+"'s"))+'</p>';}
-draw();fillSel();
+ o.innerHTML='<p class="big">'+nb+' is '+na+'\'s '+esc(t.en.toLowerCase().replace(/^(\w)/,function(c){return c;}))+'</p><table><tr><td>English</td><td>'+esc(t.en)+'</td></tr>'+LANGS.map(function(l){var v=inLang(l,t,a,b);return '<tr><td>'+FTKIN.L[l].name+'</td><td>'+(v?esc(v):'<span style="color:#8a96ab">No special word. People say the English word.</span>')+'</td></tr>';}).join('')+'</table><p class="path">How: '+esc(d.replace(/^your/,na+"'s"))+'</p>';}
+$("rLang").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var l=b.dataset.l,i=LANGS.indexOf(l);if(i>=0)LANGS.splice(i,1);else{LANGS.push(l);if(LANGS.length>4)LANGS.shift();}langBar();rel();});
+langBar();draw();fillSel();
 })();
 </script>
 </body>

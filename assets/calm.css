@@ -1,0 +1,22 @@
+/* freenetsave calm look (matches the home page). Used on tools.freenetsave.com hub pages. */
+.hero{background:radial-gradient(900px 420px at 80% 45%,#dbe7ff 0,rgba(219,231,255,0) 70%),linear-gradient(180deg,#f2f6ff,#fff)!important}
+.hero h1{color:#14213d!important;font-weight:800!important;letter-spacing:-.02em!important}
+.hero p{color:#46536b!important}
+.hero .tags li{background:#fff!important;color:#25324a!important;border:1px solid #cfd8ea!important;font-weight:600}
+.hero .find{border:1.5px solid #cfd8ea;border-radius:14px!important;box-shadow:0 4px 16px rgba(29,78,216,.08)!important}
+.hero .home{color:#1d4ed8!important}
+.art.fox{display:flex;justify-content:center}
+.art.fox img{width:100%;max-width:360px;height:auto;display:block}
+.grid{gap:10px!important}
+.grid a{border:1px solid #e3e8f1!important;transition:border-color .15s,box-shadow .15s}
+.grid a:hover,.grid a:focus-visible{border-color:#93b4f5!important;background:#fff!important;box-shadow:0 4px 14px rgba(20,33,61,.07)}
+.grid b{font-size:16px!important}
+.grp h2{font-size:22px!important;color:#14213d!important}
+.ctop{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 14px;padding:20px 24px;border-radius:20px;background:radial-gradient(700px 300px at 85% 40%,#dbe7ff 0,rgba(219,231,255,0) 70%),linear-gradient(180deg,#f2f6ff,#fff)}
+.ctop img{width:110px;height:auto;flex:none}
+.ctop h1{margin:0;color:#14213d!important;font-weight:800}
+.aic{border:1px solid #e3e8f1!important;border-radius:16px!important;transition:border-color .15s,box-shadow .15s}
+.aic:hover{border-color:#93b4f5!important;box-shadow:0 4px 14px rgba(20,33,61,.07);transform:none!important}
+.kg a{border:1px solid #e3e8f1!important;border-radius:14px!important}
+.kg a:hover{border-color:#93b4f5!important;box-shadow:0 4px 14px rgba(20,33,61,.07)}
+@media (max-width:900px){.art.fox img{max-width:200px}.ctop img{width:80px}}
