@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Tree Maker — free, with relationship names in English, Tamil and Hindi</title>
+<meta name="description" content="Make a family tree for free. Add parents, children, brothers, sisters and in-laws, then see what any two people call each other in English, Tamil and Hindi. Nothing is uploaded.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tools.freenetsave.com/family-tree/">
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<style>
+[hidden]{display:none!important}
+.ft-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ft-top img{width:96px;height:auto}
+.ft-top h1{margin:0}
+.ft-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ft-bar button,.ft-bar label{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfd8ea;background:#fff;color:#14213d;font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:9px 14px;cursor:pointer}
+.ft-bar button:hover,.ft-bar label:hover{border-color:#1d4ed8;color:#1d4ed8}
+.ft-bar .pri{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.ft-bar .pri:hover{color:#fff;filter:brightness(1.08)}
+.ft-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.ft-view{position:relative;background:#fff;border:1px solid #e3e8f1;border-radius:16px;overflow:auto;min-height:420px;max-height:72vh;touch-action:pan-x pan-y}
+.ft-view svg{display:block}
+.ft-zoom{position:sticky;left:10px;top:10px;z-index:2;display:inline-flex;gap:6px;margin:10px}
+.ft-zoom button{width:38px;height:38px;border-radius:10px;border:1px solid #cfd8ea;background:#fff;font-size:20px;font-weight:700;cursor:pointer;color:#14213d}
+.ft-empty{padding:40px 24px;text-align:center;color:#46536b}
+.ft-side{display:flex;flex-direction:column;gap:14px}
+.ft-panel{background:#fff;border:1px solid #e3e8f1;border-radius:16px;padding:18px}
+.ft-panel h2{font-size:19px;margin:0 0 10px}
+.ft-panel label{display:block;font-weight:600;font-size:14px;margin:8px 0 4px;color:#25324a}
+.ft-panel input,.ft-panel select{width:100%;box-sizing:border-box;border:1px solid #cfd8ea;border-radius:10px;padding:9px 11px;font:inherit;font-size:16px;background:#fff;color:#14213d}
+.ft-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ft-g{display:flex;gap:6px}
+.ft-g button{flex:1;border:1px solid #cfd8ea;background:#fff;border-radius:10px;padding:9px;font:inherit;font-weight:600;cursor:pointer}
+.ft-g button.on{background:#eef3ff;border-color:#1d4ed8;color:#1d4ed8}
+.ft-add{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.ft-add button{border:1px solid #cfd8ea;background:#f7f9fd;border-radius:10px;padding:9px 6px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:#14213d}
+.ft-add button:hover{border-color:#1d4ed8;color:#1d4ed8;background:#fff}
+.ft-del{margin-top:10px;border:0;background:none;color:#b42318;font:inherit;font-weight:600;cursor:pointer;padding:4px 0}
+.ft-res{margin-top:12px;border-radius:12px;background:#f2f6ff;padding:14px}
+.ft-res .big{font-size:20px;font-weight:700;color:#14213d;margin:0 0 6px}
+.ft-res table{width:100%;border-collapse:collapse;font-size:15px}
+.ft-res td{padding:6px 4px;border-top:1px solid #dbe4f5;vertical-align:top}
+.ft-res td:first-child{color:#56627a;width:72px}
+.ft-res .path{font-size:14px;color:#46536b;margin:8px 0 0}
+.ft-hint{font-size:13px;color:#56627a;margin:8px 0 0}
+.ft-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.ft-steps div{background:#fff;border:1px solid #e3e8f1;border-radius:14px;padding:14px}
+.ft-steps b{display:block;margin-bottom:2px}
+.ft-steps span{font-size:14px;color:#56627a}
+@media (max-width:900px){.ft-main{grid-template-columns:minmax(0,1fr)}.ft-view{max-height:60vh;min-height:240px}.ft-steps{grid-template-columns:minmax(0,1fr)}.ft-top img{width:72px}}
+@media print{body *{visibility:hidden}#ftSvgWrap,#ftSvgWrap *{visibility:visible}#ftSvgWrap{position:absolute;left:0;top:0;border:0;max-height:none;overflow:visible}.ft-zoom{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hide-embed ft-top">
+    <img src="../assets/img/fox/s/fox-wave.webp" width="428" height="440" alt="">
+    <div><h1>Family Tree Maker</h1>
+    <p class="sub">Draw your family, then tap any two people to see what they call each other in English, Tamil and Hindi.</p></div>
+  </div>
+
+  <div class="ft-bar">
+    <button type="button" class="pri" id="bStart">+ Start with me</button>
+    <button type="button" id="bEx">See an example</button>
+    <button type="button" id="bSave">Save to my device</button>
+    <label>Open a saved tree<input type="file" id="fOpen" accept=".json,application/json" hidden></label>
+    <button type="button" id="bPng">Download picture</button>
+    <button type="button" id="bPrint">Print</button>
+    <button type="button" id="bNew">Clear</button>
+  </div>
+
+  <div class="ft-main">
+    <div class="ft-view" id="ftSvgWrap">
+      <div class="ft-zoom"><button type="button" id="zOut" aria-label="Smaller">−</button><button type="button" id="zIn" aria-label="Bigger">+</button></div>
+      <div id="ftEmpty" class="ft-empty"><b>Your tree is empty.</b><br>Press <b>Start with me</b>, or look at the example first.</div>
+      <div id="ftSvg"></div>
+    </div>
+
+    <div class="ft-side">
+      <div class="ft-panel" id="pEdit" hidden>
+        <h2>Person</h2>
+        <label for="eName">Name</label><input id="eName" autocomplete="off">
+        <label>Gender</label>
+        <div class="ft-g" id="eG"><button type="button" data-g="m">Male</button><button type="button" data-g="f">Female</button></div>
+        <div class="ft-row"><div><label for="eBy">Born (year)</label><input id="eBy" type="number" inputmode="numeric" placeholder="e.g. 1975"></div><div><label for="eDy">Died (year)</label><input id="eDy" type="number" inputmode="numeric" placeholder="optional"></div></div>
+        <p class="ft-hint">Birth years tell the tool who is older. That changes the word in Tamil and Hindi, like Annan or Thambi.</p>
+        <label>Add a relative</label>
+        <div class="ft-add">
+          <button type="button" data-a="father">+ Father</button><button type="button" data-a="mother">+ Mother</button>
+          <button type="button" data-a="spouse">+ Husband / wife</button><button type="button" data-a="son">+ Son</button>
+          <button type="button" data-a="daughter">+ Daughter</button><button type="button" data-a="brother">+ Brother</button>
+          <button type="button" data-a="sister">+ Sister</button>
+        </div>
+        <button type="button" class="ft-del" id="eDel">Remove this person</button>
+      </div>
+
+      <div class="ft-panel">
+        <h2>How are they related?</h2>
+        <label for="rA">Person</label><select id="rA"></select>
+        <label for="rB">What is this person to them?</label><select id="rB"></select>
+        <div class="ft-res" id="rOut"><p class="ft-hint" style="margin:0">Add at least two people, then pick them here.</p></div>
+        <p class="ft-hint">Words can be different from one family or region to another. Ask your elders if you are not sure.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft-steps">
+    <div><b>1. Add people</b><span>Tap a person, then add their father, mother, children, brothers or sisters.</span></div>
+    <div><b>2. Find the word</b><span>Pick two people to see the relationship name in three languages.</span></div>
+    <div><b>3. Keep it</b><span>Save the file to your own device, print it or download a picture.</span></div>
+  </div>
+  <p class="note">🔒 Your family tree stays on your device. Nothing is uploaded or saved by us. Use <b>Save to my device</b> to keep it.</p>
+</div>
+<script src="../assets/embed.js?v=14"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var P={},nid=1,sel=null,dirty=false,zoom=1;
+function mk(o){var id="p"+(nid++);P[id]=Object.assign({id:id,name:"",g:"m",by:"",dy:"",father:null,mother:null,sp:[]},o);return P[id];}
+function kids(id){return Object.keys(P).filter(function(k){return P[k].father===id||P[k].mother===id;}).map(function(k){return P[k];});}
+function yr(p){var n=parseInt(p.by,10);return isNaN(n)?null:n;}
+function touch(){dirty=true;draw();fillSel();showEdit();rel();}
+function link(a,b){if(a.sp.indexOf(b.id)<0)a.sp.push(b.id);if(b.sp.indexOf(a.id)<0)b.sp.push(a.id);}
+function add(kind){var p=P[sel];if(!p)return;var n;
+ if(kind==="father"||kind==="mother"){if(p[kind]){sel=p[kind];touch();return;}n=mk({name:"",g:kind==="father"?"m":"f"});p[kind]=n.id;var o=kind==="father"?"mother":"father";if(p[o])link(n,P[p[o]]);
+  kids(P[p[o]]?p[o]:"_").forEach(function(c){if(!c[kind])c[kind]=n.id;});}
+ else if(kind==="spouse"){n=mk({g:p.g==="m"?"f":"m"});link(p,n);kids(p.id).forEach(function(c){var k=n.g==="m"?"father":"mother";if(!c[k])c[k]=n.id;});}
+ else if(kind==="son"||kind==="daughter"){var s=p.sp.length?P[p.sp[0]]:null;n=mk({g:kind==="son"?"m":"f"});n[p.g==="m"?"father":"mother"]=p.id;if(s)n[s.g==="m"?"father":"mother"]=s.id;}
+ else{if(!p.father&&!p.mother){var f=mk({name:"",g:"m"}),m=mk({name:"",g:"f"});link(f,m);p.father=f.id;p.mother=m.id;}
+  n=mk({g:kind==="brother"?"m":"f",father:p.father,mother:p.mother});}
+ sel=n.id;touch();setTimeout(function(){$("eName").focus();},50);}
+function del(){var p=P[sel];if(!p)return;if(!confirmDel(p))return;var id=p.id;delete P[id];
+ Object.keys(P).forEach(function(k){var q=P[k];if(q.father===id)q.father=null;if(q.mother===id)q.mother=null;q.sp=q.sp.filter(function(x){return x!==id;});});
+ sel=Object.keys(P)[0]||null;touch();}
+function confirmDel(p){return true;}
+function label(p){return p.name||(p.g==="m"?"(name)":"(name)");}
+/* ---------- layout ---------- */
+var W=150,H=58,GX=26,GY=70;
+function layout(){var ids=Object.keys(P);if(!ids.length)return null;
+ var gen={},q=[ids[0]];gen[ids[0]]=0;
+ while(q.length){var id=q.shift(),p=P[id],g=gen[id];
+  [[p.father,-1],[p.mother,-1]].concat(p.sp.map(function(s){return [s,0];})).concat(kids(id).map(function(c){return [c.id,1];})).forEach(function(e){if(e[0]&&gen[e[0]]===undefined&&P[e[0]]){gen[e[0]]=g+e[1];q.push(e[0]);}});
+  if(!q.length){var left=ids.filter(function(k){return gen[k]===undefined;});if(left.length){gen[left[0]]=0;q.push(left[0]);}}}
+ var min=Math.min.apply(null,ids.map(function(k){return gen[k];}));ids.forEach(function(k){gen[k]-=min;});
+ var rows=[],seen={},later=[];
+ function put(id){if(seen[id])return false;seen[id]=1;var g=gen[id];(rows[g]=rows[g]||[]).push(id);return true;}
+ function hasPar(id){return !!(P[id].father||P[id].mother);}
+ function kidsOf(id){var p=P[id],ch=kids(id).slice();p.sp.forEach(function(s){kids(s).forEach(function(c){if(ch.indexOf(c)<0)ch.push(c);});});
+  return ch.sort(function(a,b){var ma=a.sp.some(function(x){return P[x]&&hasPar(x);})?1:0,mb=b.sp.some(function(x){return P[x]&&hasPar(x);})?1:0;if(ma!==mb)return ma-mb;return (yr(a)||9999)-(yr(b)||9999);});}
+ function sibs(id){var p=P[id];if(!p.father&&!p.mother)return [];return Object.keys(P).filter(function(k){return k!==id&&((p.father&&P[k].father===p.father)||(p.mother&&P[k].mother===p.mother));}).sort(function(a,b){return (yr(P[a])||9999)-(yr(P[b])||9999);});}
+ function visit(id){if(seen[id])return;var p=P[id];put(id);var extra=[];
+  p.sp.forEach(function(s){if(gen[s]!==gen[id])return;if(put(s)&&hasPar(s)){sibs(s).forEach(function(x){if(put(x)){extra.push(x);P[x].sp.forEach(function(y){if(gen[y]===gen[x])put(y);});}});}});
+  kidsOf(id).forEach(function(c){visit(c.id);});
+  extra.forEach(function(x){kidsOf(x).forEach(function(c){visit(c.id);});});}
+ var roots=ids.filter(function(k){return !hasPar(k);}).sort(function(a,b){return gen[a]-gen[b]||((yr(P[a])||9999)-(yr(P[b])||9999));});
+ roots.forEach(function(k){if(!seen[k]&&!P[k].sp.some(function(s){return hasPar(s);}))visit(k);});
+ roots.forEach(function(k){visit(k);});ids.forEach(function(k){visit(k);});
+ var x={};rows.forEach(function(r){if(!r)return;r.forEach(function(id,i){x[id]=i*(W+GX);});});
+ function fix(r){if(!r)return;for(var i=1;i<r.length;i++){var need=x[r[i-1]]+W+GX;if(x[r[i]]<need)x[r[i]]=need;}}
+ for(var it=0;it<12;it++){
+  rows.forEach(function(r,g){if(!r)return;
+   var groups={};r.forEach(function(id){var p=P[id];var key=(p.father||"")+"|"+(p.mother||"");if(p.father||p.mother)(groups[key]=groups[key]||[]).push(id);});
+   Object.keys(groups).forEach(function(k){var ps=k.split("|").filter(function(v){return v&&x[v]!==undefined;});if(!ps.length)return;
+    var pc=ps.reduce(function(s,v){return s+x[v];},0)/ps.length+(ps.length>1?(W+GX)/2:0)/1;
+    var pcen=ps.length>1?(Math.min(x[ps[0]],x[ps[1]])+Math.max(x[ps[0]],x[ps[1]])+W)/2:x[ps[0]]+W/2;
+    var g2=groups[k],cc=(x[g2[0]]+x[g2[g2.length-1]]+W)/2,d=pcen-cc;
+    if(d>0)g2.forEach(function(id){x[id]+=d;});else{ps.forEach(function(v){x[v]-=d;});}
+   });fix(r);});
+  rows.forEach(fix);}
+ var mx=Infinity;Object.keys(x).forEach(function(k){mx=Math.min(mx,x[k]);});Object.keys(x).forEach(function(k){x[k]=x[k]-mx+20;});
+ var pos={};ids.forEach(function(k){pos[k]={x:x[k],y:20+gen[k]*(H+GY)};});
+ return {pos:pos,rows:rows};}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function svgText(forExport){var L=layout();if(!L)return "";var pos=L.pos,w=0,h=0,s="",lines="";
+ Object.keys(pos).forEach(function(k){w=Math.max(w,pos[k].x+W+20);h=Math.max(h,pos[k].y+H+20);});
+ var done={};
+ Object.keys(P).forEach(function(k){var p=P[k];p.sp.forEach(function(sid){var key=[k,sid].sort().join();if(done[key]||!pos[sid])return;done[key]=1;
+  var a=pos[k],b=pos[sid];if(a.y!==b.y)return;var l=Math.min(a.x,b.x)+W,r=Math.max(a.x,b.x);lines+='<line x1="'+l+'" y1="'+(a.y+H/2)+'" x2="'+r+'" y2="'+(a.y+H/2)+'" stroke="#e7a3b8" stroke-width="2.5"/>';});});
+ var fam={};Object.keys(P).forEach(function(k){var p=P[k];if(!p.father&&!p.mother)return;var key=(p.father||"")+"|"+(p.mother||"");(fam[key]=fam[key]||[]).push(k);});
+ Object.keys(fam).forEach(function(key){var ps=key.split("|").filter(function(v){return v&&pos[v];});if(!ps.length)return;var ch=fam[key].filter(function(c){return pos[c];});if(!ch.length)return;
+  var px,py;if(ps.length===2&&pos[ps[0]].y===pos[ps[1]].y){px=(Math.min(pos[ps[0]].x,pos[ps[1]].x)+Math.max(pos[ps[0]].x,pos[ps[1]].x)+W)/2;py=pos[ps[0]].y+H/2;}else{px=pos[ps[0]].x+W/2;py=pos[ps[0]].y+H;}
+  var cy=pos[ch[0]].y,by=cy-GY/2,xs=ch.map(function(c){return pos[c].x+W/2;});
+  lines+='<path d="M'+px+' '+py+'V'+by+'" stroke="#9fb3d6" stroke-width="2" fill="none"/>';
+  lines+='<path d="M'+Math.min.apply(null,xs.concat([px]))+' '+by+'H'+Math.max.apply(null,xs.concat([px]))+'" stroke="#9fb3d6" stroke-width="2"/>';
+  xs.forEach(function(cx){lines+='<path d="M'+cx+' '+by+'V'+cy+'" stroke="#9fb3d6" stroke-width="2"/>';});});
+ Object.keys(pos).forEach(function(k){var p=P[k],a=pos[k],on=(k===sel&&!forExport);
+  var col=p.g==="m"?"#1d4ed8":"#db2777",bg=p.g==="m"?"#f2f6ff":"#fdf2f8";
+  var yrs=(p.by||"")+(p.dy?" – "+p.dy:"");
+  s+='<g class="nd" data-id="'+k+'" style="cursor:pointer"><rect x="'+a.x+'" y="'+a.y+'" width="'+W+'" height="'+H+'" rx="12" fill="'+bg+'" stroke="'+(on?"#f97316":"#d4dceb")+'" stroke-width="'+(on?3:1.5)+'"/>';
+  s+='<rect x="'+a.x+'" y="'+(a.y+10)+'" width="4" height="'+(H-20)+'" rx="2" fill="'+col+'"/>';
+  s+='<text x="'+(a.x+W/2)+'" y="'+(a.y+(yrs?25:34))+'" text-anchor="middle" font-family="system-ui,Segoe UI,Arial" font-size="15" font-weight="700" fill="'+(p.name?"#14213d":"#8a96ab")+'">'+esc(label(p).slice(0,18))+'</text>';
+  if(yrs)s+='<text x="'+(a.x+W/2)+'" y="'+(a.y+44)+'" text-anchor="middle" font-family="system-ui,Segoe UI,Arial" font-size="13" fill="#56627a">'+esc(yrs)+'</text>';
+  s+='</g>';});
+ return {w:w,h:h,svg:'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+(forExport?'<rect width="100%" height="100%" fill="#fff"/>':'')+lines+s+'</svg>'};}
+function fit(){var r=svgText(false);if(!r)return;var w=$("ftSvgWrap").clientWidth-24;zoom=Math.max(.6,Math.min(1,w/r.w));}
+function draw(){var r=svgText(false);$("ftEmpty").hidden=!!r;if(!r){$("ftSvg").innerHTML="";return;}
+ $("ftSvg").innerHTML=r.svg;var sv=$("ftSvg").firstChild;sv.setAttribute("width",r.w*zoom);sv.setAttribute("height",r.h*zoom);}
+$("ftSvg").addEventListener("click",function(e){var g=e.target.closest(".nd");if(!g)return;var id=g.getAttribute("data-id");
+ if(sel&&sel!==id&&P[sel]){$("rA").value=sel;$("rB").value=id;}sel=id;draw();showEdit();rel();
+ if(window.innerWidth<900)$("pEdit").scrollIntoView({behavior:"smooth",block:"start"});});
+/* ---------- edit ---------- */
+function showEdit(){var p=P[sel];$("pEdit").hidden=!p;if(!p)return;if(document.activeElement!==$("eName"))$("eName").value=p.name;
+ $("eBy").value=p.by;$("eDy").value=p.dy;document.querySelectorAll("#eG button").forEach(function(b){b.classList.toggle("on",b.dataset.g===p.g);});}
+$("eName").addEventListener("input",function(){if(!P[sel])return;P[sel].name=this.value;dirty=true;draw();fillSel();rel();});
+["eBy","eDy"].forEach(function(i){$(i).addEventListener("input",function(){if(!P[sel])return;P[sel][i==="eBy"?"by":"dy"]=this.value;dirty=true;draw();rel();});});
+$("eG").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!P[sel])return;P[sel].g=b.dataset.g;touch();});
+document.querySelector(".ft-add").addEventListener("click",function(e){var b=e.target.closest("button");if(b)add(b.dataset.a);});
+$("eDel").addEventListener("click",del);
+$("bStart").addEventListener("click",function(){if(Object.keys(P).length&&!window.confirm("Start a new tree? The tree on screen will be cleared."))return;P={};nid=1;var me=mk({name:"Me",g:"m"});sel=me.id;touch();$("eName").select();});
+$("bNew").addEventListener("click",function(){if(!window.confirm("Clear the tree on screen?"))return;P={};sel=null;dirty=false;draw();fillSel();showEdit();rel();});
+$("zIn").addEventListener("click",function(){zoom=Math.min(2,zoom+.15);draw();});
+$("zOut").addEventListener("click",function(){zoom=Math.max(.4,zoom-.15);draw();});
+/* ---------- example ---------- */
+$("bEx").addEventListener("click",function(){if(Object.keys(P).length&&dirty&&!window.confirm("Replace the tree on screen with the example?"))return;P={};nid=1;
+ var gf=mk({name:"Kandiah",g:"m",by:"1940"}),gm=mk({name:"Sellamma",g:"f",by:"1945"});link(gf,gm);
+ var mgf=mk({name:"Ramasamy",g:"m",by:"1942"}),mgm=mk({name:"Lakshmi",g:"f",by:"1948"});link(mgf,mgm);
+ var dad=mk({name:"Ravi",g:"m",by:"1970",father:gf.id,mother:gm.id}),uncle=mk({name:"Suresh",g:"m",by:"1966",father:gf.id,mother:gm.id}),aunt=mk({name:"Meena",g:"f",by:"1974",father:gf.id,mother:gm.id});
+ var mom=mk({name:"Priya",g:"f",by:"1973",father:mgf.id,mother:mgm.id}),mama=mk({name:"Kumar",g:"m",by:"1969",father:mgf.id,mother:mgm.id});link(dad,mom);
+ var ua=mk({name:"Vasuki",g:"f",by:"1968"});link(uncle,ua);
+ var me=mk({name:"Arun",g:"m",by:"1998",father:dad.id,mother:mom.id}),sis=mk({name:"Divya",g:"f",by:"2001",father:dad.id,mother:mom.id});
+ mk({name:"Karthik",g:"m",by:"1995",father:uncle.id,mother:ua.id});
+ var mw=mk({name:"Geetha",g:"f",by:"1972"});link(mama,mw);mk({name:"Nila",g:"f",by:"2000",father:mama.id,mother:mw.id});
+ sel=me.id;dirty=false;fit();draw();fillSel();showEdit();$("rA").value=me.id;$("rB").value=uncle.id;rel();});
+/* ---------- save / open / picture ---------- */
+function dl(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+$("bSave").addEventListener("click",function(){if(!Object.keys(P).length)return;dl("family-tree.json",new Blob([JSON.stringify({app:"freenetsave-family-tree",v:1,people:P},null,1)],{type:"application/json"}));dirty=false;});
+$("fOpen").addEventListener("change",function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d.people)throw 0;P={};var mxn=0;
+ Object.keys(d.people).forEach(function(k){var q=d.people[k];P[k]={id:k,name:String(q.name||"").slice(0,60),g:q.g==="f"?"f":"m",by:String(q.by||"").slice(0,4),dy:String(q.dy||"").slice(0,4),father:q.father||null,mother:q.mother||null,sp:Array.isArray(q.sp)?q.sp.slice(0,6):[]};var n=parseInt(k.slice(1),10);if(n>mxn)mxn=n;});
+ nid=mxn+1;sel=Object.keys(P)[0]||null;dirty=false;fit();draw();fillSel();showEdit();rel();}catch(e){alert("That file is not a family tree saved from this page.");}};rd.readAsText(f);this.value="";});
+$("bPng").addEventListener("click",function(){var r=svgText(true);if(!r)return;var img=new Image(),sc=2;img.onload=function(){var c=document.createElement("canvas");c.width=r.w*sc;c.height=r.h*sc;var x=c.getContext("2d");x.scale(sc,sc);x.drawImage(img,0,0);c.toBlob(function(b){dl("family-tree.png",b);},"image/png");};
+ img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(r.svg);});
+$("bPrint").addEventListener("click",function(){var z=zoom;zoom=1;sel=sel;var keep=sel;sel=null;draw();window.print();sel=keep;zoom=z;draw();});
+window.addEventListener("beforeunload",function(e){if(dirty&&Object.keys(P).length){e.preventDefault();e.returnValue="";}});
+/* ---------- relationship finder ---------- */
+function fillSel(){["rA","rB"].forEach(function(i){var v=$(i).value;$(i).innerHTML=Object.keys(P).map(function(k){return '<option value="'+k+'">'+esc(label(P[k]))+(P[k].by?" ("+P[k].by+")":"")+'</option>';}).join("");if(P[v])$(i).value=v;});
+ var ks=Object.keys(P);if(ks.length>1&&$("rA").value===$("rB").value)$("rB").value=ks.find(function(k){return k!==$("rA").value;});}
+$("rA").addEventListener("change",rel);$("rB").addEventListener("change",rel);
+function path(a,b){var prev={},q=[a];prev[a]=null;while(q.length){var id=q.shift();if(id===b)break;var p=P[id];
+ var nb=[[p.father,"U"],[p.mother,"U"]].concat(kids(id).map(function(c){return [c.id,"D"];})).concat(p.sp.map(function(s){return [s,"S"];}));
+ nb.forEach(function(e){if(e[0]&&P[e[0]]&&prev[e[0]]===undefined){prev[e[0]]=[id,e[1]];q.push(e[0]);}});}
+ if(prev[b]===undefined)return null;var nodes=[b],st=[],c=b;while(prev[c]){st.unshift(prev[c][1]);c=prev[c][0];nodes.unshift(c);}return {n:nodes.map(function(k){return P[k];}),s:st.join("")};}
+function older(x,y){var a=yr(x),b=yr(y);if(a===null||b===null||a===b)return 0;return a<b?1:-1;} /* 1: x older than y */
+function T(en,ta,hi){return {en:en,ta:ta,hi:hi};}
+var EN={father:"father",mother:"mother",son:"son",daughter:"daughter",husband:"husband",wife:"wife"};
+function word(p,role){return {U:p.g==="m"?"father":"mother",D:p.g==="m"?"son":"daughter",S:p.g==="m"?"husband":"wife"}[role];}
+function describe(r){var out=[];for(var i=1;i<r.n.length;i++){if(r.s[i-1]==="U"&&r.s[i]==="D"){out.push(r.n[i+1].g==="m"?"brother":"sister");i++;continue;}out.push(word(r.n[i],r.s[i-1]));}return "your "+out.join("'s ");}
+function terms(r,A,B){var s=r.s,n=r.n,m=B.g==="m",am=A.g==="m";
+ var age=older(B,A);
+ switch(s){
+ case"U":return m?T("Father","அப்பா (Appa)","पिता / पापा (Pita / Papa)"):T("Mother","அம்மா (Amma)","माँ (Maa)");
+ case"D":return m?T("Son","மகன் (Magan)","बेटा (Beta)"):T("Daughter","மகள் (Magal)","बेटी (Beti)");
+ case"S":return m?T("Husband","கணவர் (Kanavar)","पति (Pati)"):T("Wife","மனைவி (Manaivi)","पत्नी (Patni)");
+ case"UD":if(m)return age>0?T("Elder brother","அண்ணன் (Annan)","बड़ा भाई (Bada bhai)"):age<0?T("Younger brother","தம்பி (Thambi)","छोटा भाई (Chhota bhai)"):T("Brother","அண்ணன் / தம்பி (Annan / Thambi)","भाई (Bhai)");
+  return age>0?T("Elder sister","அக்கா (Akka)","बड़ी बहन (Badi behen)"):age<0?T("Younger sister","தங்கை (Thangai)","छोटी बहन (Chhoti behen)"):T("Sister","அக்கா / தங்கை (Akka / Thangai)","बहन (Behen)");
+ case"UU":var pf=n[1].g==="m";return m?T("Grandfather ("+(pf?"father's":"mother's")+" side)","தாத்தா (Thatha)",pf?"दादा (Dada)":"नाना (Nana)"):T("Grandmother ("+(pf?"father's":"mother's")+" side)","பாட்டி (Paati)",pf?"दादी (Dadi)":"नानी (Nani)");
+ case"DD":var vs=n[1].g==="m";return m?T("Grandson","பேரன் (Peran)",vs?"पोता (Pota)":"नाती (Nati)"):T("Granddaughter","பேத்தி (Pethi)",vs?"पोती (Poti)":"नातिन (Natin)");
+ case"UUU":return m?T("Great-grandfather","கொள்ளுத் தாத்தா (Kollu thatha)","परदादा / परनाना (Pardada / Parnana)"):T("Great-grandmother","கொள்ளுப் பாட்டி (Kollu paati)","परदादी / परनानी (Pardadi / Parnani)");
+ case"DDD":return m?T("Great-grandson","கொள்ளுப் பேரன் (Kollu peran)","परपोता (Parpota)"):T("Great-granddaughter","கொள்ளுப் பேத்தி (Kollu pethi)","परपोती (Parpoti)");
+ case"UUD":var fs=n[1].g==="m",a2=older(B,n[1]);
+  if(fs&&m)return a2>0?T("Uncle (father's elder brother)","பெரியப்பா (Periyappa)","ताऊ (Tau)"):a2<0?T("Uncle (father's younger brother)","சித்தப்பா (Chithappa)","चाचा (Chacha)"):T("Uncle (father's brother)","பெரியப்பா / சித்தப்பா (Periyappa / Chithappa)","ताऊ / चाचा (Tau / Chacha)");
+  if(fs)return T("Aunt (father's sister)","அத்தை (Athai)","बुआ (Bua)");
+  if(m)return T("Uncle (mother's brother)","மாமா (Mama)","मामा (Mama)");
+  return a2>0?T("Aunt (mother's elder sister)","பெரியம்மா (Periyamma)","मौसी (Mausi)"):a2<0?T("Aunt (mother's younger sister)","சித்தி (Chithi)","मौसी (Mausi)"):T("Aunt (mother's sister)","பெரியம்மா / சித்தி (Periyamma / Chithi)","मौसी (Mausi)");
+ case"UUDS":var fs2=n[1].g==="m",sib=n[3],a3=older(sib,n[1]),sm=sib.g==="m";
+  if(fs2&&sm)return a3>0?T("Aunt (father's elder brother's wife)","பெரியம்மா (Periyamma)","ताई (Tai)"):a3<0?T("Aunt (father's younger brother's wife)","சித்தி (Chithi)","चाची (Chachi)"):T("Aunt (father's brother's wife)","பெரியம்மா / சித்தி (Periyamma / Chithi)","ताई / चाची (Tai / Chachi)");
+  if(fs2)return T("Uncle (father's sister's husband)","மாமா (Mama)","फूफा (Phupha)");
+  if(sm)return T("Aunt (mother's brother's wife)","அத்தை (Athai)","मामी (Mami)");
+  return a3>0?T("Uncle (mother's elder sister's husband)","பெரியப்பா (Periyappa)","मौसा (Mausa)"):a3<0?T("Uncle (mother's younger sister's husband)","சித்தப்பா (Chithappa)","मौसा (Mausa)"):T("Uncle (mother's sister's husband)","பெரியப்பா / சித்தப்பா (Periyappa / Chithappa)","मौसा (Mausa)");
+ case"UDD":var bro=n[2].g==="m",same=(bro===am);
+  if(m)return T("Nephew ("+(bro?"brother's":"sister's")+" son)",same?"மகன் (Magan) — a "+(bro?"brother's":"sister's")+" son is called son":"மருமகன் (Marumagan)",bro?"भतीजा (Bhatija)":"भांजा (Bhanja)");
+  return T("Niece ("+(bro?"brother's":"sister's")+" daughter)",same?"மகள் (Magal) — a "+(bro?"brother's":"sister's")+" daughter is called daughter":"மருமகள் (Marumagal)",bro?"भतीजी (Bhatiji)":"भांजी (Bhanji)");
+ case"SUDD":var bro2=n[3].g==="m",same2=(bro2===(n[1].g==="m"));
+  if(m)return T("Nephew ("+word(n[1],"S")+"'s "+(bro2?"brother's":"sister's")+" son)",same2?"மகன் (Magan)":"மருமகன் (Marumagan)",bro2?"भतीजा (Bhatija)":"भांजा (Bhanja)");
+  return T("Niece ("+word(n[1],"S")+"'s "+(bro2?"brother's":"sister's")+" daughter)",same2?"மகள் (Magal)":"மருமகள் (Marumagal)",bro2?"भतीजी (Bhatiji)":"भांजी (Bhanji)");
+ case"UUDD":var p1=n[1].g==="m",p2=n[3].g==="m",parallel=(p1===p2),hk=p1?(p2?"चचेर":"फुफेर"):(p2?"ममेर":"मौसेर"),hr=p1?(p2?"Chacher":"Phupher"):(p2?"Mamer":"Mausser");
+  var hi=m?hk+"ा भाई ("+hr+"a bhai)":hk+"ी बहन ("+hr+"i behen)";
+  var en=(m?"Cousin, male":"Cousin, female")+" ("+(p1?"father's":"mother's")+" "+(p2?"brother's":"sister's")+" "+(m?"son":"daughter")+")";
+  if(parallel){var ta=m?(age>0?"அண்ணன் (Annan)":age<0?"தம்பி (Thambi)":"அண்ணன் / தம்பி (Annan / Thambi)"):(age>0?"அக்கா (Akka)":age<0?"தங்கை (Thangai)":"அக்கா / தங்கை (Akka / Thangai)");return T(en,ta+" — called like a brother or sister",hi);}
+  var tx=(p1?"அத்தை ":"மாமா ")+(m?"மகன்":"மகள்")+" ("+(p1?"Athai ":"Mama ")+(m?"magan":"magal")+")";return T(en,tx+(m?", often called மச்சான் (Machan) or அத்தான் (Athaan)":", often called மச்சினி (Machini)"),hi);
+ case"SU":return m?T("Father-in-law","மாமனார் (Maamanaar)","ससुर (Sasur)"):T("Mother-in-law","மாமியார் (Maamiyaar)","सास (Saas)");
+ case"DS":return m?T("Son-in-law","மருமகன் (Marumagan)","दामाद (Damaad)"):T("Daughter-in-law","மருமகள் (Marumagal)","बहू (Bahu)");
+ case"DSU":return m?T("Child's father-in-law","சம்பந்தி (Sambandhi)","समधी (Samdhi)"):T("Child's mother-in-law","சம்பந்தி (Sambandhi)","समधन (Samdhan)");
+ case"SUD":var a4=older(B,n[1]);
+  if(am)return m?T("Brother-in-law (wife's brother)","மச்சான் (Machan) / மைத்துனர் (Maithunar)","साला (Saala)"):T("Sister-in-law (wife's sister)","மச்சினி (Machini) / கொழுந்தியா (Kozhunthiya)","साली (Saali)");
+  if(m)return a4>0?T("Brother-in-law (husband's elder brother)","மைத்துனர் (Maithunar)","जेठ (Jeth)"):a4<0?T("Brother-in-law (husband's younger brother)","கொழுந்தன் (Kozhunthan)","देवर (Devar)"):T("Brother-in-law (husband's brother)","மைத்துனர் / கொழுந்தன் (Maithunar / Kozhunthan)","जेठ / देवर (Jeth / Devar)");
+  return T("Sister-in-law (husband's sister)","நாத்தனார் (Naathanaar)","ननद (Nanad)");
+ case"UDS":var sb=n[2],a5=older(sb,A);
+  if(sb.g==="m")return a5>0?T("Sister-in-law (elder brother's wife)","அண்ணி (Anni)","भाभी (Bhabhi)"):T("Sister-in-law (brother's wife)",a5<0?"தம்பி மனைவி (Thambi manaivi)":"அண்ணி / தம்பி மனைவி (Anni / Thambi manaivi)","भाभी (Bhabhi)");
+  return a5>0?T("Brother-in-law (elder sister's husband)","அத்தான் (Athaan)","जीजा (Jija)"):T("Brother-in-law (sister's husband)",a5<0?"தங்கை கணவர் (Thangai kanavar)":"அத்தான் / தங்கை கணவர் (Athaan / Thangai kanavar)","जीजा / बहनोई (Jija / Behnoi)");
+ }
+ return null;}
+function rel(){var a=P[$("rA").value],b=P[$("rB").value],o=$("rOut");
+ if(Object.keys(P).length<2||!a||!b){o.innerHTML='<p class="ft-hint" style="margin:0">Add at least two people, then pick them here.</p>';return;}
+ if(a===b){o.innerHTML='<p class="ft-hint" style="margin:0">Pick two different people.</p>';return;}
+ var r=path(a.id,b.id);if(!r){o.innerHTML='<p class="big">Not connected yet</p><p class="ft-hint" style="margin:0">Link them in the tree first.</p>';return;}
+ var t=terms(r,a,b),d=describe(r);var nb=esc(label(b)),na=esc(label(a));
+ if(!t){o.innerHTML='<p class="big">'+nb+' is '+na+'\'s relative</p><p class="path">Path: '+esc(d.replace(/^your/,na+"'s"))+'</p><p class="ft-hint" style="margin:6px 0 0">This is a far relationship. We show the path instead of one word.</p>';return;}
+ o.innerHTML='<p class="big">'+nb+' is '+na+'\'s '+esc(t.en.toLowerCase().replace(/^(\w)/,function(c){return c;}))+'</p><table><tr><td>English</td><td>'+esc(t.en)+'</td></tr><tr><td>Tamil</td><td>'+esc(t.ta)+'</td></tr><tr><td>Hindi</td><td>'+esc(t.hi)+'</td></tr></table><p class="path">How: '+esc(d.replace(/^your/,na+"'s"))+'</p>';}
+draw();fillSel();
+})();
+</script>
+</body>
+</html>
