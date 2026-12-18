@@ -1,3 +1,4 @@
+html,body{overflow-x:clip}
 /* freenetsave calm look (matches the home page). Used on tools.freenetsave.com hub pages. */
 .hero{background:radial-gradient(900px 420px at 80% 45%,#dbe7ff 0,rgba(219,231,255,0) 70%),linear-gradient(180deg,#f2f6ff,#fff)!important}
 .hero h1{color:#14213d!important;font-weight:800!important;letter-spacing:-.02em!important}

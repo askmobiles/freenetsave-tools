@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Photo, 10 Games — turn any photo into puzzles and printables (free)</title>
+<meta name="description" content="Turn any photo into 10 free games: jigsaw, sliding puzzle, memory, spot the difference, colouring page, pixel art and more. Your photo never leaves your device.">
+<link rel="canonical" href="https://tools.freenetsave.com/photo-games/">
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<link rel="stylesheet" href="../assets/calm.css?v=1">
+<style>
+[hidden]{display:none!important}
+.pg-pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.pg-pick label,.pg-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfd8ea;background:#fff;color:#14213d;font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:10px 15px;cursor:pointer}
+.pg-pick label.pri,.pg-btn.pri{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.pg-btn:hover,.pg-pick label:hover{border-color:#1d4ed8}
+.pg-thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid #e3e8f1}
+.pg-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0 16px}
+.pg-tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid #e3e8f1;background:#fff;border-radius:14px;padding:12px 6px;font:inherit;font-weight:600;font-size:14px;color:#14213d;cursor:pointer}
+.pg-tabs button span{font-size:24px;line-height:1}
+.pg-tabs button.on{border-color:#1d4ed8;background:#eef3ff;color:#1d4ed8}
+.pg-stage{background:#fff;border:1px solid #e3e8f1;border-radius:18px;padding:16px}
+.pg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pg-bar .lab{font-weight:600;color:#46536b;font-size:14px}
+.pg-seg{display:inline-flex;border:1px solid #cfd8ea;border-radius:10px;overflow:hidden}
+.pg-seg button{border:0;background:#fff;padding:8px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:#25324a}
+.pg-seg button.on{background:#14213d;color:#fff}
+.pg-msg{font-weight:700;color:#14213d;margin:10px 0 0;min-height:1.4em}
+.pg-win{color:#15803d}
+.board{position:relative;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.tile{position:absolute;background-repeat:no-repeat;box-sizing:border-box;border:1px solid rgba(255,255,255,.7);transition:left .12s,top .12s,transform .15s}
+.jig-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.jig-board{background:#f2f6ff;outline:2px dashed #b8c7e6;border-radius:6px}
+.jig-tray{position:relative;background:#fafbfe;border:1px solid #e3e8f1;border-radius:12px;min-height:300px}
+.jp{position:absolute;cursor:grab;box-shadow:0 2px 6px rgba(20,33,61,.25);border:1px solid #fff;touch-action:none}
+.jp.ok{box-shadow:none;cursor:default}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:520px;margin:0 auto}
+.card{aspect-ratio:1;border-radius:12px;background:#1d4ed8;background-image:radial-gradient(circle at 30% 30%,#3b82f6,#1d4ed8);cursor:pointer;background-size:cover;border:0;padding:0}
+.card.open{background-color:#fff}
+.card.done{opacity:.55}
+.spot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.spot canvas{width:100%;height:auto;border-radius:10px;cursor:crosshair;border:1px solid #e3e8f1}
+.pg-out canvas{max-width:100%;height:auto;display:block;margin:0 auto;border:1px solid #e3e8f1;border-radius:8px}
+.pal{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.pal button{width:40px;height:40px;border-radius:10px;border:2px solid #fff;box-shadow:0 0 0 1px #cfd8ea;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);cursor:pointer}
+.pal button.on{box-shadow:0 0 0 3px #f97316}
+.pg-note{font-size:14px;color:#56627a;margin:8px 0 0}
+#printArea{display:none}
+@media (max-width:760px){.pg-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.pg-tabs button{font-size:11.5px;padding:9px 2px}.pg-tabs button span{font-size:20px}.jig-wrap{grid-template-columns:minmax(0,1fr)}.spot{grid-template-columns:minmax(0,1fr)}}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{display:block;position:absolute;left:0;top:0;width:100%}#printArea img{max-width:100%;max-height:235mm;display:block;margin:0 auto}#printArea h2{font:700 16pt Arial,sans-serif;margin:0 0 4mm}#printArea p{font:10pt Arial,sans-serif}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hide-embed ctop">
+    <img src="../assets/img/fox/s/fox-celebrate.webp" width="432" height="440" alt="">
+    <div><h1>One Photo, 10 Games</h1>
+    <p class="sub">Pick any photo and turn it into puzzles, games and pages to print. Your photo never leaves your device.</p></div>
+  </div>
+
+  <div class="pg-pick">
+    <label class="pri">📷 Choose a photo<input type="file" id="file" accept="image/*" hidden></label>
+    <button type="button" class="pg-btn" id="sample">Use the fox photo</button>
+    <img class="pg-thumb" id="thumb" alt="Your photo" hidden>
+  </div>
+
+  <div class="pg-tabs" id="tabs">
+    <button type="button" data-g="jigsaw"><span>🧩</span>Jigsaw</button>
+    <button type="button" data-g="slide"><span>🔢</span>Sliding</button>
+    <button type="button" data-g="memory"><span>🃏</span>Memory</button>
+    <button type="button" data-g="spot"><span>🔍</span>Spot the difference</button>
+    <button type="button" data-g="rotate"><span>🔄</span>Turn the tiles</button>
+    <button type="button" data-g="swap"><span>🔀</span>Swap puzzle</button>
+    <button type="button" data-g="colour"><span>🖍️</span>Colouring page</button>
+    <button type="button" data-g="pixel"><span>🟦</span>Pixel art</button>
+    <button type="button" data-g="maze"><span>🌀</span>Photo maze</button>
+    <button type="button" data-g="cut"><span>✂️</span>Cut-out puzzle</button>
+  </div>
+
+  <div class="pg-stage" id="stage"><p class="pg-note" style="margin:0">Choose a photo, or use the fox photo, to start.</p></div>
+  <p class="note">🔒 Your photo stays on your device. Nothing is uploaded or saved.</p>
+  <div id="printArea"></div>
+</div>
+<script src="../assets/embed.js?v=14"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var SRC=null,SQ=null,game="jigsaw",timer=null;
+/* ---------- photo ---------- */
+function load(url){var im=new Image();im.onload=function(){
+  var s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=720;var x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,720,720);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,720,720);
+  SQ=c;SRC=c.toDataURL("image/jpeg",.9);$("thumb").src=SRC;$("thumb").hidden=false;start(game);};im.src=url;}
+$("file").addEventListener("change",function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){load(r.result);};r.readAsDataURL(f);});
+$("sample").addEventListener("click",function(){load("../assets/img/fox/s/fox-maze.webp");});
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;start(b.dataset.g);});
+function setTab(){document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.g===game);});}
+function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstElementChild;}
+function seg(id,opts,val,cb){var h='<span class="pg-seg" id="'+id+'">'+opts.map(function(o){return '<button type="button" data-v="'+o[0]+'" class="'+(String(o[0])===String(val)?"on":"")+'">'+o[1]+'</button>';}).join("")+'</span>';
+  setTimeout(function(){var s=$(id);if(s)s.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;s.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});cb(b.dataset.v);});},0);return h;}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function size(){return Math.min(520,$("stage").clientWidth-34);}
+var OPT={jigsaw:4,slide:3,rotate:4,swap:4,pixel:32,maze:12,cut:4,colour:"medium"};
+function msg(t,win){var m=$("pgMsg");if(m){m.textContent=t;m.className="pg-msg"+(win?" pg-win":"");}}
+var t0=0;function clock(prefix){clearInterval(timer);t0=Date.now();timer=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);msg(prefix+" · "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0"));},1000);}
+function done(t){clearInterval(timer);var s=Math.floor((Date.now()-t0)/1000);msg("🎉 "+t+" Time: "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0"),true);}
+function start(g){game=g;setTab();clearInterval(timer);var st=$("stage");if(!SQ){st.innerHTML='<p class="pg-note" style="margin:0">Choose a photo, or use the fox photo, to start.</p>';return;}
+  ({jigsaw:jigsaw,slide:slide,memory:memory,spot:spot,rotate:rotate,swap:swap,colour:colour,pixel:pixel,maze:maze,cut:cut})[g](st);}
+/* ---------- 1. jigsaw ---------- */
+function jigsaw(st){var n=+OPT.jigsaw;
+  st.innerHTML='<div class="pg-bar"><span class="lab">Pieces</span>'+seg("jn",[[3,"9"],[4,"16"],[5,"25"],[6,"36"]],n,function(v){OPT.jigsaw=v;jigsaw(st);})+'<button type="button" class="pg-btn" id="again">New game</button></div><div class="jig-wrap"><div class="board jig-board" id="jb"></div><div class="jig-tray" id="jt"></div></div><p class="pg-msg" id="pgMsg"></p><p class="pg-note">Drag each piece onto the board. It clicks into place when it is close.</p>';
+  $("again").onclick=function(){jigsaw(st);};
+  var wide=st.clientWidth>760,S=Math.min(wide?(st.clientWidth-60)/2:st.clientWidth-34,460),p=S/n,b=$("jb"),tr=$("jt");b.style.width=b.style.height=S+"px";tr.style.height=(wide?S:Math.max(S*0.9,260))+"px";
+  var left=n*n;clock("Pieces left: "+left);
+  var trW=tr.clientWidth,trH=tr.clientHeight;
+  shuffle(Array.from({length:n*n},function(_,i){return i;})).forEach(function(i){var r=Math.floor(i/n),c=i%n,d=document.createElement("div");d.className="jp";
+   d.style.width=d.style.height=p+"px";d.style.backgroundImage="url("+SRC+")";d.style.backgroundSize=S+"px "+S+"px";d.style.backgroundPosition=(-c*p)+"px "+(-r*p)+"px";
+   d.style.left=Math.random()*Math.max(1,trW-p)+"px";d.style.top=Math.random()*Math.max(1,trH-p)+"px";tr.appendChild(d);
+   d.addEventListener("pointerdown",function(e){if(d.classList.contains("ok"))return;e.preventDefault();d.setPointerCapture(e.pointerId);
+    var rect=d.getBoundingClientRect(),ox=e.clientX-rect.left,oy=e.clientY-rect.top;
+    document.body.appendChild(d);d.style.position="fixed";d.style.zIndex=50;d.style.left=(e.clientX-ox)+"px";d.style.top=(e.clientY-oy)+"px";
+    function mv(ev){d.style.left=(ev.clientX-ox)+"px";d.style.top=(ev.clientY-oy)+"px";}
+    function up(ev){d.removeEventListener("pointermove",mv);d.removeEventListener("pointerup",up);d.style.zIndex="";var br=b.getBoundingClientRect(),x=ev.clientX-ox-br.left,y=ev.clientY-oy-br.top;
+     if(Math.abs(x-c*p)<p*.35&&Math.abs(y-r*p)<p*.35){b.appendChild(d);d.style.position="absolute";d.style.left=c*p+"px";d.style.top=r*p+"px";d.classList.add("ok");left--;msg("Pieces left: "+left);if(!left)done("You finished the jigsaw!");}
+     else{var tR=tr.getBoundingClientRect();tr.appendChild(d);d.style.position="absolute";d.style.left=Math.min(Math.max(0,ev.clientX-ox-tR.left),trW-p)+"px";d.style.top=Math.min(Math.max(0,ev.clientY-oy-tR.top),trH-p)+"px";}}
+    d.addEventListener("pointermove",mv);d.addEventListener("pointerup",up);});});}
+/* ---------- tile helpers ---------- */
+function tiles(st,n,html){var S=size(),p=S/n;var b=$("tb");b.style.width=b.style.height=S+"px";b.innerHTML="";return {S:S,p:p,b:b};}
+function tileDiv(S,p,i,n){var d=document.createElement("div");d.className="tile";d.style.width=d.style.height=p+"px";d.style.backgroundImage="url("+SRC+")";d.style.backgroundSize=S+"px "+S+"px";d.style.backgroundPosition=(-(i%n)*p)+"px "+(-Math.floor(i/n)*p)+"px";return d;}
+/* ---------- 2. sliding ---------- */
+function slide(st){var n=+OPT.slide;
+  st.innerHTML='<div class="pg-bar"><span class="lab">Size</span>'+seg("sn",[[3,"3×3"],[4,"4×4"],[5,"5×5"]],n,function(v){OPT.slide=v;slide(st);})+'<button type="button" class="pg-btn" id="again">Shuffle</button></div><div class="board" id="tb"></div><p class="pg-msg" id="pgMsg"></p><p class="pg-note">Tap a piece next to the empty space to slide it. Put the picture back together.</p>';
+  $("again").onclick=function(){slide(st);};var T=tiles(st,n),pos=[],moves=0,N=n*n,blank=N-1;for(var i=0;i<N;i++)pos[i]=i;
+  function nb(k){var r=Math.floor(k/n),c=k%n,o=[];if(r>0)o.push(k-n);if(r<n-1)o.push(k+n);if(c>0)o.push(k-1);if(c<n-1)o.push(k+1);return o;}
+  var bp=N-1;for(var s=0;s<n*n*30;s++){var o=nb(bp),t=o[Math.floor(Math.random()*o.length)],ti=pos.indexOf(t);pos[ti]=bp;pos[blank]=t;bp=t;}
+  var ds=[];for(i=0;i<N;i++){if(i===blank){ds.push(null);continue;}var d=tileDiv(T.S,T.p,i,n);T.b.appendChild(d);ds.push(d);(function(i){d.addEventListener("click",function(){var k=pos[i],e=pos[blank];if(nb(k).indexOf(e)<0)return;pos[blank]=k;pos[i]=e;moves++;place();check();});})(i);}
+  function place(){ds.forEach(function(d,i){if(!d)return;d.style.left=(pos[i]%n)*T.p+"px";d.style.top=Math.floor(pos[i]/n)*T.p+"px";});}
+  function check(){msg("Moves: "+moves);if(pos.every(function(v,i){return v===i;})){var d=tileDiv(T.S,T.p,blank,n);d.style.left=(blank%n)*T.p+"px";d.style.top=Math.floor(blank/n)*T.p+"px";T.b.appendChild(d);done("Solved in "+moves+" moves!");}}
+  place();clock("Moves: 0");}
+/* ---------- 3. memory ---------- */
+function memory(st){var pairs=8,cols=4,rows=2,w=SQ.width/cols,h=SQ.height/rows,imgs=[];
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var cv=document.createElement("canvas");cv.width=cv.height=200;var x=cv.getContext("2d"),m=Math.min(w,h);x.drawImage(SQ,c*w+(w-m)/2,r*h+(h-m)/2,m,m,0,0,200,200);imgs.push(cv.toDataURL("image/jpeg",.85));}
+  st.innerHTML='<div class="pg-bar"><button type="button" class="pg-btn" id="again">New game</button></div><div class="mem" id="mem"></div><p class="pg-msg" id="pgMsg"></p><p class="pg-note">Turn over two cards at a time. Find all 8 matching pairs.</p>';
+  $("again").onclick=function(){memory(st);};
+  var deck=shuffle(imgs.map(function(u,i){return i;}).concat(imgs.map(function(u,i){return i;}))),open=[],found=0,tries=0,lock=false;
+  deck.forEach(function(k){var b=document.createElement("button");b.type="button";b.className="card";b.setAttribute("aria-label","Card");$("mem").appendChild(b);
+   b.addEventListener("click",function(){if(lock||b.classList.contains("open"))return;b.classList.add("open");b.style.backgroundImage="url("+imgs[k]+")";open.push([b,k]);
+    if(open.length===2){tries++;lock=true;var a=open[0],c=open[1];if(a[1]===c[1]){a[0].classList.add("done");c[0].classList.add("done");open=[];lock=false;found++;msg("Pairs found: "+found+" of 8 · Tries: "+tries);if(found===8)done("All pairs found in "+tries+" tries!");}
+     else setTimeout(function(){[a,c].forEach(function(o){o[0].classList.remove("open");o[0].style.backgroundImage="";});open=[];lock=false;msg("Pairs found: "+found+" of 8 · Tries: "+tries);},800);}});});
+  clock("Pairs found: 0 of 8");}
+/* ---------- 4. spot the difference ---------- */
+function spot(st){var S=480,A=document.createElement("canvas"),B=document.createElement("canvas");A.width=A.height=B.width=B.height=S;
+  A.getContext("2d").drawImage(SQ,0,0,S,S);var x=B.getContext("2d");x.drawImage(SQ,0,0,S,S);
+  var spots=[],kinds=shuffle(["hue","flip","blur","erase","star","dark","hue"]).slice(0,5),R=34;
+  function free(cx,cy){return spots.every(function(s){return Math.hypot(s.x-cx,s.y-cy)>R*2.4;});}
+  kinds.forEach(function(k){var cx,cy,g=0;do{cx=R+20+Math.random()*(S-2*R-40);cy=R+20+Math.random()*(S-2*R-40);}while(!free(cx,cy)&&g++<200);spots.push({x:cx,y:cy,f:false});
+   x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();
+   if(k==="hue"){x.filter="hue-rotate(150deg) saturate(1.6)";x.drawImage(A,0,0);}
+   else if(k==="flip"){x.translate(cx*2,0);x.scale(-1,1);x.drawImage(A,0,0);}
+   else if(k==="blur"){x.filter="blur(5px)";x.drawImage(A,0,0);}
+   else if(k==="dark"){x.filter="brightness(.45)";x.drawImage(A,0,0);}
+   else if(k==="erase"){var d=A.getContext("2d").getImageData(cx-R,cy-R-4,1,1).data;x.fillStyle="rgb("+d[0]+","+d[1]+","+d[2]+")";x.fillRect(cx-R,cy-R,2*R,2*R);}
+   else{x.fillStyle="#facc15";x.beginPath();for(var i=0;i<10;i++){var a=i*Math.PI/5-Math.PI/2,rr=i%2?R*.4:R*.9;x.lineTo(cx+rr*Math.cos(a),cy+rr*Math.sin(a));}x.fill();}
+   x.restore();});
+  st.innerHTML='<div class="pg-bar"><button type="button" class="pg-btn" id="again">New pictures</button><button type="button" class="pg-btn" id="show">Show the answers</button><button type="button" class="pg-btn" id="prt">Print</button></div><div class="spot"><div id="sa"></div><div id="sb"></div></div><p class="pg-msg" id="pgMsg"></p><p class="pg-note">The two pictures have 5 differences. Tap them on either picture.</p>';
+  var a2=document.createElement("canvas"),b2=document.createElement("canvas");[a2,b2].forEach(function(c){c.width=c.height=S;});
+  function paint(){a2.getContext("2d").drawImage(A,0,0);b2.getContext("2d").drawImage(B,0,0);[a2,b2].forEach(function(c){var g=c.getContext("2d");spots.forEach(function(s){if(!s.f&&!s.show)return;g.strokeStyle=s.f?"#16a34a":"#f97316";g.lineWidth=5;g.beginPath();g.arc(s.x,s.y,R+6,0,7);g.stroke();});});}
+  $("sa").appendChild(a2);$("sb").appendChild(b2);paint();var found=0;
+  [a2,b2].forEach(function(c){c.addEventListener("click",function(e){var r=c.getBoundingClientRect(),px=(e.clientX-r.left)*S/r.width,py=(e.clientY-r.top)*S/r.height;
+   spots.forEach(function(s){if(!s.f&&Math.hypot(s.x-px,s.y-py)<R+14){s.f=true;found++;}});paint();msg("Found: "+found+" of 5");if(found===5)done("You found all 5!");});});
+  $("again").onclick=function(){spot(st);};$("show").onclick=function(){spots.forEach(function(s){s.show=true;});paint();};
+  $("prt").onclick=function(){var c=document.createElement("canvas");c.width=S;c.height=S*2+30;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(A,0,0);g.drawImage(B,0,S+30);
+   printOut("Spot the 5 differences",c.toDataURL("image/jpeg",.92),"Circle the 5 things that are different in the bottom picture.");};
+  clock("Found: 0 of 5");}
+/* ---------- 5. rotate ---------- */
+function rotate(st){var n=+OPT.rotate;
+  st.innerHTML='<div class="pg-bar"><span class="lab">Size</span>'+seg("rn",[[3,"3×3"],[4,"4×4"],[5,"5×5"],[6,"6×6"]],n,function(v){OPT.rotate=v;rotate(st);})+'<button type="button" class="pg-btn" id="again">New game</button></div><div class="board" id="tb"></div><p class="pg-msg" id="pgMsg"></p><p class="pg-note">Tap a square to turn it. Turn every square the right way up.</p>';
+  $("again").onclick=function(){rotate(st);};var T=tiles(st,n),rot=[],moves=0;
+  for(var i=0;i<n*n;i++){rot[i]=Math.floor(Math.random()*4);var d=tileDiv(T.S,T.p,i,n);d.style.left=(i%n)*T.p+"px";d.style.top=Math.floor(i/n)*T.p+"px";d.style.transform="rotate("+rot[i]*90+"deg)";T.b.appendChild(d);
+   (function(i,d){d.addEventListener("click",function(){rot[i]=(rot[i]+1)%4;d.style.transform="rotate("+rot[i]*90+"deg)";moves++;msg("Turns: "+moves);if(rot.every(function(v){return v===0;}))done("All the right way up!");});})(i,d);}
+  if(rot.every(function(v){return v===0;})){rot[0]=1;T.b.firstChild.style.transform="rotate(90deg)";}clock("Turns: 0");}
+/* ---------- 6. swap ---------- */
+function swap(st){var n=+OPT.swap;
+  st.innerHTML='<div class="pg-bar"><span class="lab">Size</span>'+seg("wn",[[3,"3×3"],[4,"4×4"],[5,"5×5"],[6,"6×6"]],n,function(v){OPT.swap=v;swap(st);})+'<button type="button" class="pg-btn" id="again">New game</button></div><div class="board" id="tb"></div><p class="pg-msg" id="pgMsg"></p><p class="pg-note">Tap two squares to swap them. Put the picture back together.</p>';
+  $("again").onclick=function(){swap(st);};var T=tiles(st,n),N=n*n,at=shuffle(Array.from({length:N},function(_,i){return i;})),sel=-1,moves=0,ds=[];
+  if(at.every(function(v,i){return v===i;})){var t=at[0];at[0]=at[1];at[1]=t;}
+  for(var i=0;i<N;i++){var d=tileDiv(T.S,T.p,i,n);T.b.appendChild(d);ds.push(d);(function(i){d.addEventListener("click",function(){
+    if(sel<0){sel=i;ds[i].style.outline="3px solid #f97316";ds[i].style.zIndex=2;return;}ds[sel].style.outline="";ds[sel].style.zIndex="";if(sel!==i){var t=at[sel];at[sel]=at[i];at[i]=t;moves++;place();}sel=-1;msg("Swaps: "+moves);
+    if(at.every(function(v,k){return v===k;}))done("Picture fixed in "+moves+" swaps!");});})(i);}
+  function place(){ds.forEach(function(d,i){d.style.left=(at[i]%n)*T.p+"px";d.style.top=Math.floor(at[i]/n)*T.p+"px";});}place();clock("Swaps: 0");}
+/* ---------- 7. colouring page ---------- */
+function edges(detail){var S=720,c=document.createElement("canvas");c.width=c.height=S;var g=c.getContext("2d");g.filter="blur("+(detail==="simple"?3:detail==="medium"?1.6:0.8)+"px)";g.drawImage(SQ,0,0);g.filter="none";
+  var d=g.getImageData(0,0,S,S).data,L=new Float32Array(S*S);for(var i=0;i<S*S;i++)L[i]=d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;
+  var E=new Float32Array(S*S),mx=0;for(var y=1;y<S-1;y++)for(var x=1;x<S-1;x++){var k=y*S+x,gx=L[k-S+1]+2*L[k+1]+L[k+S+1]-L[k-S-1]-2*L[k-1]-L[k+S-1],gy=L[k+S-1]+2*L[k+S]+L[k+S+1]-L[k-S-1]-2*L[k-S]-L[k-S+1],m=Math.sqrt(gx*gx+gy*gy);E[k]=m;if(m>mx)mx=m;}
+  var th=mx*(detail==="simple"?0.28:detail==="medium"?0.18:0.11),out=g.createImageData(S,S),o=out.data,w=detail==="simple"?2:1;
+  for(i=0;i<S*S*4;i++)o[i]=255;
+  for(y=w;y<S-w;y++)for(x=w;x<S-w;x++){if(E[y*S+x]>th){for(var dy=-w+1;dy<w;dy++)for(var dx=-w+1;dx<w;dx++){var q=((y+dy)*S+x+dx)*4;o[q]=o[q+1]=o[q+2]=25;}}}
+  g.putImageData(out,0,0);g.strokeStyle="#14213d";g.lineWidth=4;g.strokeRect(2,2,S-4,S-4);return c;}
+function colour(st){var c=edges(OPT.colour);
+  st.innerHTML='<div class="pg-bar"><span class="lab">Lines</span>'+seg("cn",[["simple","Simple"],["medium","Medium"],["detailed","Detailed"]],OPT.colour,function(v){OPT.colour=v;colour(st);})+'<button type="button" class="pg-btn pri" id="prt">Print</button><button type="button" class="pg-btn" id="dl">Download</button></div><div class="pg-out" id="out"></div><p class="pg-note">Photos with a clear subject and a plain background make the best colouring pages.</p>';
+  $("out").appendChild(c);$("prt").onclick=function(){printOut("Colouring page",c.toDataURL("image/png"),"Made with freenetsave.com");};$("dl").onclick=function(){dlc(c,"colouring-page.png");};}
+/* ---------- 8. pixel art ---------- */
+function pixel(st){var n=+OPT.pixel,K=8,c=document.createElement("canvas");c.width=c.height=n;var g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(SQ,0,0,n,n);
+  var d=g.getImageData(0,0,n,n).data,px=[];for(var i=0;i<n*n;i++)px.push([d[i*4],d[i*4+1],d[i*4+2]]);
+  var cen=[];for(i=0;i<K;i++)cen.push(px[Math.floor((i+.5)*px.length/K)].slice());
+  var lab=new Array(px.length);for(var it=0;it<10;it++){var sum=cen.map(function(){return [0,0,0,0];});px.forEach(function(p,j){var b=0,bd=1e9;cen.forEach(function(q,k){var dd=(p[0]-q[0])*(p[0]-q[0])+(p[1]-q[1])*(p[1]-q[1])+(p[2]-q[2])*(p[2]-q[2]);if(dd<bd){bd=dd;b=k;}});lab[j]=b;var s=sum[b];s[0]+=p[0];s[1]+=p[1];s[2]+=p[2];s[3]++;});cen=cen.map(function(q,k){var s=sum[k];return s[3]?[s[0]/s[3],s[1]/s[3],s[2]/s[3]]:q;});}
+  var hex=cen.map(function(q){return "rgb("+q.map(Math.round).join(",")+")";}),filled=new Array(n*n).fill(false),cur=0,mode="play";
+  st.innerHTML='<div class="pg-bar"><span class="lab">Squares</span>'+seg("pn",[[16,"16"],[24,"24"],[32,"32"],[48,"48"]],n,function(v){OPT.pixel=v;pixel(st);})+'<button type="button" class="pg-btn" id="fill">Show the picture</button><button type="button" class="pg-btn pri" id="prt">Print colour by number</button></div><div class="pal" id="pal"></div><div class="pg-out"><canvas id="pc"></canvas></div><p class="pg-msg" id="pgMsg"></p><p class="pg-note">Pick a colour, then tap the squares with its number. Or print it and colour with pencils.</p>';
+  $("pal").innerHTML=hex.map(function(h,k){return '<button type="button" data-k="'+k+'" style="background:'+h+'" class="'+(k?"":"on")+'">'+(k+1)+'</button>';}).join("");
+  var cv=$("pc"),S=Math.min(size(),560),cell=Math.floor(S/n);S=cell*n;cv.width=cv.height=S;var x=cv.getContext("2d");
+  function draw(numbers){x.fillStyle="#fff";x.fillRect(0,0,S,S);x.font=Math.max(7,Math.floor(cell*.5))+"px Arial";x.textAlign="center";x.textBaseline="middle";
+   for(var j=0;j<n*n;j++){var cx=(j%n)*cell,cy=Math.floor(j/n)*cell;if(filled[j]){x.fillStyle=hex[lab[j]];x.fillRect(cx,cy,cell,cell);}else if(cell>=10){x.fillStyle="#56627a";x.fillText(lab[j]+1,cx+cell/2,cy+cell/2+1);}}
+   x.strokeStyle="#d4dceb";x.lineWidth=1;for(var k=0;k<=n;k++){x.beginPath();x.moveTo(k*cell+.5,0);x.lineTo(k*cell+.5,S);x.stroke();x.beginPath();x.moveTo(0,k*cell+.5);x.lineTo(S,k*cell+.5);x.stroke();}}
+  var left=n*n;draw();msg("Squares left: "+left);
+  $("pal").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=+b.dataset.k;$("pal").querySelectorAll("button").forEach(function(z){z.classList.toggle("on",z===b);});});
+  function paint(e){var r=cv.getBoundingClientRect(),j=Math.floor((e.clientY-r.top)*S/r.height/cell)*n+Math.floor((e.clientX-r.left)*S/r.width/cell);if(j<0||j>=n*n||filled[j]||lab[j]!==cur)return;filled[j]=true;left--;draw();msg(left?"Squares left: "+left:"🎉 Picture finished!",!left);}
+  var down=false;cv.addEventListener("pointerdown",function(e){down=true;paint(e);});cv.addEventListener("pointermove",function(e){if(down)paint(e);});window.addEventListener("pointerup",function(){down=false;});
+  $("fill").onclick=function(){filled.fill(true);left=0;draw();msg("Here is the finished picture.");};
+  $("prt").onclick=function(){var P=900,pc=Math.floor(P/n);P=pc*n;var c2=document.createElement("canvas");c2.width=P;c2.height=P+70;var y=c2.getContext("2d");y.fillStyle="#fff";y.fillRect(0,0,P,P+70);
+   y.font=Math.max(8,Math.floor(pc*.5))+"px Arial";y.textAlign="center";y.textBaseline="middle";y.fillStyle="#333";for(var j=0;j<n*n;j++)y.fillText(lab[j]+1,(j%n)*pc+pc/2,Math.floor(j/n)*pc+pc/2+1);
+   y.strokeStyle="#999";for(var k=0;k<=n;k++){y.beginPath();y.moveTo(k*pc+.5,0);y.lineTo(k*pc+.5,P);y.stroke();y.beginPath();y.moveTo(0,k*pc+.5);y.lineTo(P,k*pc+.5);y.stroke();}
+   var bw=P/K;hex.forEach(function(h,k){y.fillStyle=h;y.fillRect(k*bw+6,P+14,bw-12,44);y.fillStyle="#fff";y.font="bold 22px Arial";y.fillText(k+1,k*bw+bw/2,P+37);});
+   printOut("Colour by number",c2.toDataURL("image/png"),"Colour each square with the colour of its number.");};}
+/* ---------- 9. photo maze ---------- */
+function mazeGen(n){var W=[],seen=[],st=[[0,0]];for(var i=0;i<n*n;i++){W.push([1,1,1,1]);seen.push(0);}seen[0]=1;
+  while(st.length){var c=st[st.length-1],x=c[0],y=c[1],o=[];[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]].forEach(function(d){var nx=x+d[0],ny=y+d[1];if(nx>=0&&ny>=0&&nx<n&&ny<n&&!seen[ny*n+nx])o.push([nx,ny,d[2],d[3]]);});
+   if(!o.length){st.pop();continue;}var p=o[Math.floor(Math.random()*o.length)];W[y*n+x][p[2]]=0;W[p[1]*n+p[0]][p[3]]=0;seen[p[1]*n+p[0]]=1;st.push([p[0],p[1]]);}return W;}
+function mazeSolve(W,n){var prev={0:-1},q=[0];while(q.length){var k=q.shift();if(k===n*n-1)break;var x=k%n,y=Math.floor(k/n);[[0,-n,0],[1,1,1],[2,n,2],[3,-1,3]].forEach(function(d){if(W[k][d[0]])return;var j=k+d[1];if(prev[j]===undefined){prev[j]=k;q.push(j);}});}var p=[],c=n*n-1;while(c>=0){p.unshift(c);c=prev[c];}return p;}
+function mazeCanvas(W,n,sol,fade){var S=720,c=document.createElement("canvas");c.width=c.height=S;var g=c.getContext("2d"),m=24,cs=(S-2*m)/n;g.fillStyle="#fff";g.fillRect(0,0,S,S);
+  g.globalAlpha=fade;g.drawImage(SQ,m,m,S-2*m,S-2*m);g.globalAlpha=1;g.strokeStyle="#14213d";g.lineWidth=Math.max(3,cs/7);g.lineCap="round";
+  for(var k=0;k<n*n;k++){var x=m+(k%n)*cs,y=m+Math.floor(k/n)*cs,w=W[k];if(k===0)w=[0,w[1],w[2],w[3]];if(k===n*n-1)w=[w[0],w[1],0,w[3]];
+   if(w[0]){g.beginPath();g.moveTo(x,y);g.lineTo(x+cs,y);g.stroke();}if(w[3]){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+cs);g.stroke();}if(k%n===n-1&&w[1]){g.beginPath();g.moveTo(x+cs,y);g.lineTo(x+cs,y+cs);g.stroke();}if(k>=n*(n-1)&&w[2]){g.beginPath();g.moveTo(x,y+cs);g.lineTo(x+cs,y+cs);g.stroke();}}
+  if(sol){g.strokeStyle="#f97316";g.lineWidth=Math.max(3,cs/4);g.beginPath();sol.forEach(function(k,i){var x=m+(k%n+.5)*cs,y=m+(Math.floor(k/n)+.5)*cs;if(i)g.lineTo(x,y);else g.moveTo(x,y-cs/2-m/2);});g.lineTo(m+(n-.5)*cs,S-m/2);g.stroke();}
+  g.font="bold 18px Arial";g.fillStyle="#16a34a";g.fillText("START",m,16);g.fillStyle="#dc2626";g.textAlign="right";g.fillText("FINISH",S-m,S-4);return c;}
+function maze(st){var n=+OPT.maze,W=mazeGen(n),sol=mazeSolve(W,n),show=false;
+  st.innerHTML='<div class="pg-bar"><span class="lab">Maze</span>'+seg("mn",[[8,"Easy"],[12,"Medium"],[18,"Hard"],[26,"Very hard"]],n,function(v){OPT.maze=v;maze(st);})+'<button type="button" class="pg-btn" id="again">New maze</button><button type="button" class="pg-btn" id="sol">Show the way</button><button type="button" class="pg-btn pri" id="prt">Print</button></div><div class="pg-out" id="out"></div><p class="pg-note">Find the way from START to FINISH through your photo. Print it and use a pencil.</p>';
+  function d(){$("out").innerHTML="";$("out").appendChild(mazeCanvas(W,n,show?sol:null,.38));}d();
+  $("again").onclick=function(){maze(st);};$("sol").onclick=function(){show=!show;this.textContent=show?"Hide the way":"Show the way";d();};
+  $("prt").onclick=function(){printOut("Photo maze",mazeCanvas(W,n,null,.38).toDataURL("image/jpeg",.92),"Find the way from START to FINISH.");};}
+/* ---------- 10. cut-out puzzle ---------- */
+function cut(st){var n=+OPT.cut;
+  st.innerHTML='<div class="pg-bar"><span class="lab">Pieces</span>'+seg("un",[[3,"9"],[4,"16"],[5,"25"],[6,"36"]],n,function(v){OPT.cut=v;cut(st);})+'<button type="button" class="pg-btn pri" id="prt">Print</button></div><div class="pg-out" id="out"></div><p class="pg-note">Print, glue on card, cut along the dashed lines, mix the pieces and put them back together. The small numbers on the back side help grown-ups check.</p>';
+  function mk(){var S=900,c=document.createElement("canvas");c.width=c.height=S;var g=c.getContext("2d");g.drawImage(SQ,0,0,S,S);var p=S/n;g.setLineDash([12,8]);g.lineWidth=3;g.strokeStyle="#fff";
+   for(var k=1;k<n;k++){g.beginPath();g.moveTo(k*p,0);g.lineTo(k*p,S);g.stroke();g.beginPath();g.moveTo(0,k*p);g.lineTo(S,k*p);g.stroke();}
+   g.strokeStyle="#14213d";g.lineDashOffset=10;for(k=1;k<n;k++){g.beginPath();g.moveTo(k*p,0);g.lineTo(k*p,S);g.stroke();g.beginPath();g.moveTo(0,k*p);g.lineTo(S,k*p);g.stroke();}
+   g.setLineDash([]);g.strokeRect(1.5,1.5,S-3,S-3);g.font="bold 16px Arial";for(var i=0;i<n*n;i++){var x=(i%n)*p+6,y=Math.floor(i/n)*p+20;g.fillStyle="rgba(255,255,255,.8)";g.fillRect(x-3,y-15,26,20);g.fillStyle="#14213d";g.fillText(i+1,x,y);}return c;}
+  var c=mk();$("out").appendChild(c);$("prt").onclick=function(){printOut("Cut-out puzzle",c.toDataURL("image/jpeg",.92),"Cut along the dashed lines. Numbers show where each piece goes.");};}
+/* ---------- print + download ---------- */
+function printOut(title,url,note){$("printArea").innerHTML='<h2>'+title+'</h2><img src="'+url+'" alt=""><p>'+note+' · freenetsave.com</p>';var im=$("printArea").querySelector("img");
+  if(im.complete)window.print();else im.onload=function(){window.print();};}
+function dlc(c,name){c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);});}
+var rs;window.addEventListener("resize",function(){clearTimeout(rs);rs=setTimeout(function(){if(SQ&&["jigsaw","slide","rotate","swap"].indexOf(game)>=0){}},300);});
+setTab();
+})();
+</script>
+</body>
+</html>
