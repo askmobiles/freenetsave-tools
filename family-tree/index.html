@@ -15,6 +15,7 @@
 .ft-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .ft-bar button,.ft-bar label{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfd8ea;background:#fff;color:#14213d;font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:9px 14px;cursor:pointer}
 .ft-bar button:hover,.ft-bar label:hover{border-color:#1d4ed8;color:#1d4ed8}
+.ft-ex{display:inline-flex}.ft-ex button{border-radius:10px 0 0 10px!important}.ft-ex select{border:1px solid #cfd8ea;border-left:0;border-radius:0 10px 10px 0;background:#fff;font:inherit;font-weight:600;font-size:15px;padding:0 8px;color:#14213d}
 .ft-bar .pri{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
 .ft-bar .pri:hover{color:#fff;filter:brightness(1.08)}
 .ft-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
@@ -42,7 +43,7 @@
 .ft-res td{padding:6px 4px;border-top:1px solid #dbe4f5;vertical-align:top}
 .ft-res td:first-child{color:#56627a;width:72px}
 .ft-res .path{font-size:14px;color:#46536b;margin:8px 0 0}
-.ft-lang{display:flex;flex-wrap:wrap;gap:6px}.ft-lang button{border:1px solid #cfd8ea;background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:#25324a}.ft-lang button.on{background:#14213d;border-color:#14213d;color:#fff}
+.ft-lang{display:flex;flex-wrap:wrap;gap:6px}.ft-lang button{border:1px solid #cfd8ea;background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:#25324a}.ft-lang button.on{background:#14213d;border-color:#14213d;color:#fff}.ft-lang button[disabled]{opacity:1;cursor:default}
 .ft-hint{font-size:13px;color:#56627a;margin:8px 0 0}
 .ft-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
 .ft-steps div{background:#fff;border:1px solid #e3e8f1;border-radius:14px;padding:14px}
@@ -62,7 +63,7 @@
 
   <div class="ft-bar">
     <button type="button" class="pri" id="bStart">+ Start with me</button>
-    <button type="button" id="bEx">See an example</button>
+    <span class="ft-ex"><button type="button" id="bEx">See an example</button><select id="exL" aria-label="Example family language"><option value="en">English</option><option value="ta">Tamil</option><option value="hi">Hindi</option><option value="te">Telugu</option><option value="ml">Malayalam</option><option value="si">Sinhala</option><option value="pa">Punjabi</option><option value="gu">Gujarati</option><option value="ur">Urdu</option><option value="bn">Bengali</option><option value="zh">Chinese</option><option value="ar">Arabic</option><option value="tl">Tagalog</option><option value="fr">French</option><option value="es">Spanish</option></select></span>
     <button type="button" id="bSave">Save to my device</button>
     <label>Open a saved tree<input type="file" id="fOpen" accept=".json,application/json" hidden></label>
     <button type="button" id="bPng">Download picture</button>
@@ -214,15 +215,33 @@ $("bNew").addEventListener("click",function(){if(!window.confirm("Clear the tree
 $("zIn").addEventListener("click",function(){zoom=Math.min(2,zoom+.15);draw();});
 $("zOut").addEventListener("click",function(){zoom=Math.max(.4,zoom-.15);draw();});
 /* ---------- example ---------- */
+var EXN={en:["George","Mary","Robert","Linda","David","James","Susan","Emma","Michael","Karen","Liam","Olivia","Noah","Lisa","Ava"],
+ ta:["Kandiah","Sellamma","Ramasamy","Lakshmi","Ravi","Suresh","Meena","Priya","Kumar","Vasuki","Arun","Divya","Karthik","Geetha","Nila"],
+ hi:["Ram Prasad","Savitri","Mohan Lal","Sushila","Rajesh","Mahesh","Sunita","Anita","Vijay","Rekha","Rahul","Pooja","Amit","Neha","Riya"],
+ te:["Venkata Rao","Lakshmamma","Subba Rao","Padmavathi","Srinivas","Ramesh","Sarada","Sujatha","Prasad","Vani","Kiran","Sravani","Teja","Madhavi","Harika"],
+ ml:["Gopalan","Kamalakshi","Narayanan","Sarojini","Rajan","Sasi","Sudha","Bindu","Suresh","Latha","Arjun","Anjali","Vishnu","Sreeja","Meera"],
+ si:["Somapala","Kusuma","Gunapala","Seelawathi","Sunil","Nimal","Kumari","Chandrika","Ajith","Dilini","Kasun","Sanduni","Nuwan","Malini","Tharushi"],
+ pa:["Gurbachan Singh","Surinder Kaur","Kartar Singh","Jaswant Kaur","Harjit","Balwinder","Paramjit","Manjit","Gurpreet","Kulwinder","Arjun","Simran","Jaspreet","Navdeep","Harleen"],
+ gu:["Ramanlal","Kantaben","Chimanlal","Savitaben","Mahesh","Dinesh","Hema","Rita","Paresh","Nita","Hardik","Krupa","Jay","Bhavna","Dhara"],
+ ur:["Abdul Rashid","Zubaida","Ghulam Nabi","Khadija","Imran","Tariq","Shazia","Nadia","Faisal","Rubina","Ali","Ayesha","Bilal","Saima","Zara"],
+ bn:["Haripada","Sabitri","Nirmal","Bina","Subrata","Ashok","Mitali","Rupa","Tapan","Shampa","Arnab","Riya","Sourav","Moumita","Ishita"],
+ zh:["王国强","李秀英","张志明","刘桂兰","王伟","王强","王丽","张敏","张军","陈芳","王浩","王静","王磊","赵娟","张悦"],
+ ar:["Mahmoud","Fatima","Hassan","Zainab","Ahmed","Khalid","Mariam","Salma","Omar","Huda","Yusuf","Layla","Karim","Rania","Noor"],
+ tl:["Jose","Maria","Pedro","Rosa","Ramon","Antonio","Teresa","Carmen","Eduardo","Liza","Miguel","Angela","Paolo","Grace","Bea"],
+ fr:["Pierre","Marie","Jean","Françoise","Philippe","Michel","Sophie","Isabelle","Alain","Nathalie","Lucas","Chloé","Hugo","Céline","Léa"],
+ es:["José","María","Antonio","Carmen","Carlos","Juan","Ana","Laura","Miguel","Rosa","Diego","Lucía","Pablo","Elena","Sofía"]};
+$("exL").addEventListener("change",function(){$("bEx").click();});
 $("bEx").addEventListener("click",function(){if(Object.keys(P).length&&dirty&&!window.confirm("Replace the tree on screen with the example?"))return;P={};nid=1;
- var gf=mk({name:"Kandiah",g:"m",by:"1940"}),gm=mk({name:"Sellamma",g:"f",by:"1945"});link(gf,gm);
- var mgf=mk({name:"Ramasamy",g:"m",by:"1942"}),mgm=mk({name:"Lakshmi",g:"f",by:"1948"});link(mgf,mgm);
- var dad=mk({name:"Ravi",g:"m",by:"1970",father:gf.id,mother:gm.id}),uncle=mk({name:"Suresh",g:"m",by:"1966",father:gf.id,mother:gm.id}),aunt=mk({name:"Meena",g:"f",by:"1974",father:gf.id,mother:gm.id});
- var mom=mk({name:"Priya",g:"f",by:"1973",father:mgf.id,mother:mgm.id}),mama=mk({name:"Kumar",g:"m",by:"1969",father:mgf.id,mother:mgm.id});link(dad,mom);
- var ua=mk({name:"Vasuki",g:"f",by:"1968"});link(uncle,ua);
- var me=mk({name:"Arun",g:"m",by:"1998",father:dad.id,mother:mom.id}),sis=mk({name:"Divya",g:"f",by:"2001",father:dad.id,mother:mom.id});
- mk({name:"Karthik",g:"m",by:"1995",father:uncle.id,mother:ua.id});
- var mw=mk({name:"Geetha",g:"f",by:"1972"});link(mama,mw);mk({name:"Nila",g:"f",by:"2000",father:mama.id,mother:mw.id});
+ var lg=$("exL").value,N=EXN[lg]||EXN.en;
+ var gf=mk({name:N[0],g:"m",by:"1940"}),gm=mk({name:N[1],g:"f",by:"1945"});link(gf,gm);
+ var mgf=mk({name:N[2],g:"m",by:"1942"}),mgm=mk({name:N[3],g:"f",by:"1948"});link(mgf,mgm);
+ var dad=mk({name:N[4],g:"m",by:"1970",father:gf.id,mother:gm.id}),uncle=mk({name:N[5],g:"m",by:"1966",father:gf.id,mother:gm.id}),aunt=mk({name:N[6],g:"f",by:"1974",father:gf.id,mother:gm.id});
+ var mom=mk({name:N[7],g:"f",by:"1973",father:mgf.id,mother:mgm.id}),mama=mk({name:N[8],g:"m",by:"1969",father:mgf.id,mother:mgm.id});link(dad,mom);
+ var ua=mk({name:N[9],g:"f",by:"1968"});link(uncle,ua);
+ var me=mk({name:N[10],g:"m",by:"1998",father:dad.id,mother:mom.id}),sis=mk({name:N[11],g:"f",by:"2001",father:dad.id,mother:mom.id});
+ mk({name:N[12],g:"m",by:"1995",father:uncle.id,mother:ua.id});
+ var mw=mk({name:N[13],g:"f",by:"1972"});link(mama,mw);mk({name:N[14],g:"f",by:"2000",father:mama.id,mother:mw.id});
+ LANGS=lg==="en"?[]:[lg];langBar();
  sel=me.id;dirty=false;fit();draw();fillSel();showEdit();$("rA").value=me.id;$("rB").value=uncle.id;rel();});
 /* ---------- save / open / picture ---------- */
 function dl(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -286,8 +305,8 @@ function terms(r,A,B){var s=r.s,n=r.n,m=B.g==="m",am=A.g==="m",age=older(B,A),e=
   return T("Brother-in-law ("+(q==="e"?"elder ":q==="y"?"younger ":"")+"sister's husband)",[q?q+"sh":"sh"]);
  }
  return null;}
-var LANGS=["ta","hi"];
-function langBar(){var h="";Object.keys(FTKIN.L).forEach(function(k){h+='<button type="button" data-l="'+k+'" class="'+(LANGS.indexOf(k)>=0?"on":"")+'">'+FTKIN.L[k].name+'</button>';});$("rLang").innerHTML=h;}
+var LANGS=[];
+function langBar(){var h='<button type="button" class="on" disabled title="Always shown">English</button>';Object.keys(FTKIN.L).forEach(function(k){h+='<button type="button" data-l="'+k+'" class="'+(LANGS.indexOf(k)>=0?"on":"")+'">'+FTKIN.L[k].name+'</button>';});$("rLang").innerHTML=h;}
 function inLang(lang,t,A,B){var w=FTKIN.word(lang,t.keys);if(!w)return null;var v=w.v;
  if(v==="=SIB"){var e=older(B,A),k=B.g==="m"?(e>0?"ebro":e<0?"ybro":"bro"):(e>0?"esis":e<0?"ysis":"sis");var s2=FTKIN.word(lang,[k]);return s2?s2.v+" (cousin, called like a brother or sister)":null;}
  return v;}
