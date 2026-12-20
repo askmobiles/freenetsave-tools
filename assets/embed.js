@@ -120,3 +120,15 @@ stop();document.addEventListener("DOMContentLoaded",stop);window.addEventListene
 
 /* Google tag */
 (function(){if(window.__fnsGT)return;window.__fnsGT=1;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=GTM-52VBTBX4";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());})();
+
+/* fns-calm-tool v1: adds the fox to the tool title panel */
+(function(){try{var d=document;function go(){if(d.documentElement.classList.contains("embedded"))return;var b=d.querySelector(".wrap>.hide-embed");if(!b||b.querySelector(".fx-fox")||!b.querySelector("h1"))return;
+var p=location.pathname,f="fox-thinking";
+if(/pdf|picture|photo|image|heic|webp|jpg|watermark|blur|passport|background|signature|word-to/.test(p))f="fox-main";
+else if(/calc|loan|mortgage|pay|saving|tip|percent|unit|currency|fuel|bmi|gpa|hst|credit|afford|invoice|phone-plan/.test(p))f="fox-calculator";
+else if(/calendar|panchang|time|moon|sunrise|thithi|world|almanac|trip|ttc|rokuyo|hijri/.test(p))f="fox-trip";
+else if(/word|text|grammar|typing|transl|flash|handwriting|notepad|case|fancy|compare|speech|voice|resume|numerology|baby/.test(p))f="fox-reading";
+else if(/maze|origami|dot-to|search|game|graph-paper|colou?r|kids/.test(p))f="fox-crafts";
+var i=d.createElement("img");i.className="fx-fox";i.alt="";i.width=112;i.height=112;i.decoding="async";i.setAttribute("aria-hidden","true");
+i.src="https://tools.freenetsave.com/assets/img/fox/s/"+f+".webp";i.onerror=function(){i.remove();b.classList.remove("hasfox");};b.appendChild(i);b.classList.add("hasfox");}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",go);else go();}catch(e){}})();
