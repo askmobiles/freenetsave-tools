@@ -91,6 +91,7 @@ function render(c,W,H,i,prev){c.direction="ltr";var o=monthAt(i),y=o.y,m=o.m,F=F
   var bl=sub?.62:.78;if(sub){c.font="600 "+fs*.4+"px "+F;c.fillStyle=acc;c.fillText(sub,ct.x,ct.y+tH*.93);}
   /* the city the times are for (pages with a city list) */
   var plEl=document.getElementById("pl");if(plEl&&plEl.tagName==="SELECT"&&plEl.selectedIndex>=0){var pn="\uD83D\uDCCD "+plEl.options[plEl.selectedIndex].text,pf=fs*.36,sw=0;if(sub){c.font="600 "+fs*.4+"px "+F;sw=c.measureText(sub).width;}c.font="600 "+pf+"px "+F;var pw=c.measureText(pn).width,room=ct.w-sw-fs*.5;if(pw>room)pf=Math.max(fs*.2,pf*room/pw);c.font="600 "+pf+"px "+F;c.fillStyle="#4b5563";c.textAlign="right";c.fillText(pn,ct.x+ct.w,ct.y+tH*.93);c.textAlign="left";}
+  if(!S.title){c.save();c.font="700 "+(fs*.3)+"px "+F;c.fillStyle="#6b7280";c.textAlign="right";c.textBaseline="alphabetic";c.fillText("freenetsave.com",ct.x+ct.w,ct.y+tH*(plEl?.93:.93)-fs*(plEl?.48:0));c.restore();}
   if(S.title){c.font="italic 500 "+fs*.42+"px "+F;c.textAlign="right";c.fillStyle=acc;c.fillText(S.title,ct.x+ct.w,ct.y+tH*bl);c.textAlign="left";}
   /* header */
   var hH=ct.h*.05,gx=ct.x,gy=ct.y+tH+hH,gw=ct.w,gh=ct.h-tH-hH-foot,cw=gw/7,rh=gh/rows;
@@ -124,7 +125,7 @@ function render(c,W,H,i,prev){c.direction="ltr";var o=monthAt(i),y=o.y,m=o.m,F=F
     if(miniIn){var slots=[];if(empE>=2){var s0=st+days;slots=[s0+empE-2,s0+empE-1];}else slots=[0,1];
       [A1,B1].forEach(function(a,ix){var q=slots[ix];mini(c,a[0],a[1],gx+cw*(q%7)+cw*.08,gy+rh*Math.floor(q/7)+rh*.1,cw*.84,rh*.82,F);});}
     else{var fw=Math.min(ct.w*.3,foot*1.6);mini(c,A1[0],A1[1],ct.x+ct.w-fw*2.15,gy+gh+foot*.12,fw,foot*.85,F);mini(c,B1[0],B1[1],ct.x+ct.w-fw,gy+gh+foot*.12,fw,foot*.85,F);}}
-  c.save();c.direction="ltr";c.font="600 "+(W*.0115)+"px "+F;c.fillStyle="#6b7280";c.textAlign="right";c.textBaseline="alphabetic";c.globalAlpha=.85;c.fillText("freenetsave.com",W-W*.04,(H-FB)-W*.012);c.restore();drawBiz(c,W,H,FB,F);c.restore();return L;}
+  if(S.title){c.save();c.direction="ltr";c.font="600 "+(W*.0115)+"px "+F;c.fillStyle="#6b7280";c.textAlign="right";c.textBaseline="alphabetic";c.globalAlpha=.85;c.fillText("freenetsave.com",W-W*.04,(H-FB)-W*.012);c.restore();}drawBiz(c,W,H,FB,F);c.restore();return L;}
 /* ---------- business footer, cover, year page ---------- */
 var QR=null,QRT="",QRL=null;
 function loadQR(){if(QRL)return QRL;QRL=new Promise(function(ok,no){var s=document.createElement("script");s.src="../assets/lib/qrcode.js";s.onload=function(){ok(window.qrcode)};s.onerror=no;document.head.appendChild(s);});return QRL;}
