@@ -124,7 +124,7 @@ function render(c,W,H,i,prev){c.direction="ltr";var o=monthAt(i),y=o.y,m=o.m,F=F
     if(miniIn){var slots=[];if(empE>=2){var s0=st+days;slots=[s0+empE-2,s0+empE-1];}else slots=[0,1];
       [A1,B1].forEach(function(a,ix){var q=slots[ix];mini(c,a[0],a[1],gx+cw*(q%7)+cw*.08,gy+rh*Math.floor(q/7)+rh*.1,cw*.84,rh*.82,F);});}
     else{var fw=Math.min(ct.w*.3,foot*1.6);mini(c,A1[0],A1[1],ct.x+ct.w-fw*2.15,gy+gh+foot*.12,fw,foot*.85,F);mini(c,B1[0],B1[1],ct.x+ct.w-fw,gy+gh+foot*.12,fw,foot*.85,F);}}
-  drawBiz(c,W,H,FB,F);c.restore();return L;}
+  c.save();c.direction="ltr";c.font="600 "+(W*.0115)+"px "+F;c.fillStyle="#6b7280";c.textAlign="right";c.textBaseline="alphabetic";c.globalAlpha=.85;c.fillText("freenetsave.com",W-W*.04,(H-FB)-W*.012);c.restore();drawBiz(c,W,H,FB,F);c.restore();return L;}
 /* ---------- business footer, cover, year page ---------- */
 var QR=null,QRT="",QRL=null;
 function loadQR(){if(QRL)return QRL;QRL=new Promise(function(ok,no){var s=document.createElement("script");s.src="../assets/lib/qrcode.js";s.onload=function(){ok(window.qrcode)};s.onerror=no;document.head.appendChild(s);});return QRL;}
@@ -152,7 +152,7 @@ function renderCover(c,W,H,prev){c.direction="ltr";var F=FONTS[S.fn],acc=ACC[S.a
   var cw=C.coverWord||"CALENDAR";c.fillStyle=acc;c.font="700 "+fy*.2+"px "+F;var ws=c.measureText(cw).width;if(C.noSpace)c.fillText(cw,cx,yb-fy*1.02);else{c.textAlign="left";spaced(c,cw,cx-(ws+fy*.04*(cw.length-1))/2,yb-fy*1.02,fy*.04);c.textAlign="center";}
   c.fillRect(cx-tx.w*.12,yb+fy*.22,tx.w*.24,Math.max(2,W*.003));
   if(t){var ft=fy*.3;c.font="italic 600 "+ft+"px "+F;while(c.measureText(t).width>tx.w*.92&&ft>fy*.12){ft*=.92;c.font="italic 600 "+ft+"px "+F;}c.fillStyle="#374151";c.fillText(t,cx,yb+fy*.22+ft*1.5);}
-  drawBiz(c,W,H,FB,F);c.restore();return L;}
+  c.save();c.direction="ltr";c.font="600 "+(W*.0115)+"px "+F;c.fillStyle="#6b7280";c.textAlign="right";c.textBaseline="alphabetic";c.globalAlpha=.85;c.fillText("freenetsave.com",W-W*.04,(H-FB)-W*.012);c.restore();drawBiz(c,W,H,FB,F);c.restore();return L;}
 function renderYear(c,W,H,prev){c.direction="ltr";var F=FONTS[S.fn],acc=ACC[S.acc],mg=W*.04,desk=S.ly==="d",edge=S.pe==="e",L={cells:[]},FB=biz()?H*.065:0,HH=H-FB;c.save();base(c,W,H,3);
   var ph=edge?{x:0,y:0,w:W,h:HH*(desk?.34:.3)}:{x:mg,y:mg,w:W-2*mg,h:HH*(desk?.3:.27)};photoIn(c,ph,F,prev,L,C.T&&C.T.yrPh||"📷 Press “Add photo” for the year page");
   var ty=ph.y+ph.h+mg*.4,th=HH*.075,fs=Math.min(th*.7,W*.06);c.fillStyle="#1d1d1f";c.textBaseline="alphabetic";c.textAlign="left";c.font=(S.fn==="b"?"900 ":"700 ")+fs+"px "+F;c.fillText(yrTxt(),mg,ty+th*.78);
@@ -160,7 +160,7 @@ function renderYear(c,W,H,prev){c.direction="ltr";var F=FONTS[S.fn],acc=ACC[S.ac
   c.fillStyle=acc;c.fillRect(mg,ty+th,W-2*mg,Math.max(2,W*.003));
   var cols=desk?4:3,rows=12/cols,gx=mg,gy=ty+th+mg*.5,gw=W-2*mg,gh=HH-gy-mg*.6,bw=gw/cols,bh=gh/rows;
   for(var q=0;q<12;q++){var o=monthAt(q),x0=gx+bw*(q%cols)+bw*.06,y0=gy+bh*Math.floor(q/cols),w=bw*.88,h=bh*.94;yMini(c,o.y,o.m,x0,y0,w,h,F,acc);}
-  drawBiz(c,W,H,FB,F);c.restore();return L;}
+  c.save();c.direction="ltr";c.font="600 "+(W*.0115)+"px "+F;c.fillStyle="#6b7280";c.textAlign="right";c.textBaseline="alphabetic";c.globalAlpha=.85;c.fillText("freenetsave.com",W-W*.04,(H-FB)-W*.012);c.restore();drawBiz(c,W,H,FB,F);c.restore();return L;}
 function yMini(c,y,m,x0,y0,w,h,F,acc){var fs=Math.min(h/9.2,w/9);c.save();c.textBaseline="top";c.textAlign="left";c.fillStyle=acc;c.font="700 "+fs*1.15+"px "+F;c.fillText(MN[m]+(monthAt(0).y!==monthAt(11).y?" "+y:""),x0,y0);
   var cw=w/7,rh=(h-fs*2)/7,st=(new Date(y,m,1).getDay()-S.wk+7)%7,dd=new Date(y,m+1,0).getDate(),H1=hol(y,m);c.textAlign="center";c.fillStyle="#555";c.font="700 "+fs*.78+"px "+F;
   for(var i=0;i<7;i++)c.fillText(DL[(i+S.wk)%7],x0+cw*i+cw/2,y0+fs*1.75);
