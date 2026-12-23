@@ -211,7 +211,7 @@
 <div id="pp"></div>
 <script src="../assets/embed.js?v=15"></script>
 <script src="../assets/lib/pdf-lib.min.js"></script>
-<script src="../assets/wcal.js?v=4"></script>
+<script src="../assets/wcal.js?v=5"></script>
 <script>
 (function(){
 function nth(y,m,dow,n){var d=new Date(y,m,1),f=(dow-d.getDay()+7)%7;return 1+f+(n-1)*7;}
@@ -223,7 +223,7 @@ function eo(y,m,o,A,t){var e=easter(y),x=new Date(e);x.setDate(e.getDate()+o);if
 function oe(y){var a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,mo=Math.floor((d+e+114)/31),da=(d+e+114)%31+1;return new Date(y,mo-1,da+13);}
 function oo(y,m,o,A,t){var e=oe(y),x=new Date(e);x.setDate(e.getDate()+o);if(x.getMonth()===m)A(x.getDate(),t);}
 var W=window.WCAL;
-var PLKI=null;function PLK(){if(PLKI!=null)return PLKI;PLKI=0;W.PL.forEach(function(p,i){if(/^Colombo/.test(p[0]))PLKI=i;});return PLKI;}
+var PLKI=null;function PLK(){if(PLKI!=null)return PLKI;PLKI=0;W.PL.forEach(function(p,i){if(/^Toronto/.test(p[0]))PLKI=i;});return PLKI;}
 window.PCAL={file:"sinhala-photo-calendar",coverWord:"දින දර්ශනය",noSpace:true,MN:["ජනවාරි", "පෙබරවාරි", "මාර්තු", "අප්‍රේල්", "මැයි", "ජූනි", "ජූලි", "අගෝස්තු", "සැප්තැම්බර්", "ඔක්තෝබර්", "නොවැම්බර්", "දෙසැම්බර්"],MS:["ජන", "පෙබ", "මාර්", "අප්‍රේ", "මැයි", "ජූනි", "ජූලි", "අගෝ", "සැප්", "ඔක්", "නොවැ", "දෙසැ"],DS:["ඉරිදා", "සඳුදා", "අඟහ", "බදාදා", "බ්‍රහස්", "සිකු", "සෙන"],DL:["ඉ", "ස", "අ", "බ", "බ්‍ර", "සි", "සෙ"],T:{"cover": "කවරය", "year": "මුළු වසර", "month": "මාසය", "start": "පළමු මාසය", "sty": ["පවුල", "ළමයි", "විවාහය", "සොබාදහම", "මල්", "සරල"], "addPh": "📷 {0} ඡායාරූපයට “ඡායාරූපයක් එක් කරන්න” ඔබන්න", "covPh": "📷 කවර ඡායාරූපයට “ඡායාරූපයක් එක් කරන්න” ඔබන්න", "yrPh": "📷 වසරේ පිටුවේ ඡායාරූපයට “ඡායාරූපයක් එක් කරන්න” ඔබන්න", "opening": "රූපය විවෘත වෙමින්…", "openingI": "iPhone ඡායාරූපය විවෘත වෙමින්…", "badPic": "කණගාටුයි, මෙම රූපය විවෘත කළ නොහැක. JPG හෝ PNG ඡායාරූපයක් උත්සාහ කරන්න.", "added": "✅ ඡායාරූප {0}ක් එක් විය. එක් එක් එක ඇදගෙන සකසන්න.", "openN": "ඡායාරූපය {0}/{1} විවෘත වෙමින්…", "making": "පිටුව {0}/{1} සාදමින්…", "makingP": "රූපය සාදමින්…", "picReady": "✅ ඔබේ රූපය සූදානම්.", "wait": "මොහොතකින් නැවත උත්සාහ කරන්න.", "finishing": "PDF අවසන් කරමින්…", "pdfReady": "✅ ඔබේ PDF සූදානම්. නිවසේ හෝ මුද්‍රණාලයේ මුද්‍රණය කරන්න.", "pdfFail": "කණගාටුයි, PDF සෑදිය නොහැකි විය. PDF සාමාන්‍ය උත්සාහ කරන්න.", "saved": "✅ ඔබේ උපාංගයේ සුරැකිණි. ඊළඟ වතාවේ මෙහි විවෘත කරන්න.", "openCal": "ඔබේ දින දර්ශනය විවෘත වෙමින්…", "calOpen": "✅ ඔබේ දින දර්ශනය විවෘතයි.", "badFile": "කණගාටුයි, මෙය සුරැකි දින දර්ශනයක් නොවේ.", "every": "(සෑම වසරකම)", "remove": "ඉවත් කරන්න", "dl": "{0} බාගන්න", "res": "විභේදනය: {0} dpi · පිටුවකට පික්සල {1} × {2}", "land": ", තිරස්", "bleedTx": ", අඟල් 1/8 ඉඩ සහ කැපුම් සලකුණු සමග", "resS": "නිවසේ මුද්‍රකයට සහ බෙදාගැනීමට හොඳයි.", "resP": "මුද්‍රණාලයට හෝ හොඳ ඡායාරූප මුද්‍රකයට පැහැදිලි ඡායාරූප.", "resJ": "තිරයේ ඇති පිටුවේ රූපයක්, බෙදාගැනීමට හෝ මුද්‍රණයට."},
  S:{"ct2": "lk", "spy": true, "smo": true, "hs": false},bind:[["ct2", "sel"], ["spy", "chk"], ["smo", "chk"]],
  hol:function(y,m,S){var r={},st=1,c=S.ct2,n=new Date(y,m+1,0).getDate();function A(d,t){(r[d]=r[d]||[]).push([t,st]);}

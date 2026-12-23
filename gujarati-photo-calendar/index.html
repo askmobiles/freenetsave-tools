@@ -215,7 +215,7 @@
 <div id="pp"></div>
 <script src="../assets/embed.js?v=15"></script>
 <script src="../assets/lib/pdf-lib.min.js"></script>
-<script src="../assets/wcal.js?v=4"></script>
+<script src="../assets/wcal.js?v=5"></script>
 <script>
 (function(){
 function nth(y,m,dow,n){var d=new Date(y,m,1),f=(dow-d.getDay()+7)%7;return 1+f+(n-1)*7;}
@@ -225,7 +225,7 @@ function put(a,b){a.length=0;b.forEach(function(v){a.push(v);});}
 function caHol(y,m,A,N){var e=easter(y),g=new Date(e);g.setDate(e.getDate()-2);if(m===0)A(1,N[0]);if(m===1)A(nth(y,1,1,3),N[1]);if(g.getMonth()===m)A(g.getDate(),N[2]);if(m===4){var v=24;while(new Date(y,4,v).getDay()!==1)v--;A(v,N[3]);}if(m===6)A(1,N[4]);if(m===7)A(nth(y,7,1,1),N[5]);if(m===8){A(nth(y,8,1,1),N[6]);A(30,N[7]);}if(m===9)A(nth(y,9,1,2),N[8]);if(m===10)A(11,N[9]);if(m===11){A(25,N[10]);A(26,N[11]);}}
 function eo(y,m,o,A,t){var e=easter(y),x=new Date(e);x.setDate(e.getDate()+o);if(x.getMonth()===m)A(x.getDate(),t);}
 
-var W=window.WCAL,def=0;W.PL.forEach(function(p,i){if(/^Brampton/.test(p[0]))def=i;});
+var W=window.WCAL,def=0;W.PL.forEach(function(p,i){if(/^Toronto/.test(p[0]))def=i;});
 var MG=["જાન્યુઆરી","ફેબ્રુઆરી","માર્ચ","એપ્રિલ","મે","જૂન","જુલાઈ","ઑગસ્ટ","સપ્ટેમ્બર","ઑક્ટોબર","નવેમ્બર","ડિસેમ્બર"],DG=["રવિ","સોમ","મંગળ","બુધ","ગુરુ","શુક્ર","શનિ"],DLG=["ર","સો","મં","બુ","ગુ","શુ","શ"],
 ME=["January","February","March","April","May","June","July","August","September","October","November","December"],DE=["SUN","MON","TUE","WED","THU","FRI","SAT"],DLE=["S","M","T","W","T","F","S"];
 var AM=["ચૈત્ર","વૈશાખ","જેઠ","અષાઢ","શ્રાવણ","ભાદરવો","આસો","કારતક","માગશર","પોષ","મહા","ફાગણ"],AME=["Chaitra","Vaishakh","Jeth","Ashadh","Shravan","Bhadarvo","Aaso","Kartak","Magshar","Posh","Maha","Fagan"];

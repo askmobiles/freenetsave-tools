@@ -216,7 +216,7 @@
 <div id="pp"></div>
 <script src="../assets/embed.js?v=15"></script>
 <script src="../assets/lib/pdf-lib.min.js"></script>
-<script src="../assets/wcal.js?v=4"></script>
+<script src="../assets/wcal.js?v=5"></script>
 <script>
 (function(){
 function nth(y,m,dow,n){var d=new Date(y,m,1),f=(dow-d.getDay()+7)%7;return 1+f+(n-1)*7;}
@@ -227,7 +227,7 @@ function caHol(y,m,A,N){var e=easter(y),g=new Date(e);g.setDate(e.getDate()-2);i
 function eo(y,m,o,A,t){var e=easter(y),x=new Date(e);x.setDate(e.getDate()+o);if(x.getMonth()===m)A(x.getDate(),t);}
 
 var W=window.WCAL;
-var def=0;W.PL.forEach(function(p,i){if(/^Mississauga/.test(p[0]))def=i;});
+var def=0;W.PL.forEach(function(p,i){if(/^Toronto/.test(p[0]))def=i;});
 var MT=["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"],DT=["ఆది","సోమ","మంగళ","బుధ","గురు","శుక్ర","శని"],DLT=["ఆ","సో","మం","బు","గు","శు","శ"],ME=["January","February","March","April","May","June","July","August","September","October","November","December"],DE=["SUN","MON","TUE","WED","THU","FRI","SAT"],DLE=["S","M","T","W","T","F","S"];
 var LMT=["చైత్రం","వైశాఖం","జ్యేష్ఠం","ఆషాఢం","శ్రావణం","భాద్రపదం","ఆశ్వయుజం","కార్తీకం","మార్గశిరం","పుష్యం","మాఘం","ఫాల్గుణం"],LME=["Chaitra","Vaisakha","Jyeshtha","Ashadha","Shravana","Bhadrapada","Ashvayuja","Kartika","Margashira","Pushya","Magha","Phalguna"];
 var TT=["పాడ్యమి","విదియ","తదియ","చవితి","పంచమి","షష్ఠి","సప్తమి","అష్టమి","నవమి","దశమి","ఏకాదశి","ద్వాదశి","త్రయోదశి","చతుర్దశి"];
