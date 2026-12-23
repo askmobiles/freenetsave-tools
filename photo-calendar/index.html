@@ -207,7 +207,7 @@ function nth(y,m,dow,n){var d=new Date(y,m,1),f=(dow-d.getDay()+7)%7;return 1+f+
 function last(y,m,dow){var d=new Date(y,m+1,0).getDate();while(new Date(y,m,d).getDay()!==dow)d--;return d;}
 function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;return new Date(y,mo-1,da);}
 function ed(y,o){var e=easter(y),x=new Date(e);x.setDate(e.getDate()+o);return x;}
-var WL=null,WP=null;function needW(){if(window.WCAL||WP)return;WP=new Promise(function(ok){var s=document.createElement("script");s.src="../assets/wcal.js?v=5";s.onload=function(){ok();if(window.PCAL&&window.PCAL._redraw)window.PCAL._redraw();};document.head.appendChild(s);});}
+var WL=null,WP=null;function needW(){if(window.WCAL||WP)return;WP=new Promise(function(ok){var s=document.createElement("script");s.src="../assets/wcal.js?v=6";s.onload=function(){ok();if(window.PCAL&&window.PCAL._redraw)window.PCAL._redraw();};document.head.appendChild(s);});}
 var PI={};function plIdx(n){if(PI[n]!=null)return PI[n];var W=window.WCAL,i=0;W.PL.forEach(function(p,k){if(p[0].indexOf(n)===0)i=k;});return PI[n]=i;}
 function hj(y,m,d){return window.WCAL.icl("islamic-umalqura",y,m+1,d);}
 var POYA=["Bak","Vesak","Poson","Esala","Nikini","Binara","Vap","Il","Unduvap","Duruthu","Navam","Medin"];
