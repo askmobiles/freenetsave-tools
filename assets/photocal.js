@@ -89,6 +89,8 @@ function render(c,W,H,i,prev){c.direction="ltr";var o=monthAt(i),y=o.y,m=o.m,F=F
   var tx;if(C.noSpace){c.fillText(MN[m],ct.x,ct.y+tH*(sub?.62:.78));tx=ct.x+c.measureText(MN[m]).width;}else tx=spaced(c,MN[m].toUpperCase(),ct.x,ct.y+tH*(sub?.62:.78),fs*.12);
   c.font="600 "+fs*.62+"px "+F;spaced(c,String(y),tx+fs*.35,ct.y+tH*(sub?.62:.78),fs*.05);
   var bl=sub?.62:.78;if(sub){c.font="600 "+fs*.4+"px "+F;c.fillStyle=acc;c.fillText(sub,ct.x,ct.y+tH*.93);}
+  /* the city the times are for (pages with a city list) */
+  var plEl=document.getElementById("pl");if(plEl&&plEl.tagName==="SELECT"&&plEl.selectedIndex>=0){var pn="\uD83D\uDCCD "+plEl.options[plEl.selectedIndex].text,pf=fs*.36,sw=0;if(sub){c.font="600 "+fs*.4+"px "+F;sw=c.measureText(sub).width;}c.font="600 "+pf+"px "+F;var pw=c.measureText(pn).width,room=ct.w-sw-fs*.5;if(pw>room)pf=Math.max(fs*.2,pf*room/pw);c.font="600 "+pf+"px "+F;c.fillStyle="#4b5563";c.textAlign="right";c.fillText(pn,ct.x+ct.w,ct.y+tH*.93);c.textAlign="left";}
   if(S.title){c.font="italic 500 "+fs*.42+"px "+F;c.textAlign="right";c.fillStyle=acc;c.fillText(S.title,ct.x+ct.w,ct.y+tH*bl);c.textAlign="left";}
   /* header */
   var hH=ct.h*.05,gx=ct.x,gy=ct.y+tH+hH,gw=ct.w,gh=ct.h-tH-hH-foot,cw=gw/7,rh=gh/rows;
