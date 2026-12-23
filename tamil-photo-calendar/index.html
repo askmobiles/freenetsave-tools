@@ -242,7 +242,7 @@ var C=window.PCAL={coverWord:"நாட்காட்டி",T:{start:"Start mo
    if(S.sfe||S.smd)x.sp.forEach(function(q){if(q[3]?S.sfe:S.smd){o.top.push([(q[2]?q[2]+" ":"")+(ta?q[1]:q[0]),q[3]?"acc":"#9a3412",q[3]?700:600]);if(q[3])o.big=1;}});
    if(S.sth)o.bot.push([ta?x.thT:x.thE,"#374151",500,2]);
    if(S.snk)o.bot.push([(ta?"":"")+(ta?x.nkT:x.nkE),"#374151",500,1]);
-   if(S.snn&&x.nn.length)o.bot.push([(ta?"ந.நே ":"Good ")+x.nn.slice(0,2).join(", "),"#166534",600,2]);
+   if(S.snn&&x.nn.length)o.bot.push([(ta?"ந.நே ":"Good ")+x.nn.slice(0,2).join(" · "),"#166534",600,2]);
    if(S.srk)o.bot.push([(ta?"ரா.கா ":"Rahu ")+x.rk,"#991b1b",500,1]);
    return o;},
  onSet:function(S){lang(S);},onUI:function(S){lang(S);}};
@@ -252,6 +252,6 @@ var sel=document.getElementById("pl"),h="",gn="";T.PL.forEach(function(p,i){var 
 lang(C.S);
 })();
 </script>
-<script src="../assets/photocal.js?v=8"></script>
+<script src="../assets/photocal.js?v=9"></script>
 </body>
 </html>
